@@ -1,0 +1,54 @@
+{
+  "template": "property",
+  "slug": "alto-ranudo",
+  "path": "/allproperties/alto-ranudo",
+  "output": "allproperties/alto-ranudo.html",
+  "seo": {
+    "title": "Alto Ranudo Cebu City | Pre-Selling Condo by Cebu Landmasters",
+    "description": "Alto Ranudo is a pre-selling condo on V. Ranudo Street, Cebu City by Cebu Landmasters. Studio and one-bedroom units from ₱5.8M, across Velez Medical Arts.",
+    "primaryKeyword": "Alto Ranudo",
+    "secondaryKeywords": ["Alto Ranudo Cebu City", "Cebu Landmasters condo", "pre-selling condo Cebu City", "studio condo Cebu City", "condo near Velez College", "V. Ranudo Street condominium"],
+    "ogImage": "og/alto-ranudo-1200.jpg",
+    "ogImageAlt": "Alto Ranudo condominium tower at sunset, Cebu City"
+  },
+  "name": "Alto Ranudo",
+  "status": "Pre-Selling",
+  "type": "Condominium",
+  "schemaType": "ApartmentComplex",
+  "units": 389,
+  "developer": "Cebu Landmasters",
+  "developerLegal": "Cebu Landmasters Inc.",
+  "price": "₱ 5.8M - ₱ 10.5M",
+  "address": {"display": "V. Ranudo Street, Cebu City, Cebu 6000", "street": "V. Ranudo Street", "locality": "Cebu City", "region": "Cebu", "postalCode": "6000"},
+  "intro": [
+    "Alto Ranudo is a mixed-use residential development on V. Ranudo Street in Cebu City, developed by Cebu Landmasters Inc. The project is presented as a residence that connects contemporary living with Cebu’s cultural character, with its design drawing from the city’s heritage, artistry, and long-established Ranudo address. CLI currently lists Alto Ranudo as a coming-soon mixed-use development in its residential portfolio.",
+    "The development is planned as a 20-storey building with 14 residential floors and 389 residential units. The unit mix consists of studios and one-bedroom residences, with studio units listed at about 22.4 square meters and one-bedroom units at about 39 square meters, with selected units designed to be combinable. Its location along V. Ranudo Street places it within Cebu City’s established urban area, with access to surrounding universities such as Velez College, Cebu Normal University, and University of San Carlos, midtown districts and established city destinations."
+  ],
+  "summary": "Alto Ranudo is a heritage-inspired mixed-use residential development located on V. Ranudo Street, Cebu City. Developed by Cebu Landmasters, it features 389 studio and one-bedroom residences within a planned 20-storey building just across Velez Medical Arts Building and other top Cebu universities.",
+  "hero": {"img": "properties/alto-ranudo/hero", "w": [800, 1024, 1600, 2000], "width": 2000, "height": 1125, "alt": "Alto Ranudo condominium tower at sunset, architect’s perspective, V. Ranudo Street, Cebu City"},
+  "amenitiesTitle": "What Do You Actually Have Here?",
+  "amenities": ["Elegant Main Lobby with Lounge", "Fitness Gym", "Adult Swimming Pool", "Kiddie Pool", "Zen Garden", "Study Area", "Yoga Area", "Indoor Kids’ Playroom", "Outdoor Kids’ Play Area", "Pet Play Area", "Amenity Lounge", "Multi-purpose Function Rooms", "Pool Pavilion", "Pre-function Area", "Podium Multi-level Parking"],
+  "nearby": ["Velez Medical Arts Building – 15 m", "Velez General Hospital – 170 m", "Archbishop’s Palace – 400 m", "Robinsons Place Cebu (Fuente) – 550 m", "Fuente Osmeña Circle – 700 m", "Cebu Normal University – 800 m", "St. Theresa’s College – 1.0 km", "Chong Hua Hospital – 1.1 km", "Vicente Sotto Memorial Medical Center – 1.2 km", "Citadines Cebu City – 1.5 km", "Cebu Doctors’ University Hospital – 1.8 km"],
+  "gallery": [
+    {"img": "properties/alto-ranudo/adult-pool", "alt": "Alto Ranudo adult swimming pool deck with loungers and potted trees", "wide": true},
+    {"img": "properties/alto-ranudo/main-lobby", "alt": "Alto Ranudo elegant main lobby with lounge seating"},
+    {"img": "properties/alto-ranudo/study-area", "alt": "Alto Ranudo study area with shared work tables and bookshelves"},
+    {"img": "properties/alto-ranudo/fitness-gym", "alt": "Alto Ranudo fitness gym with cardio machines and free weights"},
+    {"img": "properties/alto-ranudo/function-room", "alt": "Alto Ranudo multi-purpose function room"},
+    {"img": "properties/alto-ranudo/facade", "alt": "Alto Ranudo podium with street-level restaurant and café on V. Ranudo Street", "wide": true}
+  ],
+  "galleryW": [640, 1024, 1600],
+  "plansTitle": "Alto Ranudo floor plans and unit layouts",
+  "plans": [
+    {"img": "properties/alto-ranudo/floor-plan-ground", "alt": "Alto Ranudo ground floor plan with retail area, main lobby and residential drop-off"},
+    {"img": "properties/alto-ranudo/floor-plan-6th", "alt": "Alto Ranudo 6th floor amenity level plan with adult pool, kids’ pool, gym and zen garden"},
+    {"img": "properties/alto-ranudo/floor-plan-7th", "alt": "Alto Ranudo 7th floor plan with 22 studio and 5 one-bedroom units"},
+    {"img": "properties/alto-ranudo/floor-plan-8th-21st", "alt": "Alto Ranudo typical 8th to 21st floor plan with 22 studio and 5 one-bedroom units"},
+    {"img": "properties/alto-ranudo/unit-studio", "alt": "Alto Ranudo typical studio unit layout, about 22.7 square meters"},
+    {"img": "properties/alto-ranudo/unit-one-bedroom", "alt": "Alto Ranudo typical one-bedroom unit layout with balcony, about 39.6 square meters"},
+    {"img": "properties/alto-ranudo/unit-features", "alt": "Alto Ranudo residential unit types and standard unit features"}
+  ],
+  "ctaTitle": "Ready to explore what living here could look like?",
+  "related": ["costa-mira-beachtown-mactan", "north-grove", "ashana-coast-residences"],
+  "breadcrumb": [["Home", "/"], ["All Properties", "/allproperties"], ["Alto Ranudo", "/allproperties/alto-ranudo"]]
+}

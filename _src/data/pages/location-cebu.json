@@ -1,0 +1,44 @@
+{
+  "template": "location",
+  "slug": "location-cebu",
+  "path": "/location/cebu",
+  "output": "location/cebu.html",
+  "seo": {
+    "title": "Cebu Properties for Sale: Condos, House & Lot | Property Palette",
+    "description": "Pre-selling and RFO condos, house and lot, and office spaces in Cebu City, Mactan and Liloan, with free site tours and financing help from Property Palette.",
+    "primaryKeyword": "Cebu properties for sale",
+    "secondaryKeywords": ["condo for sale Cebu", "house and lot Cebu", "pre-selling condo Cebu", "RFO property Cebu", "Cebu real estate investment", "Mactan condo for sale"],
+    "ogImage": "og/location-cebu-1200.jpg",
+    "ogImageAlt": "Cebu coastline with beachfront towers — Property Palette Cebu listings"
+  },
+  "eyebrow": "Cebu",
+  "h1": "Cebu Properties | Condos, Houses & Investments",
+  "featured": "costa-mira-beachtown-mactan",
+  "listings": ["the-wave-towers", "arcenas-highland-residences", "aruga", "alto-ranudo", "cebu-exchange", "north-grove", "lincoln-at-ipi-center", "ashana-coast-residences"],
+  "invest": {
+    "title": "Cebu",
+    "question": "Why Invest in Cebu?",
+    "points": [
+      ["Booming Economy & Infrastructure", "Rapid growth, IT-BPO expansion, and key projects like CCLEX & Mactan-Cebu Airport."],
+      ["High Property Demand", "Increasing need for residential, commercial, and retail spaces."],
+      ["Thriving Tourism Industry", "High rental demand from tourists and vacationers."],
+      ["Competitive Prices & High ROI", "More affordable than Metro Manila with strong returns."],
+      ["Strategic Location & Lifestyle", "A perfect blend of urban convenience and natural beauty."]
+    ],
+    "closing": "Now is the best time to invest in Cebu’s booming real estate market! Contact us today to explore top opportunities."
+  },
+  "why": {
+    "eyebrow": "Why we stand out",
+    "title": "Why Choose Property Palette",
+    "lead": "At Property Palette, we believe finding the perfect property should be a seamless and enjoyable experience",
+    "items": [
+      ["building", "Local Expertise", "With deep knowledge of the local market, we understand the nuances of every neighborhood, ensuring you find a home or investment that perfectly suits your needs."],
+      ["user-focus", "Personalized Service", "We put you first. Our dedicated team takes the time to understand your goals, guiding you every step of the way with tailored solutions and expert advice."],
+      ["handshake", "Transparency & Trust", "Integrity is at the heart of what we do. You can count on clear communication, honest assessments, and a commitment to acting in your best interest."],
+      ["stack-plus", "Wide Range of Properties", "Whether you’re looking for a luxury home, a family-friendly space, or a prime investment opportunity, Property Palette offers a diverse portfolio to meet your unique requirements."],
+      ["hand-tap", "End-to-End Support", "From initial consultation to closing the deal, we’re with you throughout the entire process, offering guidance, negotiating on your behalf, and handling all the details."],
+      ["target", "Proven Results", "With a track record of successful transactions and satisfied clients, Property Palette is your reliable partner for navigating the real estate market with confidence."]
+    ]
+  },
+  "breadcrumb": [["Home", "/"], ["Cebu", "/location/cebu"]]
+}
