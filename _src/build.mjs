@@ -200,7 +200,7 @@ function propertyPage(page) {
     address: { "@type": "PostalAddress", streetAddress: page.address.street, addressLocality: page.address.locality, addressRegion: page.address.region, postalCode: page.address.postalCode, addressCountry: "PH" },
     amenityFeature: page.amenities.map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
   };
-  if (page.units) place.numberOfAccommodationUnits = page.units;
+  if (page.units && page.schemaType === "ApartmentComplex") place.numberOfAccommodationUnits = page.units;
   page.jsonld = {
     "@context": "https://schema.org",
     "@graph": [
