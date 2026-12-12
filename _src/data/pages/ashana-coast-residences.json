@@ -1,0 +1,45 @@
+{
+  "template": "property",
+  "slug": "ashana-coast-residences",
+  "path": "/allproperties/ashana-coast-residences",
+  "output": "allproperties/ashana-coast-residences.html",
+  "seo": {
+    "title": "Ashana Coast Residences Liloan | House and Lot by Contempo",
+    "description": "Ashana Coast Residences is a pre-selling coastal house-and-lot community in Catarman, Liloan, Cebu by Contempo Property. 128 smart-ready homes, ₱12M–₱18M.",
+    "primaryKeyword": "Ashana Coast Residences",
+    "secondaryKeywords": ["house and lot Liloan Cebu", "Contempo Property Holdings", "pre-selling house and lot Cebu", "coastal house and lot Cebu", "Liloan Cebu real estate", "Ashana Coast Liloan"],
+    "ogImage": "og/ashana-coast-residences-1200.jpg",
+    "ogImageAlt": "Street of two-storey homes at Ashana Coast Residences, Liloan, Cebu"
+  },
+  "name": "Ashana Coast Residences",
+  "status": "Pre-Selling",
+  "type": "House and Lot",
+  "schemaType": "Residence",
+  "units": 128,
+  "developer": "Contempo Property",
+  "developerLegal": "Contempo Property Holdings",
+  "price": "₱ 12M - ₱ 18M",
+  "address": {"display": "Catarman, Liloan, Cebu, 6002", "street": "Catarman", "locality": "Liloan", "region": "Cebu", "postalCode": "6002"},
+  "intro": [
+    "Ashana Coast Residences is a master-planned house-and-lot community by Contempo Property Holdings in Liloan, Cebu, designed around coastal living and a more self-sustaining way of living. The development combines modern, smart-ready homes with green-living features such as wider ventilation, natural lighting, rainwater catchment, and solar-ready roofs. Its planning also incorporates spaces for working, learning, fitness, and home gardening.",
+    "The community is planned with only 128 household units and offers two house models, Pearl and Coral. Community amenities include a two-level clubhouse with an infinity pool, fitness gym, function room, and viewing deck, together with a chapel, basketball court, playground, jogging trail, wellness zones, blooms park, edible garden, and barbecue stations. Located in Liloan near the seaside, Ashana Coast is also within reach of destinations such as Pier 88, Liloan Golf, and other developing commercial and civic facilities in the municipality."
+  ],
+  "summary": "Ashana Coast Residences is a coastal, self-sustaining house-and-lot community located in Liloan, Cebu. It offers 128 household units, smart-ready homes, green-living features, and community spaces designed around wellness, home gardening, and coastal living.",
+  "hero": {"img": "properties/ashana-coast-residences/hero", "w": [800, 1024, 1600, 1920], "width": 1920, "height": 1080, "alt": "Street of modern two-storey homes at Ashana Coast Residences, Liloan, Cebu"},
+  "amenitiesTitle": "What Do You Actually Have Here?",
+  "amenities": ["Elegant Entrance Gate", "Exclusive Clubhouse", "Infinity Pool", "Basketball Court", "Active Wellness Zone", "Barbecue Bay", "Blooms Garden", "Edible Garden", "Kid’s Playground", "Chapel", "Sea and Sky Viewing Deck", "Jogging Trail", "Multipurpose Function Room", "Alfresco Dining Spaces", "Meditation and Passive Gardens"],
+  "nearby": ["Pangea Beach – 700 meters", "Tayud Barangay Hall – 1.3 kilometers", "Tayud Elementary School – 1.5 kilometers", "Bagacay Point Lighthouse – 2.4 kilometers", "SM Consolacion – 6 kilometers", "Pacific Mall – 9.1 kilometers", "SM City Cebu – 14 kilometers"],
+  "gallery": [
+    {"img": "properties/ashana-coast-residences/house-front", "alt": "Two-storey modern house model with carport at Ashana Coast Residences", "wide": true},
+    {"img": "properties/ashana-coast-residences/entrance-gate", "alt": "Ashana Coast Residences entrance gate and guardhouse"},
+    {"img": "properties/ashana-coast-residences/kitchen", "alt": "Kitchen with breakfast bar inside an Ashana Coast Residences home"},
+    {"img": "properties/ashana-coast-residences/living-dining", "alt": "Living and dining area inside an Ashana Coast Residences home"},
+    {"img": "properties/ashana-coast-residences/house-exterior", "alt": "Ashana Coast Residences house exterior with covered garage"},
+    {"img": "properties/ashana-coast-residences/clubhouse-aerial", "alt": "Aerial view of the Ashana Coast clubhouse, infinity pool and basketball court", "wide": true}
+  ],
+  "galleryW": [640, 1024, 1600],
+  "plans": [],
+  "ctaTitle": "Ready to explore what living here could look like?",
+  "related": ["costa-mira-beachtown-mactan", "alto-ranudo", "north-grove"],
+  "breadcrumb": [["Home", "/"], ["All Properties", "/allproperties"], ["Ashana Coast Residences", "/allproperties/ashana-coast-residences"]]
+}

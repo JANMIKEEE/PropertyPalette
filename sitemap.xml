@@ -5,16 +5,6 @@
     <lastmod>2025-08-28</lastmod>
     <priority>1.0</priority>
   </url>
-  <url>
-    <loc>https://propertypaletteph.com</loc>
-    <lastmod>2025-08-28</lastmod>
-    <priority>1.o</priority>
-  </url>
-    <url>
-    <loc>https://propertypaletteph.com</loc>
-    <lastmod>2025-08-28</lastmod>
-    <priority>1.0</priority>
-  </url>
   
    <url>
     <loc>https://propertypaletteph.com/allproperties</loc>
@@ -88,7 +78,7 @@
   </url>
   
    <url>
-    <lochttps://propertypaletteph.com/allproperties/mandtra-residences</loc>
+    <loc>https://propertypaletteph.com/allproperties/mandtra-residences</loc>
     <lastmod>2025-08-28</lastmod>
     <priority>0.70</priority>
   </url>
@@ -126,7 +116,7 @@
   </url>
    <url>
     <loc>https://propertypaletteph.com/allproperties/ashana-coast-residences</loc>
-    <lastmod>2025-08-28</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.70</priority>
   </url>
    <url>
@@ -391,3 +381,15 @@
      <lastmod>2025-08-18</lastmod>
     <priority>0.50</priority>
   </url>
+
+  <url>
+    <loc>https://propertypaletteph.com/allproperties/alto-ranudo</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://propertypaletteph.com/location/cebu</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.90</priority>
+  </url>
+</urlset>

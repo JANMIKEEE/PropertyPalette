@@ -1,0 +1,64 @@
+{
+  "name": "Property Palette",
+  "url": "https://propertypaletteph.com",
+  "email": "info@propertypaletteph.com",
+  "phoneDisplay": "+63938 869 4235",
+  "phoneE164": "+639388694235",
+  "whatsapp": "639388694235",
+  "formEndpoint": "https://formsubmit.co/ajax/info@propertypaletteph.com",
+  "city": "Cebu City",
+  "country": "PH",
+  "tagline": "We redefine real estate with flexible, innovative solutions.",
+  "people": ["ENGR. JOHN MICHAEL L. BRIONES, RES", "HANNAH LOUISE B BELZA, CPA, RES"],
+  "copyright": "© 2026. All rights reserved",
+  "signature": "John and Hannah",
+  "social": [
+    {"name": "Facebook", "url": "https://facebook.com/propertypaletteph", "icon": "facebook"},
+    {"name": "Messenger", "url": "https://m.me/propertypaletteph", "icon": "messenger"},
+    {"name": "Instagram", "url": "https://instagram.com/propertypaletteph", "icon": "instagram"},
+    {"name": "TikTok", "url": "https://tiktok.com/@propertypaletteph", "icon": "tiktok"},
+    {"name": "YouTube", "url": "https://youtube.com/@propertypaletteph", "icon": "youtube"},
+    {"name": "Email", "url": "mailto:info@propertypaletteph.com", "icon": "email"}
+  ],
+  "nav": [
+    {"label": "Home", "href": "/"},
+    {"label": "About Us", "href": "/about-us"},
+    {"label": "Properties", "menu": [
+      {"label": "All Properties", "note": "Prime Investment", "href": "/allproperties"},
+      {"label": "House and Lot", "note": "Dynamic space", "href": "/property-type/houseandlot"},
+      {"label": "Condominium", "note": "Convenience and Comfort", "href": "/property-type/condominium"},
+      {"label": "High-End Property", "note": "Luxury Living", "href": "/property-type/highendproperties"},
+      {"label": "Office Space", "note": "Professional Workplace", "href": "/property-type/officespace"},
+      {"label": "Brokerage", "href": "/website-construction"}
+    ]},
+    {"label": "Location", "menu": [
+      {"label": "Cebu", "href": "/location/cebu"},
+      {"label": "NCR", "href": "/location/ncr"},
+      {"label": "Bicol", "href": "/location/bicol"},
+      {"label": "Bulacan", "href": "/location/bulacan"},
+      {"label": "Cavite", "href": "/location/cavite"},
+      {"label": "Davao", "href": "/website-construction"},
+      {"label": "Iloilo", "href": "/location/iloilo"},
+      {"label": "Laguna", "href": "/location/laguna"},
+      {"label": "Cagayan de Oro", "href": "/location/cagayandeoro"}
+    ]},
+    {"label": "Follow Us", "menu": [
+      {"label": "Facebook", "href": "https://facebook.com/propertypaletteph", "external": true},
+      {"label": "Instagram", "href": "https://instagram.com/propertypaletteph", "external": true},
+      {"label": "TikTok", "href": "https://tiktok.com/@propertypaletteph", "external": true},
+      {"label": "YouTube", "href": "https://youtube.com/@propertypaletteph", "external": true}
+    ]},
+    {"label": "Blog", "href": "/blog"},
+    {"label": "Contact Us", "href": "/contact-us"}
+  ],
+  "footer": [
+    {"title": "Main Pages", "links": [
+      {"label": "Home", "href": "/"}, {"label": "Contact Us", "href": "/contact-us"},
+      {"label": "Blog", "href": "/blog"}, {"label": "About Us", "href": "/about-us"}
+    ]},
+    {"title": "Categories", "links": [
+      {"label": "All Properties", "href": "/allproperties"}, {"label": "House and Lot", "href": "/property-type/houseandlot"},
+      {"label": "High-End Property", "href": "/property-type/highendproperties"}, {"label": "Condominium", "href": "/property-type/condominium"}
+    ]}
+  ]
+}
