@@ -7,6 +7,10 @@ each export.
 
 ## After every Framer export
 
+This now runs automatically: `.github/workflows/seo-postprocess.yml` runs the
+script on every push to `main`, commits the result and asks GitHub Pages to
+rebuild. Uploading a fresh export is enough. To run it by hand instead:
+
 ```bash
 python3 seo/postprocess.py --check   # optional: see how many pages would change
 python3 seo/postprocess.py           # apply the fixes, regenerate sitemap.xml
