@@ -1,0 +1,145 @@
+{
+  "_comment": "Hand-written titles and meta descriptions for pages whose exported metadata was generic, duplicated or wrong. Facts come from each page's own visible content. Used by seo/postprocess.py.",
+  "/": {
+    "title": "Property Palette | Condos & House and Lot for Sale in Cebu, PH",
+    "description": "Find condos, house and lot, and investment properties in Cebu, Metro Manila, Cavite, Laguna, Iloilo and more. Ask about prices, available units and site visits."
+  },
+  "/property-type/condominium/": {
+    "title": "Condos for Sale in Cebu & the Philippines | Property Palette",
+    "description": "Browse pre-selling and ready-for-occupancy condominiums in Cebu, Mandaue, Mactan, Metro Manila, Iloilo and Cagayan de Oro. Inquire for prices and available units."
+  },
+  "/property-type/houseandlot/": {
+    "title": "House and Lot for Sale in Cebu & PH | Property Palette",
+    "description": "Explore house and lot communities in Cebu, Cavite, Laguna, Bulacan, Iloilo, Cagayan de Oro and Bicol. Ask about model houses, payment terms and site tours."
+  },
+  "/property-type/highendproperties/": {
+    "title": "Luxury Properties in Cebu and Makati | Property Palette",
+    "description": "Discover high-end condominiums and luxury residences in Cebu IT Park, Cebu Business Park, Mactan, Makati and BGC. Request an online presentation or a private viewing."
+  },
+  "/property-type/officespace/": {
+    "title": "Office Spaces for Sale in Cebu | Property Palette",
+    "description": "View office spaces for sale in Cebu, including Cebu Exchange in Lahug and Astra Centre in Banilad, Mandaue. Ask about available floors, sizes and pricing."
+  },
+  "/blog/": {
+    "title": "Real Estate Blog: Cebu & PH Property Guides | Property Palette",
+    "description": "Guides on buying property in Cebu and the Philippines: OFW buying tips, pre-selling vs RFO, location guides, infrastructure updates and project reviews."
+  },
+  "/allproperties/aruga/": {
+    "title": "Aruga Resort and Residences Mactan by Rockwell | Property Palette",
+    "description": "Aruga Resort and Residences is a pre-selling beachfront residential-resort development by Rockwell Land in Punta Engaño, Lapu-Lapu City, Mactan. Inquire for units."
+  },
+  "/allproperties/avida-towers-verge/": {
+    "title": "Avida Towers Verge Mandaluyong | Pre-Selling Condo",
+    "description": "Avida Towers Verge is a pre-selling high-rise condominium by Avida Land in Barangay Highway Hills, Mandaluyong City. Ask Property Palette about units and payment terms."
+  },
+  "/allproperties/bauhinia/": {
+    "title": "Shang Bauhinia Residences Cebu | Luxury Condo in Kasambagan",
+    "description": "Shang Bauhinia Residences by Shang Properties is a pre-selling luxury condominium on Gov. Cuenco Avenue, Kasambagan, Cebu City. Inquire for prices and floor plans."
+  },
+  "/allproperties/be-u-talamban/": {
+    "description": "BE U Talamban is a pre-selling condominium in Talamban, Cebu City, close to the USC Talamban campus. Ask Property Palette about studio units, prices and payment terms."
+  },
+  "/allproperties/breeza-coves-mactan/": {
+    "description": "Breeza Coves is a low-density house and lot community by Priland along Timpolok Road, Babag 1, Lapu-Lapu City, Mactan. Inquire about lot sizes, house models and terms."
+  },
+  "/allproperties/danarra-south/": {
+    "description": "Danarra South is a pre-selling house and lot community by King Properties in Tungkop, Minglanilla, Cebu, developed with Hankyu Hanshin. Ask about models and prices."
+  },
+  "/allproperties/eastland-estate/": {
+    "title": "Eastland Estate Liloan Cebu | House and Lot for Sale",
+    "description": "Eastland Estate is a pre-selling gated house and lot subdivision in Barangay Yati, Liloan, Cebu, near Consolacion. Ask Property Palette about house models and prices."
+  },
+  "/allproperties/emerald-estates/": {
+    "title": "Emerald Estates Oton Iloilo | House and Lot for Sale",
+    "description": "Emerald Estates is a pre-selling house and lot subdivision by WeeComm along Pakiad Road in Oton, Iloilo. Inquire about available lots, house models and payment terms."
+  },
+  "/allproperties/futura-monte/": {
+    "title": "Futura Monte Naga City by Filinvest | Pre-Selling Condo",
+    "description": "Futura Monte is a pre-selling mid-rise condominium by Filinvest along Roxas Avenue, Barangay Triangulo, Naga City, Camarines Sur. Ask about units and payment terms."
+  },
+  "/allproperties/grand-residences/": {
+    "description": "Grand Residences Cebu is a ready-for-occupancy condominium by Grand Land (Gaisano Group) on Gov. M. Cuenco Avenue, Kasambagan, Cebu City. Inquire for available units."
+  },
+  "/allproperties/idesia-cabuyao/": {
+    "description": "Idesia Cabuyao is a pre-selling Asian-inspired house and lot community by P.A. Properties and Hankyu Hanshin in Marinig, Cabuyao City, Laguna. Ask about house models."
+  },
+  "/allproperties/idesia-san-jose-del-monte/": {
+    "title": "Idesia San Jose del Monte Bulacan | House and Lot for Sale",
+    "description": "Idesia San Jose del Monte is a pre-selling house and lot community by P.A. Properties Hankyu Hanshin in Sapang Palay, San Jose del Monte City, Bulacan. Inquire today."
+  },
+  "/allproperties/intalio-flats/": {
+    "title": "Intalio Flats Cagayan de Oro | Pre-Selling Condo",
+    "description": "Intalio Flats is a pre-selling multi-tower condominium by WeeComm in Barangay Kauswagan, Cagayan de Oro City. Ask Property Palette about units, prices and terms."
+  },
+  "/allproperties/j-tower-residences/": {
+    "title": "J Tower Residences Mandaue | RFO Condo Beside J Mall",
+    "description": "J Tower Residences is a 40-storey ready-for-occupancy condominium on L. Jayme Street, Bakilid, Mandaue City, connected to J Mall. Inquire for available units."
+  },
+  "/allproperties/lincoln-at-ipi-center/": {
+    "title": "Lincoln at IPI Center Cebu by Rockwell | Pre-Selling Condo",
+    "description": "Lincoln at IPI Center is a pre-selling Rockwell Land condominium in Kasambagan, Cebu City, inside the mixed-use IPI Center. Ask about units, prices and payment terms."
+  },
+  "/allproperties/lucima-residences/": {
+    "title": "Lucima Residences Cebu Business Park by Arthaland",
+    "description": "Lucima is a pre-selling 37-storey sustainable condominium by Arthaland at Cardinal Rosales Avenue and Samar Loop, Cebu Business Park, Cebu City. Inquire for units."
+  },
+  "/allproperties/mandani-bay-residential/": {
+    "title": "Mandani Bay Mandaue | Waterfront Condos for Sale",
+    "description": "Mandani Bay is a 20-hectare waterfront township by HTLand along F.E. Zuellig Avenue, Mandaue City, Cebu. Ask Property Palette about pre-selling condo units."
+  },
+  "/allproperties/minglanilla-highlands/": {
+    "title": "Minglanilla Highlands Cebu | House and Lot for Sale",
+    "description": "Minglanilla Highlands is a hillside residential township by SterlingLand in Minglanilla, Cebu, with views toward the sea and Cebu City. Inquire about lots and homes."
+  },
+  "/allproperties/one-manresa-place/": {
+    "description": "One Manresa Place is a pre-selling Cebu Landmasters condominium in Manresa Town, Upper Balulang, Cagayan de Oro, beside Xavier University's Masterson Campus."
+  },
+  "/allproperties/phirst-park-calamba/": {
+    "title": "PHirst Park Homes Calamba Laguna | House and Lot",
+    "description": "PHirst Park Homes Calamba is a pre-selling house and lot community by Century Properties and Mitsubishi in Barangay Palo Alto, Calamba, Laguna. Inquire for models."
+  },
+  "/allproperties/s-residences/": {
+    "title": "S Residences Pasay by SMDC | RFO Condo near Mall of Asia",
+    "description": "S Residences is a ready-for-occupancy SMDC condominium in the Mall of Asia Complex, Pasay City, with 2,395 units in three towers. Ask about available units."
+  },
+  "/allproperties/sea-residences/": {
+    "title": "Sea Residences Pasay by SMDC | RFO Condo at MOA",
+    "description": "Sea Residences is a resort-inspired, ready-for-occupancy SMDC condominium on Sunrise Drive in the Mall of Asia Complex, Pasay City. Inquire for available units."
+  },
+  "/allproperties/southprime-flats/": {
+    "title": "Southprime Flats Mandurriao Iloilo | Pre-Selling Condo",
+    "description": "The Southprime Flats is a pre-selling condominium by WeeComm and Iloilo Southprime Developers on Q. Abeto Street, Mandurriao, Iloilo City. Ask about units and terms."
+  },
+  "/allproperties/southwind-san-pedro/": {
+    "title": "Southwind San Pedro Laguna by Filinvest | House and Lot",
+    "description": "Southwind is a pre-selling house and lot community by Filinvest in Barangay San Antonio, San Pedro, Laguna, within South Peak. Inquire about house models and prices."
+  },
+  "/allproperties/taft-east-gate/": {
+    "title": "Taft East Gate Cebu | RFO Condo near Cebu Business Park",
+    "description": "Taft East Gate is a ready-for-occupancy mixed-use development by Taft Properties at Pope John Paul II and Cardinal Rosales Avenues, Mabolo, Cebu City. Inquire today."
+  },
+  "/allproperties/the-albany/": {
+    "title": "The Albany McKinley West BGC by Megaworld | Luxury Condo",
+    "description": "The Albany is a pre-selling luxury condominium by Megaworld on Le Grand Avenue, McKinley West, Fort Bonifacio, Taguig City. Request prices and an online presentation."
+  },
+  "/allproperties/the-estate-makati/": {
+    "title": "The Estate Makati by SMDC and Federal Land | Luxury Condo",
+    "description": "The Estate Makati is a pre-selling luxury high-rise on Ayala Avenue, Makati City, by SMDC and Federal Land, designed by Foster + Partners. Inquire for units."
+  },
+  "/allproperties/the-highline-by-avenir/": {
+    "title": "The Highline by Avenir Mandaue | RFO Condo",
+    "description": "The Highline by Avenir is a ready-for-occupancy condominium in Bakilid, Mandaue City, Cebu, combining residential and office floors. Ask about available units."
+  },
+  "/allproperties/the-orabella/": {
+    "title": "The Orabella Quezon City by DMCI Homes | Pre-Selling Condo",
+    "description": "The Orabella is a pre-selling tropical high-rise condominium by DMCI Homes on 21st Avenue near P. Tuazon, Cubao, Quezon City. Ask about units and payment terms."
+  },
+  "/allproperties/uma-residences/": {
+    "title": "UMA Residences Naga City | RFO Condo and Condotel",
+    "description": "UMA Residences is a ready-for-occupancy condominium and condotel development on Magsaysay Avenue, Naga City, Camarines Sur. Inquire for available units."
+  },
+  "/allproperties/via-verde/": {
+    "title": "Via Verde Legazpi City | Solar-Powered House and Lot",
+    "description": "Via Verde is a pre-selling solar-powered house and lot subdivision by Imperial Homes in Homapon and Estanza, Legazpi City, Albay. Ask about house models and terms."
+  }
+}

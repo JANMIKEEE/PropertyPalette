@@ -1,0 +1,599 @@
+#!/usr/bin/env python3
+"""SEO post-processing for the Property Palette static export.
+
+The site is exported from Framer and uploaded to this repository. A fresh
+export brings back the problems this script fixes, so run it after every
+export, from the repository root:
+
+    python3 seo/postprocess.py            # rewrite pages in place
+    python3 seo/postprocess.py --check    # report what would change, write nothing
+
+It is idempotent: running it twice gives the same result.
+
+What it does, and only in <head> and just before </body> (never inside the
+Framer-rendered #main, so layout, design and animations are untouched):
+
+  1. Removes the render-blocking script loaded from the Framer staging host
+     (propertypaletteph.framer.wiki).
+  2. Removes "noindex" from pages that should be in Google (blog articles,
+     listings, location pages). 404, thank-you and privacy pages stay noindex.
+  3. Sets one canonical URL and og:url per page on propertypaletteph.com
+     (exports from the staging host point them at framer.wiki).
+  4. Replaces generic or duplicated titles and meta descriptions:
+     - pages listed in seo/page-overrides.json get those values;
+     - blog articles get their own headline and opening paragraph.
+     Open Graph and Twitter tags are kept in step.
+  5. Replaces the hand-made JSON-LD blocks with one accurate @graph per page:
+     WebSite, RealEstateAgent, WebPage/CollectionPage, BreadcrumbList, and
+     BlogPosting or ApartmentComplex/Residence where the page supports it.
+     Only facts visible on the page or in the site footer are used.
+  6. Removes the duplicate GA4 install (two configs = every page view counted
+     twice) and keeps Framer's own GA4 snippet.
+  7. Adds a small inquiry-tracking script (GA4 events, see seo/README.md).
+  8. Regenerates sitemap.xml from the indexable pages.
+"""
+import argparse
+import datetime
+import glob
+import html
+import json
+import os
+import re
+import sys
+from urllib.parse import quote
+
+SITE = "https://propertypaletteph.com"
+GA_ID = "G-40NHKG1VW7"
+ORG_ID = SITE + "/#organization"
+WEBSITE_ID = SITE + "/#website"
+LOGO = SITE + "/assets/logo.png"
+NOINDEX_PATHS = {"/404.html", "/thank-you/", "/privacy-policy/"}
+SAME_AS = [
+    "https://facebook.com/propertypaletteph",
+    "https://instagram.com/propertypaletteph",
+    "https://tiktok.com/@propertypaletteph",
+    "https://youtube.com/@propertypaletteph",
+]
+AREAS = ["Cebu", "Metro Manila", "Cavite", "Laguna", "Bulacan", "Iloilo",
+         "Cagayan de Oro", "Camarines Sur", "Albay"]
+LOCATION_NAMES = {
+    "cebu": "Cebu", "ncr": "Metro Manila", "cavite": "Cavite", "laguna": "Laguna",
+    "bulacan": "Bulacan", "iloilo": "Iloilo", "cagayandeoro": "Cagayan de Oro",
+    "bicol": "Bicol",
+}
+TYPE_NAMES = {
+    "condominium": "Condominium", "houseandlot": "House and Lot",
+    "highendproperties": "High-End Properties", "officespace": "Office Spaces",
+}
+GENERIC_TITLES = {
+    "Property Palette Blog", "Property Palette Real Estate",
+    "Property Palette - All Real Estate Property Listings",
+}
+GENERIC_DESC_PREFIXES = (
+    "Stay updated with the latest real estate news",
+    "Welcome to Property Palette! We make finding",
+    "Explore a wide portfolio of properties curated",
+)
+
+START, END = "<!-- pp-seo:start -->", "<!-- pp-seo:end -->"
+TSTART, TEND = "<!-- pp-track:start -->", "<!-- pp-track:end -->"
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def text(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def trim(s, n=158):
+    s = re.sub(r"\s+", " ", s).strip()
+    if len(s) <= n:
+        return s
+    cut = s[: n - 1].rsplit(" ", 1)[0].rstrip(",;:–-")
+    return cut + "…"
+
+
+def page_path(root, f):
+    rel = os.path.relpath(f, root).replace(os.sep, "/")
+    if rel == "index.html":
+        return "/"
+    if rel.endswith("/index.html"):
+        return "/" + rel[: -len("index.html")]
+    return "/" + rel
+
+
+def url_for(path):
+    return SITE + quote(path, safe="/()-._~!$&'*+,;=:@")
+
+
+def main_html(s):
+    i = s.find('<div id="main"')
+    return s[i:] if i >= 0 else ""
+
+
+def visible_items(s):
+    """Text items of the rendered page, in order, split on tags."""
+    body = main_html(s)
+    body = re.sub(r"<(script|style)\b[\s\S]*?</\1>", " ", body)
+    parts = [text(x) for x in re.split(r"<[^>]+>", body)]
+    return [p for p in parts if p]
+
+
+# ---------------------------------------------------------------- page facts
+
+def property_facts(s):
+    items = visible_items(s)
+    try:
+        i = items.index("Contact Us")
+    except ValueError:
+        return None
+    status, ptype, name = items[i + 1: i + 4]
+    paras = [text(p) for p in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", main_html(s))]
+    intro = next((p for p in paras if len(p) > 120 and p.startswith(name.split()[0])), "")
+    if not intro:
+        intro = next((p for p in paras if len(p) > 120), "")
+    locs = [k for k, x in enumerate(items) if x == "Location"]
+    addr = items[locs[-1] + 1] if locs else ""
+    return {"status": status, "type": ptype, "name": name, "intro": intro, "address": addr}
+
+
+def parse_address(addr):
+    addr = addr.replace("CIty", "City")
+    parts = [p.strip() for p in addr.split(",") if p.strip()]
+    postal = None
+    if parts:
+        m = re.match(r"^(.*?)\s*(\d{4})$", parts[-1])
+        if m:
+            postal = m.group(2)
+            parts[-1] = m.group(1).strip()
+            if not parts[-1]:
+                parts.pop()
+    out = {"@type": "PostalAddress", "addressCountry": "PH"}
+    if parts:
+        city = next((p for p in reversed(parts) if "City" in p or p in ("Liloan", "Minglanilla", "Consolacion", "Compostela", "Baliwag", "Dasmariñas", "San Pedro", "Calamba", "Oton")), parts[-1])
+        idx = parts.index(city)
+        out["addressLocality"] = city
+        if idx + 1 < len(parts):
+            out["addressRegion"] = ", ".join(parts[idx + 1:])
+        if idx > 0:
+            out["streetAddress"] = ", ".join(parts[:idx])
+    if postal:
+        out["postalCode"] = postal
+    return out
+
+
+def blog_facts(s, slug):
+    items = visible_items(s)
+    facts = {}
+    # The CMS record for this article is serialized in the page; the first
+    # "date" value after the article's slug query is its publication date.
+    k = s.find('\\"value\\":\\"%s\\"' % slug)
+    if k < 0:
+        k = 0
+    seg = s[k:k + 200000]
+    m = re.search(r'"date","(\d{4}-\d{2}-\d{2})T', seg)
+    if m:
+        facts["date"] = m.group(1)
+    m = re.search(r'"responsiveimage",\{"src":\d+[^}]*\},"(https://framerusercontent\.com/images/[^"]+)"', seg)
+    if m:
+        facts["image"] = m.group(1).split("?")[0]
+    try:
+        i = items.index("Contact Us")
+        cat, title = items[i + 1], items[i + 2]
+        facts["category"], facts["headline"] = cat, title
+    except (ValueError, IndexError):
+        pass
+    h2 = re.search(r"<h2\b[^>]*>([\s\S]*?)</h2>", main_html(s))
+    if h2 and not facts.get("headline"):
+        facts["headline"] = text(h2.group(1))
+    paras = [text(p) for p in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", main_html(s))]
+    facts["lead"] = " ".join([p for p in paras if len(p) > 80][:2])
+    return facts
+
+
+# ------------------------------------------------------------ head editing
+
+def strip_tag(s, pattern):
+    return re.sub(pattern, "", s, flags=re.I | re.S)
+
+
+def get_meta(s, attr, key):
+    m = re.search(r'<meta %s="%s" content=\s*"(.*?)"' % (attr, re.escape(key)), s, re.S)
+    return html.unescape(re.sub(r"\s+", " ", m.group(1))).strip() if m else None
+
+
+def set_meta(s, attr, key, value):
+    pat = r'(<meta %s="%s" content=)\s*"(.*?)"' % (attr, re.escape(key))
+    if re.search(pat, s, re.S):
+        return re.sub(pat, lambda m: m.group(1) + '"' + esc(value) + '"', s, count=1, flags=re.S)
+    return s
+
+
+def remove_extra_meta(s, attr, key):
+    pat = r'\s*<meta %s="%s" content=\s*"[^"]*"\s*/?>' % (attr, re.escape(key))
+    found = list(re.finditer(pat, s, re.S))
+    for m in reversed(found[1:]):
+        s = s[: m.start()] + s[m.end():]
+    return s
+
+
+def dedupe_ga(s):
+    configs = re.findall(r"gtag\('config',\s*'%s'\)" % GA_ID, s)
+    loaders = re.findall(r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=%s"></script>' % GA_ID, s)
+    if len(configs) <= 1 and len(loaders) <= 1:
+        return s
+    # Hand-added block near the top of <head>: comment + loader + inline config.
+    hand = re.compile(
+        r"\s*<!-- Global site tag \(gtag\.js\) - Google Analytics -->\s*"
+        r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=%s"></script>\s*'
+        r"<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];\s*"
+        r"function gtag\(\)\{window\.dataLayer\.push\(arguments\);\}\s*"
+        r"gtag\('js', new Date\(\)\);\s*gtag\('config', '%s'\);\s*</script>" % (GA_ID, GA_ID))
+    if len(configs) > 1:
+        s = hand.sub("", s, count=1)
+    # Two identical async loaders left: keep the last (Framer's).
+    loaders = list(re.finditer(r'[ \t]*<script async src="https://www\.googletagmanager\.com/gtag/js\?id=%s"></script>\n?' % GA_ID, s))
+    for m in reversed(loaders[:-1]):
+        s = s[: m.start()] + s[m.end():]
+    return s
+
+
+def jsonld(graph):
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    data = data.replace("</", "<\\/")
+    return '<script type="application/ld+json">\n' + data + "\n</script>"
+
+
+def org_node():
+    return {
+        "@type": "RealEstateAgent",
+        "@id": ORG_ID,
+        "name": "Property Palette",
+        "alternateName": "Property Palette PH",
+        "url": SITE + "/",
+        "logo": LOGO,
+        "image": LOGO,
+        "telephone": "+63 938 869 4235",
+        "email": "info@propertypaletteph.com",
+        "address": {"@type": "PostalAddress", "addressLocality": "Cebu City", "addressCountry": "PH"},
+        "areaServed": [{"@type": "AdministrativeArea", "name": a} for a in AREAS],
+        "sameAs": SAME_AS,
+    }
+
+
+def website_node():
+    return {"@type": "WebSite", "@id": WEBSITE_ID, "url": SITE + "/", "name": "Property Palette",
+            "alternateName": "Property Palette PH", "publisher": {"@id": ORG_ID}, "inLanguage": "en-PH"}
+
+
+def breadcrumbs(url, trail):
+    return {"@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u}
+                                for i, (n, u) in enumerate(trail)]}
+
+
+# ------------------------------------------------------------------ main
+
+def process(root, f, overrides, today):
+    path = page_path(root, f)
+    s = open(f, encoding="utf-8", newline="").read()
+    orig = s
+    url = url_for(path) if path != "/404.html" else None
+    indexable = path not in NOINDEX_PATHS
+    info = {"path": path, "url": url, "indexable": indexable}
+
+    # 1. staging-host script
+    s = re.sub(r"<script type='text/javascript' src='https://propertypaletteph\.framer\.wiki/[^']*'></script>", "", s)
+
+    # 2. robots
+    if indexable:
+        s = strip_tag(s, r'\s*<meta name="robots" content="noindex"\s*/?>')
+
+    # 3. canonical + og:url (re-added in the managed block)
+    s = strip_tag(s, r'\s*<link rel="canonical" href="[^"]*"[^>]*>')
+    s = strip_tag(s, r'\s*<meta property="og:url" content="[^"]*"\s*/?>')
+
+    # remove the previous managed block and the hand-made JSON-LD
+    s = re.sub(r"\n?" + re.escape(START) + r"[\s\S]*?" + re.escape(END), "", s)
+    s = re.sub(re.escape(TSTART) + r"[\s\S]*?" + re.escape(TEND) + r"\n?", "", s)
+    head_end = s.find('<div id="main"')
+    head, rest = s[:head_end], s[head_end:]
+    head = re.sub(r'\s*(<!--[^>]*-->\s*)?<script type="application/ld\+json">[\s\S]*?</script>(\s*<!-- END SITE NAME -->)?', "", head)
+
+    # 4. title / description
+    head = remove_extra_meta(head, "name", "description")
+    t = re.search(r"<title>(.*?)</title>", head, re.S)
+    title = html.unescape(t.group(1)).strip() if t else ""
+    desc = get_meta(head, "name", "description") or ""
+    ov = overrides.get(path, {})
+    kind = ("home" if path == "/" else
+            "property" if re.match(r"^/allproperties/[^/]+/$", path) else
+            "article" if re.match(r"^/blog/[^/]+/$", path) else
+            "location" if path.startswith("/location/") else
+            "ptype" if path.startswith("/property-type/") else
+            "listing" if path in ("/allproperties/", "/blog/") else "page")
+    facts = {}
+    if kind == "property":
+        facts = property_facts(s) or {}
+    elif kind == "article":
+        facts = blog_facts(s, path.strip("/").split("/")[-1])
+    new_title, new_desc = ov.get("title"), ov.get("description")
+    if kind == "article":
+        if title in GENERIC_TITLES and facts.get("headline"):
+            h = facts["headline"]
+            new_title = new_title or (h if len(h) > 48 else h + " | Property Palette")
+        if (not desc or desc.startswith(GENERIC_DESC_PREFIXES)) and facts.get("lead"):
+            new_desc = new_desc or trim(facts["lead"])
+    if kind == "property" and not new_desc and desc.startswith(GENERIC_DESC_PREFIXES) and facts.get("intro"):
+        new_desc = trim(facts["intro"])
+    if new_title and new_title != title:
+        head = head.replace(t.group(0), "<title>" + esc(new_title) + "</title>", 1)
+        title = new_title
+    if new_desc and new_desc != desc:
+        desc = new_desc
+    head = set_meta(head, "name", "description", desc)
+    for attr, key, val in (("property", "og:title", title), ("name", "twitter:title", title),
+                           ("property", "og:description", desc), ("name", "twitter:description", desc)):
+        head = set_meta(head, attr, key, val)
+    image = get_meta(head, "property", "og:image")
+    if kind == "article":
+        if facts.get("image") and (not image or "framerusercontent.com/assets/" in image):
+            image = facts["image"]
+            head = set_meta(head, "property", "og:image", image)
+            head = set_meta(head, "name", "twitter:image", image)
+        head = set_meta(head, "property", "og:type", "article")
+
+    # 6. GA4
+    head = dedupe_ga(head)
+
+    # 5. structured data
+    graph = [website_node(), org_node()]
+    if url:
+        page_type = {"home": "WebPage", "property": "WebPage", "article": "WebPage",
+                     "location": "CollectionPage", "ptype": "CollectionPage",
+                     "listing": "CollectionPage"}.get(kind, "WebPage")
+        if path == "/about-us/":
+            page_type = "AboutPage"
+        if path == "/contact-us/":
+            page_type = "ContactPage"
+        page = {"@type": page_type, "@id": url + "#webpage", "url": url, "name": title,
+                "description": desc, "isPartOf": {"@id": WEBSITE_ID}, "inLanguage": "en-PH"}
+        if image:
+            page["primaryImageOfPage"] = {"@type": "ImageObject", "url": image}
+        if kind == "home":
+            page["about"] = {"@id": ORG_ID}
+        trail = [("Home", SITE + "/")]
+        if kind == "property":
+            trail += [("All Properties", url_for("/allproperties/")), (facts.get("name") or title, url)]
+        elif kind == "article":
+            trail += [("Blog", url_for("/blog/")), (facts.get("headline") or title, url)]
+        elif kind == "location":
+            trail += [(LOCATION_NAMES.get(path.strip("/").split("/")[-1], title), url)]
+        elif kind == "ptype":
+            trail += [(TYPE_NAMES.get(path.strip("/").split("/")[-1], title), url)]
+        elif kind != "home":
+            trail += [(title.split("|")[0].split(" - ")[0].strip(), url)]
+        if kind != "home":
+            graph.append(breadcrumbs(url, trail))
+            page["breadcrumb"] = {"@id": url + "#breadcrumb"}
+        graph.append(page)
+        if kind == "property" and facts.get("name"):
+            intro = facts.get("intro", "").lower()
+            ptype = facts.get("type", "")
+            if ptype == "Condominium" or (ptype == "High-End Property" and "condominium" in intro):
+                rtype = "ApartmentComplex"
+            elif ptype == "House and Lot" or "house-and-lot" in intro or "subdivision" in intro:
+                rtype = "Residence"
+            else:
+                rtype = "Place"
+            res = {"@type": rtype, "@id": url + "#property", "name": facts["name"], "url": url,
+                   "description": trim(facts.get("intro") or desc, 300)}
+            if image:
+                res["image"] = image
+            if facts.get("address"):
+                res["address"] = parse_address(facts["address"])
+            graph.append(res)
+            page["mainEntity"] = {"@id": url + "#property"}
+            info["property_name"] = facts["name"]
+        if kind == "article" and facts.get("headline"):
+            post = {"@type": "BlogPosting", "@id": url + "#article", "headline": facts["headline"][:110],
+                    "description": desc, "mainEntityOfPage": {"@id": url + "#webpage"},
+                    "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "inLanguage": "en-PH"}
+            if image:
+                post["image"] = image
+            if facts.get("date"):
+                post["datePublished"] = facts["date"]
+            if facts.get("category"):
+                post["articleSection"] = facts["category"]
+            graph.append(post)
+
+    block = [START]
+    if url:
+        block.append('<link rel="canonical" href="%s">' % esc(url))
+        block.append('<meta property="og:url" content="%s">' % esc(url))
+    block.append('<meta property="og:site_name" content="Property Palette">')
+    block.append('<meta property="og:locale" content="en_PH">')
+    if not get_meta(head, "property", "og:image") and image:
+        block.append('<meta property="og:image" content="%s">' % esc(image))
+    if url:
+        guard = HEAD_GUARD_JS.replace("__CFG__", json.dumps({
+            "o": SITE, "p": url[len(SITE):], "t": title, "d": desc,
+            "ni": sorted(NOINDEX_PATHS)}, ensure_ascii=False).replace("</", "<\\/"))
+        block.append("<script>" + guard + "</script>")
+    block.append(jsonld(graph))
+    block.append(END)
+    t2 = re.search(r"</title>", head)
+    pos = t2.end() if t2 else head.find("<head>") + 6
+    head = head[:pos] + "\n" + "\n".join(block) + head[pos:]
+
+    # 7. tracking
+    page_info = {"type": kind}
+    if info.get("property_name"):
+        page_info["property"] = info["property_name"]
+    tracker = TRACKING_JS.replace("__PAGE__", json.dumps(page_info, ensure_ascii=False).replace("</", "<\\/"))
+    snippet = TSTART + "\n<script>" + tracker + "</script>\n" + TEND + "\n</body>"
+    b = rest.rfind("</body>")
+    if b >= 0:
+        rest = rest[:b] + snippet + rest[b + len("</body>"):]
+
+    s = head + rest
+    info["title"], info["description"], info["changed"] = title, desc, s != orig
+    return s, info
+
+
+# Framer's runtime rewrites <title>, the description and the canonical after the
+# page loads (it still believes the site lives on propertypaletteph.framer.wiki).
+# Google indexes the rendered page, so this guard puts the correct values back
+# whenever Framer changes them. Title and description are only enforced on the
+# URL the page was loaded for, so client-side navigation keeps Framer's values.
+HEAD_GUARD_JS = r"""
+(function(){
+ var c=__CFG__,busy=false;
+ function norm(p){return /\.html$/.test(p)||p.slice(-1)==='/'?p:p+'/';}
+ function meta(sel){return document.querySelector(sel);}
+ function fix(){
+  if(busy)return;busy=true;
+  try{
+   var path=norm(location.pathname),url=c.o+path;
+   var links=document.querySelectorAll('link[rel="canonical"]');
+   for(var i=1;i<links.length;i++)links[i].parentNode.removeChild(links[i]);
+   var l=links[0];
+   if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l);}
+   if(l.getAttribute('href')!==url)l.setAttribute('href',url);
+   var og=meta('meta[property="og:url"]');if(og&&og.getAttribute('content')!==url)og.setAttribute('content',url);
+   if(c.ni.indexOf(path)<0){
+    var r=document.querySelectorAll('meta[name="robots"]');
+    for(var j=0;j<r.length;j++)if(/noindex/i.test(r[j].getAttribute('content')||''))r[j].parentNode.removeChild(r[j]);
+   }
+   if(path===c.p){
+    if(document.title!==c.t)document.title=c.t;
+    var d=meta('meta[name="description"]');if(d&&d.getAttribute('content')!==c.d)d.setAttribute('content',c.d);
+   }
+  }finally{busy=false;}
+ }
+ fix();
+ if(window.MutationObserver)new MutationObserver(fix).observe(document.head,{childList:true,subtree:true,attributes:true,characterData:true});
+})();
+""".strip()
+
+
+TRACKING_JS = r"""
+(function(){
+ if(window.__ppTrack)return;window.__ppTrack=1;
+ var page=__PAGE__,lastSubmit=0;
+ function send(name,params){
+  params=params||{};params.page_type=page.type;
+  if(page.property)params.property_name=page.property;
+  window.dataLayer=window.dataLayer||[];
+  if(typeof window.gtag!=='function'){window.gtag=function(){window.dataLayer.push(arguments);};}
+  window.gtag('event',name,params);
+ }
+ function method(h){
+  if(/^tel:/i.test(h))return'phone';
+  if(/^sms:/i.test(h))return'sms';
+  if(/^mailto:/i.test(h)||/mail\.google\.com/i.test(h))return'email';
+  if(/wa\.me\/|whatsapp\.com/i.test(h))return'whatsapp';
+  if(/m\.me\/|messenger\.com/i.test(h))return'messenger';
+  return null;
+ }
+ document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+  var h=a.getAttribute('href')||'',m=method(h);
+  if(m){send('contact_click',{contact_method:m,link_url:h.slice(0,100)});return;}
+  var u;try{u=new URL(a.href,location.href);}catch(err){return;}
+  if(u.host!==location.host)return;
+  if(page.type==='article'&&/^\/allproperties\/[^\/]+/.test(u.pathname)){send('blog_to_property_click',{link_url:u.pathname});}
+  if(/^\/contact-us/.test(u.pathname)&&!/^\/contact-us/.test(location.pathname)){send('contact_page_click',{link_url:u.pathname});}
+ },true);
+ document.addEventListener('submit',function(e){
+  var f=e.target;if(f&&f.matches&&f.matches('form')){lastSubmit=Date.now();send('form_submit_attempt',{form_page:location.pathname});}
+ },true);
+ if(window.fetch&&!window.fetch.__pp){
+  var of=window.fetch;
+  var wrapped=function(input,init){
+   var p=of.apply(this,arguments);
+   try{
+    var u=typeof input==='string'?input:(input&&input.url)||'';
+    var post=init&&init.method&&String(init.method).toUpperCase()==='POST';
+    if(post&&(Date.now()-lastSubmit<10000||/\/forms?\//i.test(u))){
+     p.then(function(r){if(r&&r.ok&&lastSubmit){lastSubmit=0;try{sessionStorage.setItem('pp_lead','1');}catch(err){}send('generate_lead',{lead_source:'website_form',form_page:location.pathname});}}).catch(function(){});
+    }
+   }catch(err){}
+   return p;
+  };
+  wrapped.__pp=1;window.fetch=wrapped;
+ }
+ if(page.type==='property'){
+  send('view_property',{});
+  // Pre-fill the inquiry form's "Property" field so the lead arrives tagged.
+  var tries=0,iv=setInterval(function(){
+   var el=document.querySelector('form input[name="Property"]');
+   if(el&&!el.value&&page.property&&document.activeElement!==el){
+    var set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
+    set.call(el,page.property);el.dispatchEvent(new Event('input',{bubbles:true}));
+   }
+   if(el||++tries>40)clearInterval(iv);
+  },250);
+ }
+ if(/^\/thank-you/.test(location.pathname)){
+  var had=false;try{had=sessionStorage.getItem('pp_lead')==='1';sessionStorage.removeItem('pp_lead');}catch(err){}
+  if(!had)send('generate_lead',{lead_source:'thank_you_page'});
+ }
+ if(page.type==='article'){
+  var fired=false;
+  window.addEventListener('scroll',function(){
+   if(fired)return;var d=document.documentElement;
+   if((window.scrollY+window.innerHeight)/Math.max(d.scrollHeight,1)>0.75){fired=true;send('article_read',{article_path:location.pathname});}
+  },{passive:true});
+ }
+})();
+""".strip()
+
+
+def write_sitemap(root, infos, today, check):
+    urls = sorted((i for i in infos if i["indexable"] and i["url"]), key=lambda i: (i["path"] != "/", i["path"].count("/"), i["path"]))
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for i in urls:
+        lines.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>" % (esc(i["url"]), today))
+    lines.append("</urlset>\n")
+    out = "\n".join(lines)
+    p = os.path.join(root, "sitemap.xml")
+    old = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+    old_urls = re.findall(r"<loc>(.*?)</loc>", old)
+    new_urls = re.findall(r"<loc>(.*?)</loc>", out)
+    if old_urls != new_urls and not check:
+        open(p, "w", encoding="utf-8").write(out)
+    return len(urls), old_urls != new_urls
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    args = ap.parse_args()
+    root = args.root
+    overrides = json.load(open(os.path.join(root, "seo", "page-overrides.json"), encoding="utf-8"))
+    today = datetime.date.today().isoformat()
+    files = sorted(glob.glob(os.path.join(root, "**", "index.html"), recursive=True))
+    files = [f for f in files if "/assets/" not in f.replace(os.sep, "/") and "/.git/" not in f]
+    files.append(os.path.join(root, "404.html"))
+    infos, changed = [], 0
+    for f in files:
+        new, info = process(root, f, overrides, today)
+        infos.append(info)
+        if info["changed"]:
+            changed += 1
+            if not args.check:
+                open(f, "w", encoding="utf-8", newline="").write(new)
+    n, sm = write_sitemap(root, infos, today, args.check)
+    print("%d pages scanned, %d %s; sitemap: %d URLs%s" % (
+        len(files), changed, "would change" if args.check else "updated", n,
+        " (changed)" if sm else ""))
+    json.dump(infos, open(os.path.join(root, "seo", "pages-report.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,56 @@
+# SEO post-processing
+
+The site is designed in Framer and exported into this repository, which GitHub
+Pages serves at https://propertypaletteph.com. Every export brings back a few
+problems that hurt search visibility, so `seo/postprocess.py` fixes them after
+each export.
+
+## After every Framer export
+
+```bash
+python3 seo/postprocess.py --check   # optional: see how many pages would change
+python3 seo/postprocess.py           # apply the fixes, regenerate sitemap.xml
+git add -A && git commit -m "Export from Framer + SEO post-processing"
+```
+
+The script only edits `<head>` and adds one script before `</body>`. It never
+touches the Framer-rendered page (`<div id="main">`), so design, layout,
+content and animations stay exactly as exported. Running it twice changes
+nothing the second time.
+
+## What it fixes
+
+| Problem in the export | Fix |
+| --- | --- |
+| 76 blog articles carried `<meta name="robots" content="noindex">` | Removed (kept on 404, thank-you and privacy pages) |
+| Canonical and `og:url` pointed at `propertypaletteph.framer.wiki`, or were missing | One canonical per page on `https://propertypaletteph.com/.../` (with the trailing slash GitHub Pages redirects to) |
+| Framer's runtime rewrites the title and canonical after load | A small guard script restores the correct values; Google indexes the rendered page |
+| A render-blocking script from `propertypaletteph.framer.wiki` | Removed |
+| 40 pages titled "Property Palette Blog" or "Property Palette Real Estate", 72 duplicate descriptions | Unique titles and descriptions from `page-overrides.json` or the article's own headline and opening |
+| GA4 installed twice on 61 pages (every page view counted twice) | Hand-added copy removed, Framer's GA4 kept |
+| JSON-LD only on 39 pages, with the wrong URL | One `@graph` per page: WebSite, RealEstateAgent, WebPage/CollectionPage, BreadcrumbList, BlogPosting, ApartmentComplex/Residence |
+| `sitemap.xml` had duplicates, a broken `<loc>` tag and missed most pages | Regenerated from all indexable pages |
+
+To change a page's title or description, edit `page-overrides.json` (keyed by
+URL path) and rerun the script. Better still, set it in Framer's page or CMS
+SEO settings so the export already carries it.
+
+## GA4 events added
+
+| Event | Fires when | Useful parameters |
+| --- | --- | --- |
+| `generate_lead` | A Framer inquiry form submission succeeds (Framer's form API answers OK) | `form_page`, `property_name` |
+| `form_submit_attempt` | Someone presses the form's submit button | `form_page` |
+| `contact_click` | Click on a phone, SMS, email, WhatsApp or Messenger link | `contact_method`, `property_name` |
+| `contact_page_click` | Click on a link to the Contact page | `link_url` |
+| `view_property` | A property page loads | `property_name` |
+| `blog_to_property_click` | A blog reader clicks through to a property page | `link_url` |
+| `article_read` | A blog reader scrolls past 75% of an article | `article_path` |
+
+On property pages the script also pre-fills the inquiry form's "Property" field
+with the property's name (visitors can still edit it), so each lead arrives
+tagged with the project.
+
+In GA4 Admin: mark `generate_lead` and `contact_click` as key events, and
+register `property_name`, `contact_method` and `form_page` as event-scoped
+custom dimensions so they show in reports.
