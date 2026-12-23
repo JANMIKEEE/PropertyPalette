@@ -22,7 +22,10 @@ Framer-rendered #main, so layout, design and animations are untouched):
   4. Replaces generic or duplicated titles and meta descriptions:
      - pages listed in seo/page-overrides.json get those values;
      - blog articles get their own headline and opening paragraph.
-     Open Graph and Twitter tags are kept in step.
+     Open Graph and Twitter tags are kept in step. Property pages that lack
+     them get them, and share the property's own header photo when the export
+     has no image or only the site-wide one ("own_photo" in the overrides
+     forces this; "address" corrects the address used in structured data).
   5. Replaces the hand-made JSON-LD blocks with one accurate @graph per page:
      WebSite, RealEstateAgent, WebPage/CollectionPage, BreadcrumbList, and
      BlogPosting or ApartmentComplex/Residence where the page supports it.
@@ -74,6 +77,9 @@ GENERIC_DESC_PREFIXES = (
     "Welcome to Property Palette! We make finding",
     "Explore a wide portfolio of properties curated",
 )
+
+# Images every property page carries (logo, call-to-action banner, avatar).
+SHARED_IMAGES = ("wvc84aSiSOSeYunXUZsvlpSwqw", "zsrMrfA0nkI9fNoe9vM5cNO79Y", "N63z3wupOArmK7LSDZjOK9lk")
 
 START, END = "<!-- pp-seo:start -->", "<!-- pp-seo:end -->"
 TSTART, TEND = "<!-- pp-track:start -->", "<!-- pp-track:end -->"
@@ -136,7 +142,10 @@ def property_facts(s):
         intro = next((p for p in paras if len(p) > 120), "")
     locs = [k for k, x in enumerate(items) if x == "Location"]
     addr = items[locs[-1] + 1] if locs else ""
-    return {"status": status, "type": ptype, "name": name, "intro": intro, "address": addr}
+    # The first image that is not site furniture is the property's own header photo.
+    imgs = re.findall(r'<img\b[^>]*?\bsrc="(https://framerusercontent\.com/images/[^"?]+)', main_html(s))[:4]
+    photo = imgs[2] if len(imgs) > 2 and not any(x in imgs[2] for x in SHARED_IMAGES) else ""
+    return {"status": status, "type": ptype, "name": name, "intro": intro, "address": addr, "photo": photo}
 
 
 def parse_address(addr):
@@ -209,6 +218,13 @@ def set_meta(s, attr, key, value):
     if re.search(pat, s, re.S):
         return re.sub(pat, lambda m: m.group(1) + '"' + esc(value) + '"', s, count=1, flags=re.S)
     return s
+
+
+def put_meta(s, attr, key, value):
+    """Like set_meta, but adds the tag before </head> when it is missing."""
+    if re.search(r'<meta %s="%s" content=' % (attr, re.escape(key)), s):
+        return set_meta(s, attr, key, value)
+    return s.replace("</head>", '<meta %s="%s" content="%s">\n</head>' % (attr, key, esc(value)), 1)
 
 
 def remove_extra_meta(s, attr, key):
@@ -317,6 +333,8 @@ def process(root, f, overrides, today):
     facts = {}
     if kind == "property":
         facts = property_facts(s) or {}
+        if ov.get("address"):
+            facts["address"] = ov["address"]
     elif kind == "article":
         facts = blog_facts(s, path.strip("/").split("/")[-1])
     new_title, new_desc = ov.get("title"), ov.get("description")
@@ -338,6 +356,17 @@ def process(root, f, overrides, today):
                            ("property", "og:description", desc), ("name", "twitter:description", desc)):
         head = set_meta(head, attr, key, val)
     image = get_meta(head, "property", "og:image")
+    if kind == "property":
+        # Missing or site-wide sharing image: use the property's own photo.
+        if not image or "framerusercontent.com/assets/" in image or ov.get("own_photo"):
+            image = facts.get("photo") or image
+        for attr, key, val in (("property", "og:type", "website"), ("property", "og:title", title),
+                               ("property", "og:description", desc), ("name", "twitter:card", "summary_large_image"),
+                               ("name", "twitter:title", title), ("name", "twitter:description", desc)):
+            head = put_meta(head, attr, key, val)
+        if image:
+            head = put_meta(head, "property", "og:image", image)
+            head = put_meta(head, "name", "twitter:image", image)
     if kind == "article":
         if facts.get("image") and (not image or "framerusercontent.com/assets/" in image):
             image = facts["image"]

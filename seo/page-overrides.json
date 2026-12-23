@@ -47,7 +47,8 @@
   },
   "/allproperties/eastland-estate/": {
     "title": "Eastland Estate Liloan Cebu | House and Lot for Sale",
-    "description": "Eastland Estate is a pre-selling gated house and lot subdivision in Barangay Yati, Liloan, Cebu, near Consolacion. Ask Property Palette about house models and prices."
+    "description": "Eastland Estate is a pre-selling gated house and lot subdivision in Barangay Yati, Liloan, Cebu, near Consolacion. Ask Property Palette about house models and prices.",
+    "own_photo": true
   },
   "/allproperties/emerald-estates/": {
     "title": "Emerald Estates Oton Iloilo | House and Lot for Sale",
@@ -61,11 +62,13 @@
     "description": "Grand Residences Cebu is a ready-for-occupancy condominium by Grand Land (Gaisano Group) on Gov. M. Cuenco Avenue, Kasambagan, Cebu City. Inquire for available units."
   },
   "/allproperties/idesia-cabuyao/": {
-    "description": "Idesia Cabuyao is a pre-selling Asian-inspired house and lot community by P.A. Properties and Hankyu Hanshin in Marinig, Cabuyao City, Laguna. Ask about house models."
+    "description": "Idesia Cabuyao is a pre-selling Asian-inspired house and lot community by P.A. Properties and Hankyu Hanshin in Marinig, Cabuyao City, Laguna. Ask about house models.",
+    "own_photo": true
   },
   "/allproperties/idesia-san-jose-del-monte/": {
     "title": "Idesia San Jose del Monte Bulacan | House and Lot for Sale",
-    "description": "Idesia San Jose del Monte is a pre-selling house and lot community by P.A. Properties Hankyu Hanshin in Sapang Palay, San Jose del Monte City, Bulacan. Inquire today."
+    "description": "Idesia San Jose del Monte is a pre-selling house and lot community by P.A. Properties Hankyu Hanshin in Sapang Palay, San Jose del Monte City, Bulacan. Inquire today.",
+    "own_photo": true
   },
   "/allproperties/intalio-flats/": {
     "title": "Intalio Flats Cagayan de Oro | Pre-Selling Condo",
@@ -92,7 +95,7 @@
     "description": "Minglanilla Highlands is a hillside residential township by SterlingLand in Minglanilla, Cebu, with views toward the sea and Cebu City. Inquire about lots and homes."
   },
   "/allproperties/one-manresa-place/": {
-    "description": "One Manresa Place is a pre-selling Cebu Landmasters condominium in Manresa Town, Upper Balulang, Cagayan de Oro, beside Xavier University's Masterson Campus."
+    "description": "One Manresa Place by Cebu Landmasters is a sold-out, three-tower condominium in Manresa Town, Cagayan de Oro, beside Xavier University's Masterson Campus."
   },
   "/allproperties/phirst-park-calamba/": {
     "title": "PHirst Park Homes Calamba Laguna | House and Lot",
@@ -104,7 +107,8 @@
   },
   "/allproperties/sea-residences/": {
     "title": "Sea Residences Pasay by SMDC | RFO Condo at MOA",
-    "description": "Sea Residences is a resort-inspired, ready-for-occupancy SMDC condominium on Sunrise Drive in the Mall of Asia Complex, Pasay City. Inquire for available units."
+    "description": "Sea Residences is a resort-inspired, ready-for-occupancy SMDC condominium on Sunrise Drive in the Mall of Asia Complex, Pasay City. Inquire for available units.",
+    "address": "Sunrise Drive corner Pearl Road, Mall of Asia Complex, Pasay City, 1300"
   },
   "/allproperties/southprime-flats/": {
     "title": "Southprime Flats Mandurriao Iloilo | Pre-Selling Condo",
@@ -131,8 +135,9 @@
     "description": "The Highline by Avenir is a ready-for-occupancy condominium in Bakilid, Mandaue City, Cebu, combining residential and office floors. Ask about available units."
   },
   "/allproperties/the-orabella/": {
-    "title": "The Orabella Quezon City by DMCI Homes | Pre-Selling Condo",
-    "description": "The Orabella is a pre-selling tropical high-rise condominium by DMCI Homes on 21st Avenue near P. Tuazon, Cubao, Quezon City. Ask about units and payment terms."
+    "title": "The Orabella Quezon City by DMCI Homes | Condo in Cubao",
+    "description": "The Orabella by DMCI Homes is a 45-level condominium on 21st Avenue near P. Tuazon, Cubao, Quezon City, with one- to three-bedroom units. Ask about units.",
+    "own_photo": true
   },
   "/allproperties/uma-residences/": {
     "title": "UMA Residences Naga City | RFO Condo and Condotel",
@@ -141,5 +146,95 @@
   "/allproperties/via-verde/": {
     "title": "Via Verde Legazpi City | Solar-Powered House and Lot",
     "description": "Via Verde is a pre-selling solar-powered house and lot subdivision by Imperial Homes in Homapon and Estanza, Legazpi City, Albay. Ask about house models and terms."
+  },
+  "/allproperties/1001-parkway-residences/": {
+    "description": "1001 Parkway Residences by Filigree is a two-tower condominium in Filinvest City, Alabang, Muntinlupa, with one- to three-bedroom homes and a 50-meter lap pool.",
+    "address": "Filinvest City, Alabang, Muntinlupa City, 1781"
+  },
+  "/allproperties/38-park-avenue/": {
+    "description": "38 Park Avenue by Cebu Landmasters is a 38-storey, ready-for-occupancy condominium in Cebu IT Park with studio to three-bedroom units. Ask for prices."
+  },
+  "/allproperties/alto-ranudo/": {
+    "description": "Alto Ranudo by Cebu Landmasters is a planned 20-storey condominium on V. Ranudo Street, Cebu City, with studio and one-bedroom units near Velez College."
+  },
+  "/allproperties/amaia-skies-cubao/": {
+    "description": "Amaia Skies Cubao is a ready-for-occupancy condominium at EDSA and P. Tuazon, Quezon City, with studio and one-bedroom units near Araneta City and the MRT."
+  },
+  "/allproperties/amoa/": {
+    "description": "Amoa by Aboitiz Land is a 60-hectare master-planned community in Compostela, Cebu, with house-and-lot homes, a clubhouse, pools and a central park."
+  },
+  "/allproperties/arcenas-highland-residences/": {
+    "description": "Arcenas Highland Residences offers 3- to 4-bedroom single-detached homes on a hillside in Banawa, Guadalupe, Cebu City. Ask about lots, prices and site visits."
+  },
+  "/allproperties/astra-corporate/": {
+    "description": "Astra Corporate Centre is the office tower of Astra Centre, a mixed-use development by Cebu Landmasters on A.S. Fortuna Street, Banilad, Mandaue City.",
+    "title": "Astra Corporate Centre | Office Spaces on A.S. Fortuna, Mandaue"
+  },
+  "/allproperties/auria-residences/": {
+    "description": "Auria Residences by Grand Land is a 33-storey condominium in Nivel Hills, Lahug, Cebu City, with studio to two-bedroom units and an integrated shopping mall."
+  },
+  "/allproperties/avida-centralis-towers/": {
+    "description": "Avida Centralis Towers is a ready-for-occupancy condominium on Taft Avenue, Pasay City, with studio to two-bedroom units near universities and LRT-1."
+  },
+  "/allproperties/avida-towers-riala/": {
+    "description": "Avida Towers Riala is a five-tower, ready-for-occupancy condominium in Cebu IT Park with studio to two-bedroom units and a 5,000 sqm Grand Lawn."
+  },
+  "/allproperties/balai-mandaue-central/": {
+    "description": "Balai Mandaue Central by BE Residences is a pre-selling 24-storey condominium on A.S. Fortuna Street, Mandaue City, with studio to two-bedroom units."
+  },
+  "/allproperties/be-residences/": {
+    "description": "BE Residences Lahug is a 20-level, ready-for-occupancy condominium beside Cebu IT Park, with studios to two-bedroom units and two-storey Condovision homes."
+  },
+  "/allproperties/costa-mira-beachtown-mactan/": {
+    "description": "Costa Mira Beachtown Mactan by Cebu Landmasters is a beachfront condominium in Lapu-Lapu City with studio to two-bedroom units and a 160-meter private beach."
+  },
+  "/allproperties/danarra-north/": {
+    "description": "Danarra North by King Properties is a 153-unit house and lot community in Poblacion, Liloan, Cebu, with duplex, single-attached and single-detached homes."
+  },
+  "/allproperties/idesia-dasmarinas/": {
+    "description": "Idesia Dasmariñas is an 11-hectare Japanese-Filipino house and lot community by P.A. Properties and Hankyu Hanshin in San Agustin I, Dasmariñas, Cavite."
+  },
+  "/allproperties/mandtra-residences/": {
+    "description": "Mandtra Residences by Cebu Landmasters is a three-tower condominium in Tipolo, Mandaue City, with studio and one-bedroom units, a retail podium and sky garden."
+  },
+  "/allproperties/mantawi-residences/": {
+    "description": "Mantawi Residences by RLC Residences is a condominium on Ouano Avenue, Mandaue City, with one- to three-bedroom units, penthouses and beach-inspired pools."
+  },
+  "/allproperties/north-grove/": {
+    "description": "North Grove at Pristina Town by Cebu Landmasters is a two-tower condominium in Bacayan, Cebu City, with 1,029 studio and one-bedroom units. Ask for prices.",
+    "title": "North Grove at Pristina Town | Condo in Bacayan, Cebu City"
+  },
+  "/allproperties/ovialand-santevi/": {
+    "description": "Santevi by Ovialand is a French-inspired house and lot community in San Vicente, San Pablo City, Laguna, with three-bedroom townhouse to single-attached homes.",
+    "own_photo": true
+  },
+  "/allproperties/ovialand-seriya/": {
+    "description": "Seriya by Ovialand is a house and lot community on the Baliwag-Candaba Highway in Baliwag, Bulacan, with townhouse and duplex homes. Ask about house models."
+  },
+  "/allproperties/park-central-towers/": {
+    "description": "Park Central Towers by Ayala Land Premier is a two-tower luxury condominium at Paseo de Roxas and Makati Avenue, across Ayala Triangle Gardens in Makati."
+  },
+  "/allproperties/sakura-residences/": {
+    "description": "Sakura Residences by King Properties and Hankyu Hanshin is a Japanese-inspired condominium in Tabok, Mandaue City, with 582 units in two buildings."
+  },
+  "/allproperties/solinea/": {
+    "description": "Solinea by Alveo Land is a five-tower condominium in Cebu Business Park, Cebu City, with studio to three-bedroom units and access to Ayala Center Cebu."
+  },
+  "/allproperties/the-rise-at-monterrazas/": {
+    "description": "The Rise at Monterrazas is a terraced hillside condominium in Guadalupe, Cebu City, with 146 villa residences inspired by the Banaue Rice Terraces."
+  },
+  "/allproperties/the-wave-towers/": {
+    "description": "The Wave Towers by Cebu Landmasters and NTT UD Asia is a condominium on India Street, Cebu IT Park, with studio to three-bedroom units. Ask for prices.",
+    "title": "The Wave Towers Cebu IT Park | Condo by Cebu Landmasters"
+  },
+  "/allproperties/velmiro-heights-consolacion/": {
+    "description": "Velmiro Heights Consolacion by Cebu Landmasters is a sold-out, 350-unit house and lot community in Tolo-tolo, Consolacion, Cebu. Ask about similar homes."
+  },
+  "/allproperties/casa-mira-mandaue/": {
+    "title": "Casa Mira Towers Mandaue | RFO Condominium in Mandaue City"
+  },
+  "/allproperties/100-west-makati/": {
+    "title": "100 West Makati by Filinvest | Condo on Gil Puyat Avenue",
+    "address": "Pio del Pilar, Makati City, 1200"
   }
 }
