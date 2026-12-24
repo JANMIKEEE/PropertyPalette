@@ -496,7 +496,13 @@ NO_CAROUSEL_CSS = ('<style>[data-framer-name="Details wrapper"]{height:auto!impo
                    '[data-framer-name="Details wrapper"]>div:has([aria-roledescription="carousel"]){display:none!important}</style>')
 
 # Unused feature slots otherwise show as small empty pills.
-EMPTY_SLOT_CSS = '<style>[data-framer-name^="PA"][name^="PA"]:has(p:empty),[data-framer-name^="PA"][name^="PA"]:has(p>br:only-child){display:none}</style>'
+EMPTY_SLOT_CSS = ('<style>[data-framer-name^="PA"][name^="PA"]:has(p:empty),[data-framer-name^="PA"][name^="PA"]:has(p>br:only-child){display:none}'
+                  # Photo slots with no photo in the page's record: hide the gallery
+                  # ones. The top one is filled by projects.empty_hero_css.
+                  '[data-framer-name^="Image 0"]:has(>[data-framer-background-image-wrapper]:empty){display:none}'
+                  # Keep long names inside the top photo, where they show at 2.6x.
+                  '[data-framer-name="Text on Image"]>div:has(>h1){max-width:35%}'
+                  '[data-framer-name="Text on Image"] h1{white-space:normal!important;text-align:center!important;line-height:1.05!important}</style>')
 
 
 # ------------------------------------------------------------------ main
@@ -671,6 +677,9 @@ def process(root, f, overrides, today, corrections, project_data):
     block.append(NO_CAROUSEL_CSS)
     if kind == "property":
         block.append(EMPTY_SLOT_CSS)
+        own = project_data.get(path.strip("/").split("/")[-1])
+        if own and own.get("empty_hero"):
+            block.append(projects.empty_hero_css(own["empty_hero"]))
     # Extra home page sections; on every page because in-site navigation to the
     # home page does not load a new document.
     if HOME_SECTIONS:

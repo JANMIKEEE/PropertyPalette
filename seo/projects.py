@@ -40,6 +40,12 @@ def _srcset(slug, key, w, h):
     return "%s %dw,%s %dw" % (_src(slug, key + "-s"), small, _src(slug, key), w)
 
 
+def empty_hero_css(src):
+    """Top photo for a page whose record has none (swap_photos needs one to swap)."""
+    return ('<style>[data-framer-name="Text on Image"] [data-framer-background-image-wrapper]:empty'
+            '{background:url(%s) center/cover no-repeat!important}</style>' % src)
+
+
 def swap_photos(body, d, record, slug, p, resolve):
     """Point the header and gallery photos at the sharper files, both in the
     rendered HTML and in the data Framer's script reads when it takes over."""
@@ -154,6 +160,9 @@ def sections(slug, p, name):
     rest = [_tower(slug, name, t, p.get("note", "")) for t in towers]
     rest += [_gallery(slug, name, dict(g, title="Shared amenities") if towers and g["kind"] == "amenities" else g)
              for g in p.get("galleries", [])]
+    if p.get("website"):
+        rest.append('<div class="pj-site"><a class="pj-btn" href="%s" target="_blank" rel="noopener" '
+                    'aria-label="View More Details about %s (opens in a new tab)">View More Details</a></div>' % (esc(p["website"]), esc(name)))
     rest.append('<section class="pj-cta"><h2>Interested in %s?</h2><p>Ask us for the latest availability, a sample computation or a site visit.</p>'
                 '<div><a class="pj-btn" href="/contact-us/" data-pj-inquire>Send an inquiry</a><a class="pj-btn pj-alt" href="tel:+639388694235">Call +63 938 869 4235</a></div></section>' % esc(name))
     return '<div class="pp-proj pj-top">%s</div>' % "".join(top), '<div class="pp-proj pj-rest">%s</div>' % "".join(rest)
@@ -199,6 +208,7 @@ def build_page(root, slug, p, handover, features, resolve):
         own = own.replace(a, b).replace(a.replace("\n", "\r\n"), b)
     for o in ("RFO", "Pre-Selling"):
         own = own.replace(">%s</p>" % o, ">%s</p>" % new["status"])
+    own = re.sub(r">Condominium</(p|h5)>", lambda m: ">%s</%s>" % (esc(new["type"]), m.group(1)), own)
     own = re.sub(r'(<iframe[^>]*src=")[^"]*', lambda m: m.group(1) + "https://maps.google.com/maps?q=%s&amp;z=16&amp;output=embed" % esc(
         new["map"].replace(" ", "+").replace(",", "%2C")), own)
     own = swap_photos(own, d, r, slug, p, resolve)
