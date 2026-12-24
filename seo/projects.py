@@ -77,32 +77,71 @@ def swap_photos(body, d, record, slug, p, resolve):
 
 # ----------------------------------------------------------------- sections
 
-def _gallery(slug, name, g):
+def _gallery(slug, name, g, tag="h2"):
     out = []
     for key, cap, w, h in g["items"]:
         out.append('<li><button type="button" class="pj-shot" data-full="%s" aria-label="View larger: %s">'
                    '<img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"></button><p>%s</p></li>' % (
                        _src(slug, key), esc(cap), _src(slug, key + "-s"), w, h, esc("%s: %s" % (name, cap)), esc(cap)))
-    return '<section class="pj-sec pj-%s"><h2>%s</h2><ul class="pj-grid">%s</ul></section>' % (g["kind"], esc(g["title"]), "".join(out))
+    grid = '<ul class="pj-grid">%s</ul>' % "".join(out)
+    if g["kind"] == "floors":  # one per floor, so they stay folded
+        return '<details class="pj-sec pj-plans pj-floors"><summary>See %d floor plans</summary>%s</details>' % (
+            len(g["items"]), grid)
+    return '<section class="pj-sec pj-%s"><%s>%s</%s>%s</section>' % (g["kind"], tag, esc(g["title"]), tag, grid)
 
 
-def _bullets(title, items):
-    return '<div><h2>%s</h2><ul class="pj-list">%s</ul></div>' % (esc(title), "".join("<li>%s</li>" % esc(x) for x in items))
+def _bullets(title, items, tag="h2"):
+    return '<div><%s>%s</%s><ul class="pj-list">%s</ul></div>' % (tag, esc(title), tag, "".join("<li>%s</li>" % esc(x) for x in items))
+
+
+def _facts(facts):
+    return '<dl class="pj-facts">%s</dl>' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(a), esc(b)) for a, b in facts)
+
+
+def _units(units, note, tag="h2"):
+    head = ["Unit", "Size", "Price"] + (["Reservation fee"] if any(u[3] for u in units) else [])
+    rows = "".join("<tr>%s</tr>" % "".join(
+        ('<th scope="row">%s</th>' % esc(c)) if i == 0 else '<td data-label="%s">%s</td>' % (
+            head[i], esc(c or "Ask us"))
+        for i, c in enumerate(u[:len(head)])) for u in units)
+    return ('<section class="pj-sec"><%s>Units and prices</%s><table class="pj-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>'
+            '<p class="pj-note">%s Prices and availability can change without notice.</p></section>' % (
+                tag, tag, "".join('<th scope="col">%s</th>' % h for h in head), rows, esc(note)))
+
+
+def _tower_cards(slug, towers):
+    """Side by side, so visitors can tell the towers apart before the details."""
+    out = []
+    for t in towers:
+        key, w, h = t["cover"]
+        prices = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(u[0].split(",")[0]), esc(
+            u[2] if u[2] == "Sold out" or u[2].startswith("From") else "From " + u[2].split(" to ")[0])) for u in t["units"])
+        out.append('<li class="pj-card"><img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"><div><h3>%s</h3><p>%s</p><dl>%s</dl>'
+                   '<a class="pj-btn" href="#pj-%s" data-pj-tower>See %s</a></div></li>' % (
+                       _src(slug, key), w, h, esc(t["name"]), esc(t["name"]), esc(t["lead"]), prices, t["id"], esc(t["name"])))
+    return '<section class="pj-sec"><h2>Choose your tower</h2><ul class="pj-cards">%s</ul></section>' % "".join(out)
+
+
+def _tower(slug, name, t, note):
+    lists = [_bullets(title, t[k], "h3") for k, title in (
+        ("features", "Amenities"), ("terms", "Payment terms"), ("finishes", "What comes with the unit")) if t.get(k)]
+    return ('<section class="pj-tower" id="pj-%s" aria-labelledby="pj-%s-name"><header><h2 id="pj-%s-name" tabindex="-1">%s</h2><p>%s</p></header>'
+            '<div class="pj-inner">%s%s<section class="pj-sec pj-cols">%s</section>%s</div></section>') % (
+                t["id"], t["id"], t["id"], esc(t["name"]), esc(t["lead"]), _facts(t["facts"]), _units(t["units"], note, "h3"),
+                "".join(lists), "".join(_gallery(slug, t["name"], dict(g, title="%s: %s" % (t["name"], g["title"].lower())), "h3")
+                                        for g in t["galleries"]))
 
 
 def sections(slug, p, name):
-    """Two blocks: facts and prices (before the gallery), the rest after the map."""
-    top = ['<section class="pj-sec"><h2>Project at a glance</h2><dl class="pj-facts">%s</dl></section>' % "".join(
-        "<div><dt>%s</dt><dd>%s</dd></div>" % (esc(a), esc(b)) for a, b in p.get("facts", []))]
+    """Two blocks: facts and prices (before the gallery), the rest after the map.
+    A project with towers gets a card per tower in the first block and a full
+    section per tower in the second."""
+    towers = p.get("towers", [])
+    top = ['<section class="pj-sec"><h2>Project at a glance</h2>%s</section>' % _facts(p.get("facts", []))]
+    if towers:
+        top.append(_tower_cards(slug, towers))
     if p.get("units"):
-        fee = any(u[3] for u in p["units"])
-        head = ["Unit", "Size", "Price"] + (["Reservation fee"] if fee else [])
-        rows = "".join("<tr>%s</tr>" % "".join(
-            ('<th scope="row">%s</th>' % esc(c)) if i == 0 else '<td data-label="%s">%s</td>' % (head[i], esc(c or "Ask us"))
-            for i, c in enumerate(u[:len(head)])) for u in p["units"])
-        top.append('<section class="pj-sec"><h2>Units and prices</h2><table class="pj-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>'
-                   '<p class="pj-note">%s Prices and availability can change without notice.</p></section>' % (
-                       "".join('<th scope="col">%s</th>' % h for h in head), rows, esc(p.get("note", ""))))
+        top.append(_units(p["units"], p.get("note", "")))
     lists = []
     if p.get("terms"):
         lists.append(_bullets("Payment terms", p["terms"]))
@@ -112,7 +151,9 @@ def sections(slug, p, name):
         lists.append(_bullets("Where to find the amenities", p["extras"]))
     if lists:
         top.append('<section class="pj-sec pj-cols">%s</section>' % "".join(lists))
-    rest = [_gallery(slug, name, g) for g in p.get("galleries", [])]
+    rest = [_tower(slug, name, t, p.get("note", "")) for t in towers]
+    rest += [_gallery(slug, name, dict(g, title="Shared amenities") if towers and g["kind"] == "amenities" else g)
+             for g in p.get("galleries", [])]
     rest.append('<section class="pj-cta"><h2>Interested in %s?</h2><p>Ask us for the latest availability, a sample computation or a site visit.</p>'
                 '<div><a class="pj-btn" href="/contact-us/" data-pj-inquire>Send an inquiry</a><a class="pj-btn pj-alt" href="tel:+639388694235">Call +63 938 869 4235</a></div></section>' % esc(name))
     return '<div class="pp-proj pj-top">%s</div>' % "".join(top), '<div class="pp-proj pj-rest">%s</div>' % "".join(rest)

@@ -99,60 +99,176 @@
  "costa-mira-beachtown-mactan": {
   "price": ["₱ 6.2M - ₱ 24M", "₱ 6.3M - ₱ 24.8M"],
   "facts": [
-   ["Tower 3", "288 units"],
-   ["Tower 4", "202 units, closest to the beach"],
    ["Beach", "160-meter private beachfront"],
-   ["From CCLEX", "About 6 minutes"]
-  ],
-  "units": [
-   ["Tower 3 Studio", "24.80 to 27.93 sqm", "₱6.47M to ₱7.28M", "₱30,000"],
-   ["Tower 3 1 Bedroom", "39.29 to 63.21 sqm", "₱8.91M to ₱14.27M", "₱50,000"],
-   ["Tower 3 2 Bedroom, with parking", "77.6 to 96.3 sqm", "₱20.0M to ₱24.8M", "₱100,000"],
-   ["Tower 4 Studio", "23.54 to 31.09 sqm", "₱6.27M to ₱7.65M", "₱50,000"],
-   ["Tower 4 1 Bedroom", "38.36 to 65.79 sqm", "₱9.23M to ₱14.44M", "₱80,000"],
-   ["Tower 4 2 Bedroom, with parking", "95.61 to 96.91 sqm", "₱24.4M to ₱24.6M", "₱120,000"]
+   ["From CCLEX", "About 6 minutes"],
+   ["Towers for sale", "Tower 3 and Tower 4"],
+   ["Shared by the towers", "Pools, tennis courts, chapel"]
   ],
   "note": "Total contract prices from the developer’s October 10, 2026 price lists.",
-  "terms": ["Spot cash with 8% discount (Tower 3)", "Tower 3: 2% spot downpayment, 8% over 59 months, 90% bank financing", "Tower 4: 2% spot downpayment, 10% over 59 months, 88% bank financing"],
-  "finishes": ["Wood-like homogeneous tile flooring", "Anti-slip tiles on the balcony and in the toilet and bath", "Kitchen base and upper cabinets with countertop", "Rangehood and kitchen fixtures", "Split-type aircon", "Fire detection and suppression system", "Provision for shower heater and internet"],
-  "photos": {},
-  "galleries": [
+  "towers": [
    {
-    "title": "Inside the units",
-    "kind": "units",
-    "items": [
-     ["units-1", "Studio", 1600, 900],
-     ["units-2", "One-bedroom living area", 1600, 900],
-     ["units-3", "One-bedroom bedroom", 1600, 900],
-     ["units-4", "Two-bedroom living area", 1600, 900],
-     ["units-5", "Two-bedroom bedroom", 1600, 900]
+    "id": "t3",
+    "name": "Tower 3",
+    "lead": "Faces the sea and the amenity deck, with a landscaped roof deck for residents.",
+    "facts": [
+     ["Homes", "288"],
+     ["Residential floors", "3rd to 17th"],
+     ["Elevators", "4 passenger"],
+     ["Parking", "2-level podium"],
+     ["License to Sell", "TLTS No. 062"]
+    ],
+    "units": [
+     ["Studio", "24.80 to 27.93 sqm", "₱6.47M to ₱7.28M", "₱30,000"],
+     ["1 Bedroom", "39.29 to 63.21 sqm", "₱8.91M to ₱14.27M", "₱50,000"],
+     ["2 Bedroom, with parking", "77.60 to 96.30 sqm", "₱20.0M to ₱24.8M", "₱100,000"]
+    ],
+    "terms": ["Spot cash with 8% discount", "2% spot downpayment, 8% over 59 months, 90% bank financing"],
+    "features": ["Adult and kiddie pools with pool deck", "Multi-purpose roof deck", "Fitness gym and function rooms", "Cabanas, tropical garden and chapel"],
+    "finishes": ["Wood-like homogeneous plank tiles", "Anti-slip tiles on the balcony and in the toilet and bath", "Kitchen base cabinet with countertop and fixtures", "Split-type aircon: 1 for studio, 2 for 1 bedroom, 3 for 2 bedroom", "Fire detection and suppression system", "Provision for shower heater, kitchen exhaust and internet"],
+    "cover": ["t3-cover", 847, 651],
+    "galleries": [
+     {
+      "title": "Inside the units",
+      "kind": "units",
+      "items": [
+       ["t3-units-1", "Studio", 1540, 867],
+       ["t3-units-2", "One-bedroom living area", 1540, 867],
+       ["t3-units-3", "One-bedroom bedroom", 1540, 867],
+       ["t3-units-4", "Two-bedroom living area", 1540, 867],
+       ["t3-units-5", "Two-bedroom master bedroom", 1540, 867],
+       ["t3-units-6", "Two-bedroom second bedroom", 1540, 867]
+      ]
+     },
+     {
+      "title": "Amenities",
+      "kind": "amenities",
+      "items": [
+       ["t3-amenities-1", "Reception", 1540, 867],
+       ["t3-amenities-2", "Lobby", 1540, 867],
+       ["t3-amenities-3", "Multi-purpose roof deck", 1540, 867],
+       ["t3-amenities-4", "Roof deck by the sea", 1540, 867],
+       ["t3-amenities-5", "Roof deck lounge", 1540, 867]
+      ]
+     },
+     {
+      "title": "Unit plans",
+      "kind": "plans",
+      "items": [
+       ["t3-plans-1", "Studio, 27.29 sqm", 1500, 844],
+       ["t3-plans-2", "One-bedroom, 62.41 sqm", 1500, 844],
+       ["t3-plans-3", "Two-bedroom, 96.30 sqm", 1500, 844]
+      ]
+     },
+     {
+      "title": "Floor plans",
+      "kind": "floors",
+      "items": [
+       ["t3-floors-1", "3rd floor", 1500, 844],
+       ["t3-floors-2", "4th floor", 1500, 844],
+       ["t3-floors-3", "5th floor", 1500, 844],
+       ["t3-floors-4", "6th floor", 1500, 844],
+       ["t3-floors-5", "7th floor", 1500, 844],
+       ["t3-floors-6", "8th floor", 1500, 844],
+       ["t3-floors-7", "9th floor", 1500, 844],
+       ["t3-floors-8", "10th floor", 1500, 844],
+       ["t3-floors-9", "11th floor", 1500, 844],
+       ["t3-floors-10", "12th floor", 1500, 844],
+       ["t3-floors-11", "14th floor", 1500, 844],
+       ["t3-floors-12", "15th floor", 1500, 844],
+       ["t3-floors-13", "16th floor", 1500, 844],
+       ["t3-floors-14", "17th floor", 1500, 844]
+      ]
+     }
     ]
    },
+   {
+    "id": "t4",
+    "name": "Tower 4",
+    "lead": "The tower closest to the beach. All units have a sea view and a balcony, with a sky deck on the 17th floor.",
+    "facts": [
+     ["Homes", "202"],
+     ["Residential floors", "3rd to 16th"],
+     ["Elevators", "3 passenger"],
+     ["Parking", "Lower ground and podium"],
+     ["License to Sell", "TLTS No. 068"]
+    ],
+    "units": [
+     ["Studio", "23.54 to 31.09 sqm", "₱6.27M to ₱7.65M", "₱50,000"],
+     ["1 Bedroom", "38.36 to 65.79 sqm", "₱9.23M to ₱14.44M", "₱80,000"],
+     ["2 Bedroom, with parking", "95.61 to 96.91 sqm", "₱24.4M to ₱24.6M", "₱120,000"]
+    ],
+    "terms": ["Spot cash with 8% discount", "2% spot downpayment, 10% over 59 months, 88% bank financing"],
+    "features": ["Sky deck, sky lounge and function room", "Fitness gym and yoga studio", "Game room, theater room and kids’ playroom", "Main lobby with 24-hour concierge"],
+    "finishes": ["Wood-like homogeneous tile flooring", "Anti-slip tiles on the balcony and in the toilet and bath", "Kitchen base and upper cabinets with countertop", "Rangehood and kitchen fixtures", "Shower glass partition", "Split-type aircon", "Fire detection and suppression system", "Provision for shower heater and internet"],
+    "cover": ["t4-cover", 1100, 1051],
+    "galleries": [
+     {
+      "title": "Inside the units",
+      "kind": "units",
+      "items": [
+       ["t4-units-1", "Studio", 1600, 900],
+       ["t4-units-2", "One-bedroom living area", 1600, 900],
+       ["t4-units-3", "One-bedroom bedroom", 1600, 900],
+       ["t4-units-4", "Two-bedroom living area", 1600, 900],
+       ["t4-units-5", "Two-bedroom bedroom", 1600, 900]
+      ]
+     },
+     {
+      "title": "Amenities",
+      "kind": "amenities",
+      "items": [
+       ["t4-amenities-1", "Sky lounge", 1600, 900],
+       ["t4-amenities-2", "2nd floor: playroom, theater, yoga, gym, game room", 1600, 900],
+       ["t4-amenities-3", "17th floor: sky deck", 1600, 900]
+      ]
+     },
+     {
+      "title": "Unit plans",
+      "kind": "plans",
+      "items": [
+       ["t4-plans-1", "Studio, 31.09 sqm", 1500, 844],
+       ["t4-plans-2", "One-bedroom, 64.69 sqm", 1500, 844],
+       ["t4-plans-3", "Two-bedroom, 95.61 sqm", 1500, 844]
+      ]
+     },
+     {
+      "title": "Floor plans",
+      "kind": "floors",
+      "items": [
+       ["t4-floors-1", "Ground floor, restaurants", 1500, 844],
+       ["t4-floors-2", "3rd floor", 1500, 844],
+       ["t4-floors-3", "4th floor", 1500, 844],
+       ["t4-floors-4", "5th floor", 1500, 844],
+       ["t4-floors-5", "6th floor", 1500, 844],
+       ["t4-floors-6", "7th floor", 1500, 844],
+       ["t4-floors-7", "8th floor", 1500, 844],
+       ["t4-floors-8", "9th floor", 1500, 844],
+       ["t4-floors-9", "10th floor", 1500, 844],
+       ["t4-floors-10", "11th floor", 1500, 844],
+       ["t4-floors-11", "12th floor", 1500, 844],
+       ["t4-floors-12", "14th floor", 1500, 844],
+       ["t4-floors-13", "15th floor", 1500, 844],
+       ["t4-floors-14", "16th floor", 1500, 844]
+      ]
+     }
+    ]
+   }
+  ],
+  "photos": {},
+  "galleries": [
    {
     "title": "Amenities and surroundings",
     "kind": "amenities",
     "items": [
-     ["amenities-1", "Tower 4 sky lounge", 1600, 900],
-     ["amenities-2", "Main entrance", 1600, 900],
-     ["amenities-3", "Ground-level pool", 1600, 900],
-     ["amenities-4", "Chapel", 1600, 900],
-     ["amenities-5", "Function room", 1600, 900],
-     ["amenities-6", "Fitness gym", 1600, 900]
+     ["amenities-1", "Main entrance", 1600, 900],
+     ["amenities-2", "Ground-level pool", 1600, 900],
+     ["amenities-3", "Chapel", 1600, 900],
+     ["amenities-4", "Function room", 1600, 900],
+     ["amenities-5", "Fitness gym", 1600, 900]
     ]
    },
    {
-    "title": "Floor plans",
-    "kind": "plans",
-    "items": [
-     ["plans-1", "Tower 4 studio", 1500, 844],
-     ["plans-2", "Tower 4 one-bedroom", 1500, 844],
-     ["plans-3", "Tower 4 two-bedroom", 1500, 844],
-     ["plans-4", "Tower 4, 2nd floor", 1500, 844],
-     ["plans-5", "Tower 4, 9th floor", 1500, 844]
-    ]
-   },
-   {
-    "title": "Construction update, December 2025",
+    "title": "Construction update, Towers 1 and 2, December 2025",
     "kind": "progress",
     "items": [
      ["progress-1", "View from the sea", 1011, 597],
@@ -244,21 +360,134 @@
   ]
  },
  "north-grove": {
-  "price": ["₱ 3.5M - ₱ 8.9M", "₱ 3.6M - ₱ 8.0M"],
+  "price": ["₱ 3.5M - ₱ 8.9M", "₱ 4.6M - ₱ 6.7M"],
   "facts": [
-   ["Lumina Tower", "12 floors, 386 units"],
-   ["Terra Tower", "16 floors, 643 studios"],
+   ["Towers", "Lumina (Tower 1) and Terra (Tower 2)"],
+   ["Homes", "1,029"],
    ["Lot area", "8,284 sqm"],
    ["Parking", "187 slots"]
   ],
-  "units": [
-   ["Terra Tower Studio", "22.75 to 25.38 sqm", "₱3.60M to ₱5.48M", "₱20,000"],
-   ["Lumina Tower Studio", "24.0 to 30.96 sqm", "₱5.46M to ₱6.71M", "₱20,000"],
-   ["Lumina Tower 1 Bedroom", "32.51 to 35.14 sqm", "₱7.06M to ₱8.03M", "₱20,000"]
+  "note": "Total contract prices from the developer’s October 10, 2026 price lists, for unit types still open on December 23, 2026.",
+  "towers": [
+   {
+    "id": "lumina",
+    "name": "Lumina Tower",
+    "lead": "Tower 1, right above the supermarket and shops. Full-height windows, and balconies on selected units.",
+    "facts": [
+     ["Homes", "386"],
+     ["Building", "12 floors"],
+     ["Unit types", "323 studios, 63 one-bedroom"],
+     ["Parking", "87 slots"]
+    ],
+    "units": [
+     ["Studio", "24.00 to 30.96 sqm", "₱5.46M to ₱6.71M", "₱20,000"],
+     ["1 Bedroom", "32.51 to 35.14 sqm", "Sold out", ""]
+    ],
+    "terms": ["Spot cash with 10% discount", "2% spot downpayment, 8% over 58 to 59 months, 90% bank financing"],
+    "features": ["Fitness gym and game room", "Zen garden and sky garden deck", "Lounge deck and multi-purpose deck"],
+    "finishes": ["Homogeneous tiles in the living, dining and kitchen areas", "Vinyl plank flooring in the bedroom of one-bedroom units", "Full-height windows", "Kitchen base cabinet with granite countertop", "Complete toilet and bath fixtures", "Smoke detector and fire suppression system", "Ready for telephone, internet and cable TV"],
+    "cover": ["lumina-cover", 856, 1100],
+    "galleries": [
+     {
+      "title": "Inside the units",
+      "kind": "units",
+      "items": [
+       ["lumina-units-1", "Studio, as delivered", 1600, 900],
+       ["lumina-units-2", "One-bedroom, as delivered", 1600, 900]
+      ]
+     },
+     {
+      "title": "Amenities",
+      "kind": "amenities",
+      "items": [
+       ["lumina-amenities-1", "Tower entrance", 1600, 900],
+       ["lumina-amenities-2", "Lobby", 1600, 900],
+       ["lumina-amenities-3", "Lounge", 1600, 900],
+       ["lumina-amenities-4", "Game room", 1600, 900],
+       ["lumina-amenities-5", "Fitness gym", 1600, 900],
+       ["lumina-amenities-6", "Garden", 1600, 900]
+      ]
+     },
+     {
+      "title": "Unit plans",
+      "kind": "plans",
+      "items": [
+       ["lumina-plans-1", "One-bedroom, 34.41 sqm", 1080, 542]
+      ]
+     },
+     {
+      "title": "Floor plans",
+      "kind": "floors",
+      "items": [
+       ["lumina-floors-1", "2nd floor", 1280, 720],
+       ["lumina-floors-2", "3rd floor", 1280, 720],
+       ["lumina-floors-3", "4th floor", 1280, 720],
+       ["lumina-floors-4", "5th floor", 1280, 720],
+       ["lumina-floors-5", "6th to 9th floor", 1280, 720],
+       ["lumina-floors-6", "10th floor", 1280, 720],
+       ["lumina-floors-7", "11th floor", 1280, 720]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "terra",
+    "name": "Terra Tower",
+    "lead": "Tower 2, the taller tower. All studios, with the lowest starting price in the project.",
+    "facts": [
+     ["Homes", "643"],
+     ["Building", "16 floors"],
+     ["Unit types", "All studios"],
+     ["Parking", "100 slots"]
+    ],
+    "units": [
+     ["Studio", "22.75 to 23.19 sqm", "From ₱4.63M", "₱20,000"],
+     ["Larger studio", "25.20 to 25.38 sqm", "From ₱5.12M", "₱20,000"]
+    ],
+    "terms": ["Spot cash with 10% discount", "2% spot downpayment, 8% over 58 to 59 months, 90% bank financing"],
+    "features": ["Fitness gym", "Pocket garden", "Multi-purpose deck"],
+    "finishes": ["Ceramic tile flooring", "Non-slip ceramic tiles in the toilet and bath", "Casement windows", "Kitchen base cabinet with granite countertop", "Complete toilet and bath fixtures", "Smoke detector and fire suppression system", "Ready for telephone, internet and cable TV"],
+    "cover": ["terra-cover", 486, 781],
+    "galleries": [
+     {
+      "title": "Inside the units",
+      "kind": "units",
+      "items": [
+       ["terra-units-1", "Studio, as delivered", 1600, 900]
+      ]
+     },
+     {
+      "title": "Amenities",
+      "kind": "amenities",
+      "items": [
+       ["terra-amenities-1", "Tower entrance", 1600, 900],
+       ["terra-amenities-2", "Lobby lounge", 1600, 900],
+       ["terra-amenities-3", "Lounge", 1600, 900],
+       ["terra-amenities-4", "Fitness gym", 1600, 900],
+       ["terra-amenities-5", "Pocket garden", 1600, 900]
+      ]
+     },
+     {
+      "title": "Unit plans",
+      "kind": "plans",
+      "items": [
+       ["terra-plans-1", "Studio, 22.75 sqm", 1080, 542]
+      ]
+     },
+     {
+      "title": "Floor plans",
+      "kind": "floors",
+      "items": [
+       ["terra-floors-1", "2nd floor", 1280, 720],
+       ["terra-floors-2", "3rd to 5th floor", 1280, 720],
+       ["terra-floors-3", "6th to 12th floor", 1280, 720],
+       ["terra-floors-4", "14th floor", 1280, 720],
+       ["terra-floors-5", "15th to 16th floor", 1280, 720]
+      ]
+     }
+    ]
+   }
   ],
-  "note": "Total contract prices from the developer’s October 2026 price lists.",
-  "terms": ["Spot cash with 10% discount", "2% spot downpayment, 8% over 58 to 59 months, 90% bank financing"],
-  "finishes": ["Lumina: homogeneous tiles, with vinyl planks in the bedroom of one-bedroom units", "Lumina: full-height windows", "Terra: ceramic tile flooring and casement windows", "Kitchen base cabinets with granite countertop", "Complete toilet and bath fixtures, with power provision for a shower heater", "Smoke detector and fire suppression system", "Ready for telephone, internet and cable TV"],
   "photos": {
    "hero": [1920, 1080],
    "g1": [1920, 1080],
@@ -270,37 +499,12 @@
   },
   "galleries": [
    {
-    "title": "Inside the units",
-    "kind": "units",
-    "items": [
-     ["units-1", "Lumina Tower studio", 1600, 900],
-     ["units-2", "Lumina Tower one-bedroom", 1600, 900],
-     ["units-3", "Terra Tower studio", 1600, 900]
-    ]
-   },
-   {
     "title": "Amenities and surroundings",
     "kind": "amenities",
     "items": [
      ["amenities-1", "Yoga station", 1600, 900],
      ["amenities-2", "Clubhouse", 1600, 900],
-     ["amenities-3", "Kids' play area", 1600, 900],
-     ["amenities-4", "Lumina Tower", 1600, 900],
-     ["amenities-5", "Lumina Tower lounge", 1600, 900],
-     ["amenities-6", "Lumina Tower game room", 1600, 900],
-     ["amenities-7", "Lumina Tower gym", 1600, 900],
-     ["amenities-8", "Terra Tower lounge", 1600, 900],
-     ["amenities-9", "Terra Tower gym", 1600, 900]
-    ]
-   },
-   {
-    "title": "Floor plans",
-    "kind": "plans",
-    "items": [
-     ["plans-1", "One-bedroom plan", 1080, 542],
-     ["plans-2", "Terra Tower studio plan", 1080, 542],
-     ["plans-3", "Lumina Tower, 6th to 9th floor", 1280, 720],
-     ["plans-4", "Terra Tower, 6th to 12th floor", 1280, 720]
+     ["amenities-3", "Kids' play area", 1600, 900]
     ]
    }
   ]

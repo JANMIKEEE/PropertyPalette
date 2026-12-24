@@ -73,14 +73,22 @@
     show(shots.indexOf(shot));
     box.showModal();
   }
+  function calm() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
     var shot = e.target.closest('.pj-shot');
     if (shot) return open(shot);
+    var jump = e.target.closest('[data-pj-tower]'), tower = jump && document.getElementById(jump.hash.slice(1));
+    if (tower) {
+      e.preventDefault();
+      tower.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
+      tower.querySelector('h2').focus({ preventScroll: true });
+      return;
+    }
     var ask = e.target.closest('[data-pj-inquire]'), form = ask && document.querySelector('#main form');
     if (form) {
       e.preventDefault();
-      form.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      form.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
     }
     var menu = e.target.closest('.pj-nav button');
     if (menu) menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');

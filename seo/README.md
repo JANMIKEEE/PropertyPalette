@@ -63,7 +63,9 @@ each entry into sections on the property page, updates its price range, and
 replaces blurry gallery photos with the files in `assets/projects/<name>/`.
 Entries marked `new` (Mivela Garden Residences, BE Uptown Park) have no Framer
 page, so the script builds one for them. Every price note names the date of its
-price list: update both together.
+price list: update both together. A project with `towers` (Costa Mira, North Grove)
+gets a card for each tower and a section per tower with its own units, terms,
+photos and floor plans.
 
 `PROJECT_PAGES` in `postprocess.py` turns all of this on or off; it is off until
 the design is approved. `python3 seo/postprocess.py --projects` applies it once
