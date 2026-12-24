@@ -205,7 +205,7 @@
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
-    var h = a.getAttribute('href'), m = /^tel:/i.test(h) ? 'phone' : /^sms:/i.test(h) ? 'sms' : /^mailto:|mail\.google\.com/i.test(h) ? 'email' : /wa\.me\/|whatsapp\.com/i.test(h) ? 'whatsapp' : /m\.me\/|messenger\.com/i.test(h) ? 'messenger' : '';
+    var h = a.getAttribute('href'), m = /^tel:/i.test(h) ? 'phone' : /^sms:/i.test(h) ? 'sms' : /^viber:/i.test(h) ? 'viber' : /^mailto:|mail\.google\.com/i.test(h) ? 'email' : /wa\.me\/|whatsapp\.com/i.test(h) ? 'whatsapp' : /m\.me\/|messenger\.com/i.test(h) ? 'messenger' : '';
     if (m) return send('contact_click', { contact_method: m, link_url: h.slice(0, 100) });
     if (a.host !== location.host) return;
     if (page.type === 'article' && /^\/allproperties\/[^/]+/.test(a.pathname)) send('blog_to_property_click', { link_url: a.pathname });
