@@ -586,6 +586,10 @@ def process(root, f, overrides, today, corrections, project_data):
             "ni": sorted(NOINDEX_PATHS)}, ensure_ascii=False).replace("</", "<\\/"))
         block.append("<script>" + guard + "</script>")
     block.append("<script>" + RELOAD_JS.replace("__PATHS__", json.dumps(corrections["_paths"])) + "</script>")
+    # Cards and search entries for projects that are not in Framer. Not deferred:
+    # it has to be in place before Framer's script starts.
+    if project_data:
+        block.append('<script src="/assets/projects/listings.js"></script>')
     if kind == "property":
         block.append(EMPTY_SLOT_CSS)
     # Extra home page sections; on every page because in-site navigation to the
