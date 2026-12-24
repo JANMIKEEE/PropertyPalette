@@ -46,6 +46,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 from urllib.parse import quote
 
 sys.dont_write_bytecode = True
@@ -391,23 +392,92 @@ def correct_content(s, path, corrections, project_data):
             for o in STATUS_IDS:
                 t = t.replace(">%s</p>" % o, ">%s</p>" % cc["status"])
         return t
-    body = re.sub(r'<a\b[^>]*href="[^"]*?/([a-z0-9-]+)"[^>]*>.*?</a>', card, body, flags=re.S)
+    body = re.sub(r'<a\b[^>]*href="[^"]*?/([a-z0-9-]+)/?"[^>]*>.*?</a>', card, body, flags=re.S)
     data = m.group(2) if json.dumps(d) == before else json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return s[:i] + body + m.group(1) + data + s[m.end(2):]
 
 
-# In-site navigation renders from Framer's servers, which still hold the old
-# values, so moving to a corrected page is turned into a normal page load.
+# Framer's links are relative and written for addresses without the closing
+# slash, but GitHub Pages adds one, so on inner pages they pointed at addresses
+# that do not exist (/blog/contact-us). Make each one a full path.
+PHONE = "+639388694235"
+OLD_ADDRESSES = {  # addresses that Framer still links to: where they are now
+    "/blog/long-term-rental-vs-short-term-rental-in-the-philippines/":
+        "/blog/long-term-rental-vs.-short-term-rental-in-the-philippines-which-property-strategy-makes-more-sense/",
+    "/404/": "/",
+}
+SHARE_IMAGES = {  # files that do not exist, named in the pages' custom code
+    "/assets/property-pictures/mantawi-residences.pn": "/assets/property-pictures/mantawi-residences.png",
+    "/assets/property-pictures/park-central.jpg": "/assets/property-pictures/park-cental.jpg",
+    "/assets/property-pictures/rockwell-makati.jpg": "/assets/property-pictures/rockwell-makati.jpeg",
+    "/assets/property-pictures/danarra-north.png": "/assets/projects/danarra-north/g1.webp",
+    "https://propertypaletteph.com/assets/property-pictures/avida-riala.png": "https://framerusercontent.com/images/Mj8BMTbpeoeTV39cgsmOlNlAkgA.jpg",
+}
+
+
+def fix_links(s, path):
+    base = SITE + (path if path == "/" else path.rstrip("/"))
+
+    def link(m):
+        u = urllib.parse.urlsplit(urllib.parse.urljoin(base, html.unescape(m.group(2))))
+        p = u.path if u.path.endswith("/") else u.path + "/"
+        p = OLD_ADDRESSES.get(p, p)
+        return m.group(1) + esc(p + ("?" + u.query if u.query else "") + ("#" + u.fragment if u.fragment else "")) + '"'
+    s = re.sub(r'(<a\b[^>]*?\shref=")(\.[^"]*|/[^"/][^"]*)"', link, s)
+    s = s.replace('href="tel:+1234567890"', 'href="tel:%s"' % PHONE)
+    for wrong, right in SHARE_IMAGES.items():
+        s = s.replace(wrong + '"', right + '"')
+    return s
+
+
+# Moving between pages without loading them renders from Framer's servers, which
+# can hold older content than this repository. So every link loads the page, and
+# visitors always get the version published here.
 RELOAD_JS = """
 (function(){
- var c=__PATHS__,push=history.pushState,go=false;
- // Framer intercepts every navigation, reloads included; let ours through.
+ var push=history.pushState,go=false;
+ function norm(p){return p.replace(/\\/?$/,'/');}
+ var here=norm(location.pathname);
+ // Framer intercepts every navigation, page loads included; let ours through.
  if(window.navigation&&navigation.addEventListener)navigation.addEventListener('navigate',function(e){if(go)e.stopImmediatePropagation();});
- history.pushState=function(s,t,u){
-  var r=push.apply(this,arguments),p=location.pathname.replace(/\\/?$/,'/');
-  if(c.indexOf(p)>=0){go=true;location.reload();}
-  return r;
- };
+ // Framer's script can put its relative links back (see fix_links).
+ function full(a){
+  var h=a.getAttribute('href');
+  if(h&&h.charAt(0)==='.'){var u=new URL(h,location.origin+(here==='/'?here:here.slice(0,-1)));a.setAttribute('href',norm(u.pathname)+u.search+u.hash);}
+ }
+ ['mouseover','touchstart','focusin','contextmenu','auxclick'].forEach(function(n){document.addEventListener(n,function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(a)full(a);
+ },{capture:true,passive:true});});
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  full(a);
+  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||norm(a.pathname)===here)return;
+  e.preventDefault();e.stopPropagation();go=true;location.assign(a.href);
+ },true);
+ // Search results and the inquiry form change the address without a link.
+ function moved(){if(!go&&norm(location.pathname)!==here){go=true;location.reload();}}
+ history.pushState=function(){var r=push.apply(this,arguments);moved();return r;};
+ setInterval(moved,200);
+ window.addEventListener('pageshow',function(e){if(e.persisted)go=false;});
+})();
+""".strip()
+
+# Sends old and mistyped addresses, such as /blog/contact-us, to the page they
+# mean. Runs on the "not found" page only.
+OLD_ADDRESS_JS = """
+(function(){
+ var s=location.pathname.replace(/\\/index\\.html?$/,'').split('/').filter(Boolean),t=[];
+ for(var i=1;i<s.length;i++)t.push('/'+s.slice(i).join('/')+'/');
+ var last=s[s.length-1],moved=__MOVED__['/'+s.join('/')+'/'];
+ if(moved)t.unshift(moved);
+ if(last)t.push('/allproperties/'+last+'/','/blog/'+last+'/');
+ if(s[0]==='allproperties'||s[0]==='property-type'||s[0]==='location')t.push('/allproperties/');
+ if(s[0]==='blog')t.push('/blog/');
+ (function next(){
+  var u=t.shift();if(!u)return;
+  if(u===location.pathname.replace(/\\/?$/,'/'))return next();
+  fetch(u,{method:'HEAD'}).then(function(r){if(r.ok)location.replace(u+location.search);else next();},next);
+ })();
 })();
 """.strip()
 
@@ -591,7 +661,9 @@ def process(root, f, overrides, today, corrections, project_data):
             "o": SITE, "p": url[len(SITE):], "t": title, "d": desc,
             "ni": sorted(NOINDEX_PATHS)}, ensure_ascii=False).replace("</", "<\\/"))
         block.append("<script>" + guard + "</script>")
-    block.append("<script>" + RELOAD_JS.replace("__PATHS__", json.dumps(corrections["_paths"])) + "</script>")
+    block.append("<script>" + RELOAD_JS + "</script>")
+    if path == "/404.html":
+        block.append("<script>" + OLD_ADDRESS_JS.replace("__MOVED__", json.dumps(OLD_ADDRESSES)) + "</script>")
     # Cards and search entries for projects that are not in Framer. Not deferred:
     # it has to be in place before Framer's script starts.
     if project_data:
@@ -621,7 +693,7 @@ def process(root, f, overrides, today, corrections, project_data):
     if b >= 0:
         rest = rest[:b] + snippet + rest[b + len("</body>"):]
 
-    s = head + rest
+    s = fix_links(head + rest, path)
     info["title"], info["description"], info["changed"] = title, desc, s != orig
     return s, info
 
@@ -761,12 +833,9 @@ def main():
     overrides = json.load(open(os.path.join(root, "seo", "page-overrides.json"), encoding="utf-8"))
     corrections = json.load(open(os.path.join(root, "seo", "content-corrections.json"), encoding="utf-8"))
     corrections.pop("_comment", None)
-    corrections["_paths"] = ["/allproperties/%s/" % k for k in sorted(corrections)] + [
-        "/location/ncr/", "/property-type/condominium/", "/property-type/highendproperties/"]
     today = datetime.date.today().isoformat()
     project_data = projects.load(root) if PROJECT_PAGES or args.projects else {}
     projects.add_prices(corrections, project_data)
-    corrections["_paths"] = sorted(set(corrections["_paths"]) | {"/allproperties/%s/" % k for k in project_data})
     if not args.check:
         for slug, p in project_data.items():
             if "new" in p:

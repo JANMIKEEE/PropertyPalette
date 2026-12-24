@@ -32,33 +32,6 @@
   var path = function (p) { return p.replace(/\/?$/, '/'); };
   var news = Object.keys(CARDS).filter(function (k) { return CARDS[k].isNew; });
 
-  // Framer answers every link itself, but does not know these pages.
-  if (window.navigation && navigation.addEventListener) {
-    navigation.addEventListener('navigate', function (e) {
-      var to = new URL(e.destination.url);
-      if (to.origin === location.origin && isNew(to.pathname)) e.stopImmediatePropagation();
-    });
-  }
-
-  // The search results open pages through Framer's own router, which shows "not
-  // found" for these, so load them as normal pages.
-  function isNew(p) { return news.filter(function (k) { return url(k) === path(p); })[0]; }
-  window.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.origin !== location.origin || !isNew(a.pathname) || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    location.assign(url(isNew(a.pathname)));
-  }, true);
-  var opened = path(location.pathname), leaving = false;
-  function openNew() {
-    var slug = isNew(location.pathname);
-    if (slug && path(location.pathname) !== opened && !leaving) {
-      leaving = true;
-      location.replace(url(slug));
-    }
-  }
-
   // Add the new pages to the index that Framer's search box downloads.
   var get = window.fetch;
   window.fetch = function (input) {
@@ -108,7 +81,6 @@
   }
 
   function add() {
-    openNew();
     var list = LISTS[path(location.pathname)];
     if (!list) return;
     var cards = [].filter.call(document.querySelectorAll('#main a[href*="allproperties/"]'), function (a) {
