@@ -1,17 +1,20 @@
-**PropertyPalettePh.com** is currently being updated to bring you a better, more refined real estate experience.
+# Property Palette
 
-We’re working behind the scenes to improve content, performance, and features—so everything is clearer, faster, and more valuable for property buyers, investors, and industry professionals.
+The website at https://propertypaletteph.com, hosted on GitHub Pages. Plain HTML, CSS and JavaScript with no build step: anything merged to `main` is live a minute or two later.
 
-## What to Expect
-- Updated real estate insights and guides  
-- Improved site design and user experience  
-- Better tools and content for property decisions in the Philippines  
+| Folder | What it holds |
+| --- | --- |
+| `allproperties/`, `blog/`, `location/`, `property-type/` | One folder per page, each with an `index.html` |
+| `assets/css/` | `site.css` for every page, plus one file per page type |
+| `assets/js/site.js` | Menu, search, photo viewer, statistics and forms |
+| `assets/data/search.json` | What the site search looks through |
+| `assets/projects/`, `assets/img/` | Photos, each in a few sizes |
+| `assets/share/` | The picture shown when a page is shared |
 
-## Status
-🚧 Temporary update in progress  
-Some pages or features may be unavailable during this time.
+## Changing a page
+- A project's price appears on its own page. Search the repository for the old price before changing it, because blog posts can mention it too.
+- After editing `site.css` or `site.js`, change the `?v=` part of its link on the pages so visitors get the new copy.
+- A new page also needs an entry in `sitemap.xml` and `assets/data/search.json`, and a card on the lists it belongs to.
 
-## Thank You
-Thank you for your patience and support. We’ll be back soon with a refreshed look and stronger content—built to help you navigate Philippine real estate with confidence.
-
-For inquiries, please check back once updates are complete.
+## Forms
+Every form is emailed through FormSubmit. An inquiry stays in the visitor's browser and is sent again until it is accepted. To also save inquiries in the Google Sheet, put the address of the sheet's web app in `FORM_URL` at the top of `site.js`.

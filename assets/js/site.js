@@ -1,0 +1,337 @@
+/* Property Palette: menu, search, lists, forms and small effects. No libraries. */
+(function () {
+  'use strict';
+  var d = document, w = window;
+  // Where inquiry forms send to. See README.md, "Inquiry forms".
+  var FORM_URL = '', MAIL_URL = 'https://formsubmit.co/ajax/info@propertypaletteph.com';
+  var all = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
+  var calm = function () { return w.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+
+  /* menu */
+  var nav = d.querySelector('.nav'), menu = nav && nav.querySelector('nav'), burger = nav && nav.querySelector('.nav-toggle');
+  var wide = w.matchMedia('(min-width:1100px)'), home = d.body.dataset.page === 'home', last = 0;
+  function subs(keep) {
+    all('.nav-sub', nav).forEach(function (s) {
+      var on = s === keep;
+      s.classList.toggle('open', on);
+      s.firstElementChild.setAttribute('aria-expanded', on);
+    });
+  }
+  function showMenu(on) {
+    nav.classList.toggle('menu', on);
+    burger.setAttribute('aria-expanded', on);
+    if (!on) subs();
+  }
+  if (nav) {
+    burger.addEventListener('click', function () { showMenu(!nav.classList.contains('menu')); });
+    all('.nav-sub', nav).forEach(function (s) {
+      var timer;
+      s.addEventListener('pointerenter', function (e) { if (wide.matches && e.pointerType === 'mouse') { clearTimeout(timer); subs(s); } });
+      s.addEventListener('pointerleave', function (e) { if (wide.matches && e.pointerType === 'mouse') timer = setTimeout(function () { if (s.classList.contains('open')) subs(); }, 180); });
+      s.firstElementChild.addEventListener('click', function (e) {
+        // A mouse has already opened it by pointing at it.
+        var mouse = e.detail && wide.matches && w.matchMedia('(hover:hover)').matches;
+        subs(s.classList.contains('open') && !mouse ? null : s);
+      });
+    });
+    d.addEventListener('click', function (e) { if (!nav.contains(e.target)) showMenu(false); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var open = nav.querySelector('.nav-sub.open');
+      if (open) { subs(); open.firstElementChild.focus(); } else if (nav.classList.contains('menu')) { showMenu(false); burger.focus(); }
+    });
+    var onScroll = function () {
+      var y = w.scrollY;
+      nav.classList.toggle('small', y > 60);
+      nav.classList.toggle('away', !home && y > 300 && y > last && !nav.contains(d.activeElement));
+      last = y;
+      grow(y);
+    };
+    w.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* the project's name shrinks over the top photo while scrolling */
+  var title = d.querySelector('[data-name="Text on Image"] [data-title]');
+  function grow(y) {
+    if (!title || calm()) return;
+    var photo = title.parentElement, start = Math.min(2.6, 0.92 * photo.offsetWidth / title.offsetWidth, 0.9 * photo.offsetHeight / title.offsetHeight) || 1;
+    title.style.setProperty('--grow', Math.max(1, start - y * 0.00169).toFixed(3));
+  }
+  if (nav) onScroll();
+  w.addEventListener('load', function () { grow(w.scrollY); });
+
+  /* parts slide in as they come into view */
+  var seen = 'IntersectionObserver' in w && new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  all('[data-in]').forEach(function (e) { if (seen) seen.observe(e); else e.classList.add('in'); });
+
+  /* longer lists */
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-load-more]');
+    if (!b) return;
+    var list = b.closest('.cards-list'), more = all('[data-more]:not([data-open])', list);
+    more.slice(0, 9).forEach(function (c, i) {
+      c.setAttribute('data-open', '');
+      if (!i) { var a = c.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+    });
+    if (more.length <= 9) (b.closest('.cards-list > *') || b).remove();
+  });
+
+  /* questions and services */
+  function row(e) {
+    var q = e.target.closest && e.target.closest('[data-row]');
+    if (!q || e.target.closest('a')) return;
+    var on = q.classList.toggle('open');
+    q.querySelector('[aria-expanded]').setAttribute('aria-expanded', on);
+  }
+  d.addEventListener('click', row);
+  d.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-row] [role=button]')) { e.preventDefault(); row(e); }
+  });
+
+  /* search */
+  var box, input, out, index;
+  function find() {
+    var words = input.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/).filter(Boolean);
+    out.innerHTML = '';
+    if (!words.length || !index) return;
+    var hits = index.map(function (p) {
+      var name = p.k.slice(0, p.t.length), score = 0;
+      for (var i = 0; i < words.length; i++) {
+        var at = p.k.indexOf(words[i]);
+        if (at < 0) return null;
+        score += (name.indexOf(words[i]) === 0 ? 0 : name.indexOf(words[i]) > 0 ? 1 : 3) + (p.p ? 0 : 4);
+      }
+      return { p: p, s: score };
+    }).filter(Boolean).sort(function (a, b) { return a.s - b.s; }).slice(0, 12);
+    if (!hits.length) { var no = d.createElement('p'); no.textContent = 'Nothing found. Try a project name, city or developer.'; out.appendChild(no); return; }
+    var ul = d.createElement('ul');
+    hits.forEach(function (h) {
+      var li = d.createElement('li'), a = d.createElement('a'), s = d.createElement('small');
+      a.href = h.p.u; a.textContent = h.p.t; s.textContent = h.p.s; a.appendChild(s); li.appendChild(a); ul.appendChild(li);
+    });
+    out.appendChild(ul);
+  }
+  d.addEventListener('click', function (e) {
+    if (!(e.target.closest && e.target.closest('[data-search]'))) return;
+    if (!box) {
+      box = d.createElement('dialog');
+      box.className = 'search';
+      box.setAttribute('aria-label', 'Search');
+      box.innerHTML = '<form><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input type="text" enterkeyhint="search" placeholder="Search..." aria-label="Search by property and location" autocomplete="off"><button type="button" aria-label="Close search">×</button></form><div aria-live="polite"></div>';
+      d.body.appendChild(box);
+      input = box.querySelector('input'); out = box.querySelector('div');
+      input.addEventListener('input', find);
+      box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('button')) box.close(); });
+      box.querySelector('form').addEventListener('submit', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var a = out.querySelector('a'); if (a) location.href = a.href;
+      });
+      fetch('/assets/data/search.json').then(function (r) { return r.json(); }).then(function (j) { index = j; find(); });
+    }
+    box.showModal(); input.focus();
+  });
+
+  /* photo viewer on project pages */
+  var shots = [], at = 0, view, img, cap;
+  function show(i) {
+    at = (i + shots.length) % shots.length;
+    var s = shots[at];
+    img.src = s.dataset.full; img.alt = s.querySelector('img').alt;
+    cap.textContent = s.parentNode.querySelector('p').textContent + ' (' + (at + 1) + ' of ' + shots.length + ')';
+  }
+  function openShot(shot) {
+    if (!view) {
+      view = d.createElement('dialog');
+      view.className = 'pj-box';
+      view.setAttribute('aria-label', 'Photo viewer');
+      view.innerHTML = '<img alt=""><p aria-live="polite"></p><button type="button" class="pj-x" aria-label="Close">×</button><button type="button" class="pj-prev" aria-label="Previous photo">‹</button><button type="button" class="pj-next" aria-label="Next photo">›</button>';
+      d.body.appendChild(view);
+      img = view.querySelector('img'); cap = view.querySelector('p');
+      view.addEventListener('click', function (e) {
+        if (e.target.className === 'pj-prev') show(at - 1);
+        else if (e.target.className === 'pj-next') show(at + 1);
+        else if (e.target !== img && e.target !== cap) view.close();
+      });
+      view.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+      });
+      var x = 0;
+      view.addEventListener('touchstart', function (e) { x = e.touches[0].clientX; }, { passive: true });
+      view.addEventListener('touchend', function (e) {
+        var move = e.changedTouches[0].clientX - x;
+        if (Math.abs(move) > 50) show(at + (move < 0 ? 1 : -1));
+      });
+    }
+    shots = all('.pj-shot', shot.closest('.pj-grid'));
+    show(shots.indexOf(shot));
+    view.showModal();
+  }
+  d.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var shot = e.target.closest('.pj-shot');
+    if (shot) return openShot(shot);
+    var jump = e.target.closest('[data-pj-tower]'), tower = jump && d.getElementById(jump.hash.slice(1));
+    if (tower) {
+      e.preventDefault();
+      tower.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
+      tower.querySelector('h2').focus({ preventScroll: true });
+      return;
+    }
+    var ask = e.target.closest('[data-pj-inquire]'), form = ask && all('form[data-inquiry=inquiry]').filter(function (f) { return f.offsetHeight; })[0];
+    if (form) { e.preventDefault(); form.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); }
+  });
+
+  /* contact buttons and the visit invitation */
+  var talk = d.getElementById('message-us-button'), ways = d.getElementById('contact-buttons'), pop = d.getElementById('custom-popup-overlay');
+  if (talk) talk.addEventListener('click', function () {
+    var open = ways.style.display === 'flex';
+    ways.style.display = open ? 'none' : 'flex';
+    talk.textContent = open ? 'Message Us' : 'Close';
+    talk.setAttribute('aria-expanded', !open);
+  });
+  if (pop) {
+    setTimeout(function () { pop.style.display = 'flex'; }, 10000);
+    pop.addEventListener('click', function (e) { if (e.target.closest('button')) pop.style.display = 'none'; });
+  }
+
+  /* statistics (Google Analytics) */
+  var page = { type: d.body.dataset.page, property: d.body.dataset.property };
+  function send(name, p) {
+    p = p || {}; p.page_type = page.type;
+    if (page.property) p.property_name = page.property;
+    if (w.gtag) w.gtag('event', name, p);
+  }
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href'), m = /^tel:/i.test(h) ? 'phone' : /^sms:/i.test(h) ? 'sms' : /^mailto:|mail\.google\.com/i.test(h) ? 'email' : /wa\.me\/|whatsapp\.com/i.test(h) ? 'whatsapp' : /m\.me\/|messenger\.com/i.test(h) ? 'messenger' : '';
+    if (m) return send('contact_click', { contact_method: m, link_url: h.slice(0, 100) });
+    if (a.host !== location.host) return;
+    if (page.type === 'article' && /^\/allproperties\/[^/]+/.test(a.pathname)) send('blog_to_property_click', { link_url: a.pathname });
+    if (/^\/contact-us/.test(a.pathname) && page.type !== 'contact-us') send('contact_page_click', { link_url: a.pathname });
+  }, true);
+  if (page.type === 'property') send('view_property');
+  if (page.type === 'article') {
+    var read = function () {
+      var r = d.documentElement;
+      if ((w.scrollY + w.innerHeight) / r.scrollHeight > 0.75) { w.removeEventListener('scroll', read); send('article_read', { article_path: location.pathname }); }
+    };
+    w.addEventListener('scroll', read, { passive: true });
+  }
+
+  /* inquiry forms: an inquiry is kept in this browser until the server confirms it is saved */
+  var KEEP = 'pp-unsent';
+  function unsent(list) {
+    try {
+      if (!list) return JSON.parse(localStorage.getItem(KEEP)) || [];
+      if (list.length) localStorage.setItem(KEEP, JSON.stringify(list.slice(-10))); else localStorage.removeItem(KEEP);
+    } catch (e) { /* storage is switched off */ }
+    return list || [];
+  }
+  function call(url, options, tries) {
+    var stop = w.AbortController && new AbortController(), timer = setTimeout(function () { if (stop) stop.abort(); }, 30000);
+    options.method = 'POST'; options.keepalive = true; options.signal = stop ? stop.signal : undefined;
+    return fetch(url, options)
+      .then(function (r) { return r.json(); })
+      .then(function (r) { clearTimeout(timer); if (!r || !(r.ok || String(r.success) === 'true')) throw Error((r && (r.error || r.message)) || 'not saved'); })
+      .catch(function (err) {
+        clearTimeout(timer);
+        if (tries < 2 || err.message === 'missing_contact') throw err;
+        return new Promise(function (go) { setTimeout(go, 1500); }).then(function () { return call(url, options, tries - 1); });
+      });
+  }
+  // The email notification, sent by FormSubmit. The subject and the first line name the page it came from.
+  function mail(body) {
+    var x = {}, out = { _template: 'table', _captcha: 'false' };
+    new URLSearchParams(body).forEach(function (v, k) { x[k] = v; });
+    out._subject = 'Property Palette Website Inquiry – ' + x['Page Title'];
+    if (x.Email) out._replyto = x.Email;
+    [['Source Page', x['Page Title']], ['Name', [x['First Name'], x['Last Name']].join(' ').trim()], ['Email', x.Email], ['Contact Number', x['Contact Number']],
+      ['Message', x.Message], ['Property', x.Property], ['Location', x.Location], ['Property Type', x['Property Type']], ['Page Link', x.Page]
+    ].forEach(function (f) { if (f[1]) out[f[0]] = f[1]; });
+    return { headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, referrerPolicy: 'origin', body: JSON.stringify(out) };
+  }
+  var WAYS = {
+    mail: function (body, tries) { return call(MAIL_URL, mail(body), tries); },
+    sheet: function (body, tries) { return call(FORM_URL, { body: new URLSearchParams(body) }, tries); }
+  };
+  // Sends an inquiry each way that is still open. Works when at least one way has worked. The others get 8 more seconds,
+  // because leaving the page in the middle of a request could send the same inquiry twice.
+  function deliver(x, tries) {
+    return new Promise(function (yes, no) {
+      var left = x.todo.length, worked = false;
+      x.todo.slice().forEach(function (way) {
+        WAYS[way](x.body, tries).then(function () { return true; }, function (err) { return err.message === 'missing_contact'; }).then(function (done) {
+          if (done) {
+            unsent(unsent().map(function (y) {
+              if (y.ref === x.ref) y.todo = y.todo.filter(function (t) { return t !== way; });
+              return y;
+            }).filter(function (y) { return y.todo.length; }));
+            worked = true;
+            setTimeout(yes, 8000);
+          }
+          left -= 1;
+          if (!left) (worked ? yes : no)();
+        });
+      });
+    });
+  }
+  unsent(unsent().filter(function (x) { return x.todo && Date.now() - x.at < 14 * 864e5; }))
+    .forEach(function (x) {
+      // a minute's wait, so an inquiry that is still on its way is not sent again
+      setTimeout(function () { deliver(x, 1).catch(function () { /* tried again on the next page */ }); }, Math.max(0, x.at + 60000 - Date.now()));
+    });
+  try { if (page.type === 'property' && page.property) sessionStorage.setItem('pp-seen', page.property); } catch (e) { /* storage is switched off */ }
+
+  // The name of this page as it appears in the email: "Home Page", "Home Newsletter", "Contact Us", "The Wave Towers"...
+  function sourcePage(news) {
+    var names = { home: 'Home', blog: 'Blog', 'contact-us': 'Contact Us' };
+    var name = page.property || names[page.type] || d.title.split(/ [|–-] /)[0];
+    if (name === 'Costa Mira Beachtown Mactan') name = 'Costa Mira';
+    if (news) return name + ' Newsletter';
+    return name === 'Home' ? 'Home Page' : name;
+  }
+
+  all('form[data-inquiry]').forEach(function (f) {
+    var prop = f.querySelector('[name=Property]'), ref;
+    if (prop && page.property) prop.value = page.property;
+    var trap = d.createElement('input');
+    trap.name = 'pp_site'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true');
+    f.appendChild(trap);
+    var note = d.createElement('p');
+    note.className = 'form-note'; note.setAttribute('role', 'status'); note.hidden = true;
+    f.appendChild(note);
+    var say = function (html) { note.hidden = false; note.innerHTML = html; };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = f.querySelector('[type=submit]');
+      if (trap.value || b.disabled) return;
+      var data = new URLSearchParams(new FormData(f)), news = f.dataset.inquiry === 'newsletter';
+      ref = ref || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      data.delete('pp_site');
+      if (!prop && !news) try {
+        var seen = sessionStorage.getItem('pp-seen');
+        if (seen) data.set('Property', seen + ' (last page viewed)');
+      } catch (err) { /* storage is switched off */ }
+      data.set('Form', f.dataset.inquiry); data.set('Page', location.origin + location.pathname);
+      data.set('Page Title', sourcePage(news)); data.set('Reference', ref);
+      send('form_submit_attempt', { form_page: location.pathname });
+      var body = data.toString();
+var item = { ref: ref, at: Date.now(), body: body, todo: FORM_URL ? ['mail', 'sheet'] : ['mail'] };
+      unsent(unsent().filter(function (x) { return x.ref !== ref; }).concat(item));
+      var sorry = function () {
+        b.disabled = false;
+        say('Sorry, this did not go through yet. Please press the button again, <a href="tel:+639388694235">call +63 938 869 4235</a> or <a href="https://m.me/propertypaletteph">message us</a>.');
+      };
+      b.disabled = true; say('Sending…');
+      deliver(item, 3).then(function () {
+        ref = null;
+        send(news ? 'newsletter_signup' : 'generate_lead', { lead_source: 'website_form', form_page: location.pathname });
+        location.href = '/thank-you/';
+      }, sorry);
+    });
+  });
+})();
