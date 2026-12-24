@@ -248,7 +248,8 @@
     out._subject = 'Property Palette Website Inquiry – ' + x['Page Title'];
     if (x.Email) out._replyto = x.Email;
     [['Source Page', x['Page Title']], ['Name', [x['First Name'], x['Last Name']].join(' ').trim()], ['Email', x.Email], ['Contact Number', x['Contact Number']],
-      ['Message', x.Message], ['Property', x.Property], ['Location', x.Location], ['Property Type', x['Property Type']], ['Page Link', x.Page]
+      ['Message', x.Message], ['Property', x.Property], ['Location', x.Location], ['Property Type', x['Property Type']],
+      ['Wants to Join As', x.Role], ['Based In', x['Based In']], ['Time Available', x.Time], ['Education', x.Education], ['Facebook', x.Facebook], ['Page Link', x.Page]
     ].forEach(function (f) { if (f[1]) out[f[0]] = f[1]; });
     return { headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, referrerPolicy: 'origin', body: JSON.stringify(out) };
   }
@@ -290,7 +291,7 @@
 
   // The name of this page as it appears in the email: "Home Page", "Home Newsletter", "Contact Us", "The Wave Towers"...
   function sourcePage(news) {
-    var names = { home: 'Home', blog: 'Blog', 'contact-us': 'Contact Us' };
+    var names = { home: 'Home', blog: 'Blog', 'contact-us': 'Contact Us', 'join-us': 'Join Us' };
     var name = page.property || names[page.type] || d.title.split(/ [|–-] /)[0];
     if (name === 'Costa Mira Beachtown Mactan') name = 'Costa Mira';
     if (news) return name + ' Newsletter';
@@ -313,10 +314,10 @@
       e.preventDefault();
       var b = f.querySelector('[type=submit]');
       if (trap.value || b.disabled) return;
-      var data = new URLSearchParams(new FormData(f)), news = f.dataset.inquiry === 'newsletter';
+      var data = new URLSearchParams(new FormData(f)), news = f.dataset.inquiry === 'newsletter', join = f.dataset.inquiry === 'application';
       ref = ref || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
       data.delete('pp_site');
-      if (!prop && !news) try {
+      if (!prop && !news && !join) try {
         var seen = sessionStorage.getItem('pp-seen');
         if (seen) data.set('Property', seen + ' (last page viewed)');
       } catch (err) { /* storage is switched off */ }
@@ -333,7 +334,7 @@ var item = { ref: ref, at: Date.now(), body: body, todo: FORM_URL ? ['mail', 'sh
       b.disabled = true; say('Sending…');
       deliver(item, 3).then(function () {
         ref = null;
-        send(news ? 'newsletter_signup' : 'generate_lead', { lead_source: 'website_form', form_page: location.pathname });
+        send(news ? 'newsletter_signup' : join ? 'team_application' : 'generate_lead', { lead_source: 'website_form', form_page: location.pathname });
         location.href = '/thank-you/';
       }, sorry);
     });
