@@ -40,14 +40,30 @@
  if(window.MutationObserver)new MutationObserver(fix).observe(document.head,{childList:true,subtree:true,attributes:true,characterData:true});
 })();</script>
 <script>(function(){
- var c=["/allproperties/100-west-makati/", "/allproperties/1001-parkway-residences/", "/allproperties/38-park-avenue/", "/allproperties/alto-ranudo/", "/allproperties/amaia-skies-cubao/", "/allproperties/amoa/", "/allproperties/arcenas-highland-residences/", "/allproperties/aruga/", "/allproperties/avida-towers-verge/", "/allproperties/balai-mandaue-central/", "/allproperties/be-residences/", "/allproperties/be-u-talamban/", "/allproperties/be-uptown-park/", "/allproperties/cebu-exchange/", "/allproperties/costa-mira-beachtown-mactan/", "/allproperties/danarra-north/", "/allproperties/intalio-flats/", "/allproperties/lincoln-at-ipi-center/", "/allproperties/mandani-bay-residential/", "/allproperties/mandtra-residences/", "/allproperties/mantawi-residences/", "/allproperties/minglanilla-highlands/", "/allproperties/mivela-garden-residences/", "/allproperties/north-grove/", "/allproperties/ovialand-seriya/", "/allproperties/sakura-residences/", "/allproperties/sea-residences/", "/allproperties/taft-east-gate/", "/allproperties/the-highline-by-avenir/", "/allproperties/the-orabella/", "/allproperties/the-rise-at-monterrazas/", "/allproperties/the-wave-towers/", "/location/ncr/", "/property-type/condominium/", "/property-type/highendproperties/"],push=history.pushState,go=false;
- // Framer intercepts every navigation, reloads included; let ours through.
+ var push=history.pushState,go=false;
+ function norm(p){return p.replace(/\/?$/,'/');}
+ var here=norm(location.pathname);
+ // Framer intercepts every navigation, page loads included; let ours through.
  if(window.navigation&&navigation.addEventListener)navigation.addEventListener('navigate',function(e){if(go)e.stopImmediatePropagation();});
- history.pushState=function(s,t,u){
-  var r=push.apply(this,arguments),p=location.pathname.replace(/\/?$/,'/');
-  if(c.indexOf(p)>=0){go=true;location.reload();}
-  return r;
- };
+ // Framer's script can put its relative links back (see fix_links).
+ function full(a){
+  var h=a.getAttribute('href');
+  if(h&&h.charAt(0)==='.'){var u=new URL(h,location.origin+(here==='/'?here:here.slice(0,-1)));a.setAttribute('href',norm(u.pathname)+u.search+u.hash);}
+ }
+ ['mouseover','touchstart','focusin','contextmenu','auxclick'].forEach(function(n){document.addEventListener(n,function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(a)full(a);
+ },{capture:true,passive:true});});
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  full(a);
+  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank'||a.origin!==location.origin||norm(a.pathname)===here)return;
+  e.preventDefault();e.stopPropagation();go=true;location.assign(a.href);
+ },true);
+ // Search results and the inquiry form change the address without a link.
+ function moved(){if(!go&&norm(location.pathname)!==here){go=true;location.reload();}}
+ history.pushState=function(){var r=push.apply(this,arguments);moved();return r;};
+ setInterval(moved,200);
+ window.addEventListener('pageshow',function(e){if(e.persisted)go=false;});
 })();</script>
 <script src="/assets/projects/listings.js"></script>
 <style>[data-framer-name="Details wrapper"]{height:auto!important}[data-framer-name="Details wrapper"]>div:has([aria-roledescription="carousel"]){display:none!important}</style>

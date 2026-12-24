@@ -44,8 +44,16 @@ SEO settings so the export already carries it.
 `content-corrections.json` holds details that are wrong in Framer, keyed by the
 property's URL name. Each entry applies only while the export still shows the
 `from` value, so once the same change is made in Framer it does nothing and can
-be deleted. Because in-site navigation loads content from Framer's servers, a
-small script turns a visit to a corrected page into a normal page load.
+be deleted.
+
+## Links
+
+Framer's links are relative and broke on inner pages, because GitHub Pages adds a
+slash to every address. The script makes them full paths. `OLD_ADDRESSES` in
+`postprocess.py` holds addresses Framer still links to and where they are now.
+Two small scripts go with this: one makes every link load the page, since Framer
+otherwise shows content from its own servers that can be older than this
+repository, and one on the "not found" page sends old addresses to the right page.
 
 ## Extra home page sections
 
