@@ -419,6 +419,12 @@ HOME_SECTIONS = False
 # sections and the pages for Mivela and BE Uptown Park. Off until approved.
 PROJECT_PAGES = True
 
+# The floor plan carousel under the map is not wanted on any property page. On
+# computers Framer gives its column a fixed height, which would leave a gap. On
+# every page, because in-site navigation does not load a new document.
+NO_CAROUSEL_CSS = ('<style>[data-framer-name="Details wrapper"]{height:auto!important}'
+                   '[data-framer-name="Details wrapper"]>div:has([aria-roledescription="carousel"]){display:none!important}</style>')
+
 # Unused feature slots otherwise show as small empty pills.
 EMPTY_SLOT_CSS = '<style>[data-framer-name^="PA"][name^="PA"]:has(p:empty),[data-framer-name^="PA"][name^="PA"]:has(p>br:only-child){display:none}</style>'
 
@@ -590,6 +596,7 @@ def process(root, f, overrides, today, corrections, project_data):
     # it has to be in place before Framer's script starts.
     if project_data:
         block.append('<script src="/assets/projects/listings.js"></script>')
+    block.append(NO_CAROUSEL_CSS)
     if kind == "property":
         block.append(EMPTY_SLOT_CSS)
     # Extra home page sections; on every page because in-site navigation to the
