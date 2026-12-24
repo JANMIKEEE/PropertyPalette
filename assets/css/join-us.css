@@ -9,7 +9,7 @@ html{scroll-padding-top:100px}
 .ju a:focus-visible,.ju summary:focus-visible,.ju button:focus-visible,.ju input:focus-visible,.ju select:focus-visible,.ju textarea:focus-visible{outline:3px solid #4a63c4;outline-offset:2px}
 .ju-in{width:100%;max-width:1240px;margin:0 auto}
 .ju-sec{padding:88px 24px}
-.ju-pale{background:#cbdcec;color:#000}
+.ju-pale{background:#fff;color:#000}
 .ju .ju-pale p,.ju .ju-pale h2,.ju .ju-pale h3{color:#000}
 .ju-btn{display:inline-block;padding:15px 26px;border:0;border-radius:10px;background:#f0b93a;color:#000;font:700 17px/1.5 Geist,Arial,sans-serif;letter-spacing:-.01em;text-align:center;text-decoration:none;text-transform:uppercase;cursor:pointer}
 .ju-btn:hover{background:#f7c957}
@@ -25,21 +25,21 @@ html{scroll-padding-top:100px}
 .ju-sub{max-width:27em;font-size:20px;line-height:1.5}
 .ju-lead .ju-btn{margin-top:14px}
 .ju-by{margin-top:6px;font-size:16px}
-.ju-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 40px;padding:12px 24px;background:#cbdcec}
+.ju-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 40px;padding:12px 24px;background:#fff}
 .ju-jump a{padding:10px 0;color:#000;font-weight:500;text-decoration:none}
 .ju-jump a:hover{text-decoration:underline}
 .ju-head{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:40px;text-align:center}
 .ju-head>p:last-child{max-width:28em}
 .ju-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
-.ju-card{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:36px;border-radius:18px;background:#0a3aa8;color:#fff}
+.ju-card{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:36px;border-radius:18px;background:#254a9c;color:#fff}
 .ju .ju-pale .ju-card h3{color:#faf84d;font-size:30px;line-height:1.15;letter-spacing:-.02em}
 .ju .ju-pale .ju-card p{color:inherit}
 .ju-card dl{display:flex;flex-direction:column;gap:14px;width:100%}
-.ju-card dl div{padding-top:14px;border-top:1px solid #7f9ce6}
+.ju-card dl div{padding-top:14px;border-top:1px solid #8ba6e4}
 .ju-card dt{font-weight:600}
 .ju .ju-card dd{margin-top:2px}
 .ju-card .ju-btn{margin-top:auto;padding:14px 24px;font-size:16px}
-.ju .ju-light{background:#fff;color:#000}
+.ju .ju-light{background:#cbdcec;color:#000}
 .ju .ju-pale .ju-light h3{color:#000}
 .ju-light dl div{border-color:#8fa9c2}
 .ju-split{display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px 72px}
