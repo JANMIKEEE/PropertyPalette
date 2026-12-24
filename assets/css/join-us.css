@@ -10,6 +10,7 @@ html{scroll-padding-top:100px}
 .ju-in{width:100%;max-width:1240px;margin:0 auto}
 .ju-sec{padding:88px 24px}
 .ju-pale{background:#fff;color:#000}
+.ju-tint{background:#c7dcf3}
 .ju .ju-pale p,.ju .ju-pale h2,.ju .ju-pale h3{color:#000}
 .ju-btn{display:inline-block;padding:15px 26px;border:0;border-radius:10px;background:#f0b93a;color:#000;font:700 17px/1.5 Geist,Arial,sans-serif;letter-spacing:-.01em;text-align:center;text-decoration:none;text-transform:uppercase;cursor:pointer}
 .ju-btn:hover{background:#f7c957}

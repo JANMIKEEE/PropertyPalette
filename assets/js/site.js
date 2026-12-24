@@ -190,6 +190,32 @@
     talk.lastElementChild.textContent = open ? 'Message Us' : 'Close';
     talk.setAttribute('aria-expanded', !open);
   });
+  /* Viber: browsers do nothing when the app is missing, so if the page is still showing, offer the number and message */
+  var viber = ways && ways.querySelector('a.viber'), help;
+  function viberHelp() {
+    if (!help) {
+      help = d.createElement('dialog');
+      help.className = 'viber-help';
+      help.setAttribute('aria-labelledby', 'viber-title');
+      help.innerHTML = '<h2 id="viber-title">Message us on Viber</h2>' +
+        '<p>If Viber didn’t open, it may not be installed on this device. You can add our number in Viber on your phone.</p>' +
+        '<p class="viber-row"><strong>+63 938 869 4235</strong><button type="button" data-copy="+639388694235">Copy number</button></p>' +
+        '<p class="viber-row"><span>I want to schedule a property presentation</span><button type="button" data-copy="I want to schedule a property presentation">Copy message</button></p>' +
+        '<p class="viber-acts"><a href="viber://chat?number=%2B639388694235">Open Viber</a><a href="https://www.viber.com/download/" target="_blank" rel="noopener">Get Viber</a><button type="button" data-close>Close</button></p>';
+      d.body.appendChild(help);
+      help.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (e.target === help || (b && b.hasAttribute('data-close'))) return help.close();
+        if (!b) return;
+        var done = function () { b.textContent = 'Copied'; }, fail = function () { b.textContent = 'Select and copy'; };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, fail); else fail();
+      });
+    }
+    if (help.showModal && !help.open) help.showModal();
+  }
+  if (viber) viber.addEventListener('click', function () {
+    setTimeout(function () { if (!d.hidden) viberHelp(); }, 1500);
+  });
   if (pop) {
     setTimeout(function () { pop.style.display = 'flex'; }, 10000);
     pop.addEventListener('click', function (e) { if (e.target.closest('button')) pop.style.display = 'none'; });
