@@ -30,7 +30,7 @@
       s.addEventListener('pointerleave', function (e) { if (wide.matches && e.pointerType === 'mouse') timer = setTimeout(function () { if (s.classList.contains('open')) subs(); }, 180); });
       s.firstElementChild.addEventListener('click', function (e) {
         // A mouse has already opened it by pointing at it.
-        var mouse = e.detail && wide.matches && w.matchMedia('(hover:hover)').matches;
+        var mouse = e.detail && wide.matches && (e.pointerType ? e.pointerType === 'mouse' : w.matchMedia('(hover:hover)').matches);
         subs(s.classList.contains('open') && !mouse ? null : s);
       });
     });
