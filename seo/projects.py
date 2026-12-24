@@ -40,6 +40,12 @@ def _srcset(slug, key, w, h):
     return "%s %dw,%s %dw" % (_src(slug, key + "-s"), small, _src(slug, key), w)
 
 
+def empty_hero_css(src):
+    """Top photo for a page whose record has none (swap_photos needs one to swap)."""
+    return ('<style>[data-framer-name="Text on Image"] [data-framer-background-image-wrapper]:empty'
+            '{background:url(%s) center/cover no-repeat!important}</style>' % src)
+
+
 def swap_photos(body, d, record, slug, p, resolve):
     """Point the header and gallery photos at the sharper files, both in the
     rendered HTML and in the data Framer's script reads when it takes over."""
@@ -199,6 +205,7 @@ def build_page(root, slug, p, handover, features, resolve):
         own = own.replace(a, b).replace(a.replace("\n", "\r\n"), b)
     for o in ("RFO", "Pre-Selling"):
         own = own.replace(">%s</p>" % o, ">%s</p>" % new["status"])
+    own = re.sub(r">Condominium</(p|h5)>", lambda m: ">%s</%s>" % (esc(new["type"]), m.group(1)), own)
     own = re.sub(r'(<iframe[^>]*src=")[^"]*', lambda m: m.group(1) + "https://maps.google.com/maps?q=%s&amp;z=16&amp;output=embed" % esc(
         new["map"].replace(" ", "+").replace(",", "%2C")), own)
     own = swap_photos(own, d, r, slug, p, resolve)

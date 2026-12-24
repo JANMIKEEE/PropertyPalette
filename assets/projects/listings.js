@@ -4,28 +4,61 @@
 (function () {
   var CARDS = {
     'mivela-garden-residences': {
-      name: 'Mivela Garden Residences', address: 'Banilad, Cebu City, 6000', status: 'RFO', type: 'Condominium',
+      name: 'Mivela Garden Residences', address: 'Banilad, Cebu City, 6000', status: 'RFO', type: 'Condominium', place: 'Cebu',
       image: '/assets/projects/mivela-garden-residences/hero.webp', small: '/assets/projects/mivela-garden-residences/hero-s.webp',
       isNew: true, words: 'Cebu Landmasters ready for occupancy studio one-bedroom Banilad Cebu City'
     },
     'be-uptown-park': {
-      name: 'BE Uptown Park', address: 'Juana Osmeña Street, Cebu City, 6000', status: 'Pre-Selling', type: 'Condominium',
+      name: 'BE Uptown Park', address: 'Juana Osmeña Street, Cebu City, 6000', status: 'Pre-Selling', type: 'Condominium', place: 'Cebu',
       image: '/assets/projects/be-uptown-park/hero.webp', small: '/assets/projects/be-uptown-park/hero-s.webp',
       isNew: true, words: 'BE Residences pre-selling Juana Osmena Capitol Site uptown Cebu City'
     },
-    // In Framer, but not among the home page's featured projects. It fills the row.
+    'the-suites-at-gorordo': {
+      name: 'The Suites at Gorordo', address: 'Gorordo Avenue, Cebu City, 6000', status: 'RFO', type: 'Condominium', place: 'Cebu',
+      image: '/assets/projects/the-suites-at-gorordo/hero.webp', small: '/assets/projects/the-suites-at-gorordo/hero-s.webp',
+      isNew: true, words: 'Worldwide Central Properties WCPI Somerset Ascott ready for occupancy Gorordo Archbishop Reyes Cebu City'
+    },
+    'vitale-suites': {
+      name: 'Vitale Suites', address: 'Subangdaku, Mandaue City, 6014', status: 'Pre-Selling', type: 'Condominium', place: 'Cebu',
+      image: '/assets/projects/vitale-suites/hero.webp', small: '/assets/projects/vitale-suites/hero-s.webp',
+      isNew: true, words: 'Worldwide Central Properties WCPI Citadines Mandaue Ascott pre-selling Hernan Cortes Cabahug Cebu'
+    },
+    'newtowne-dasmarinas': {
+      name: 'Newtowne Dasmariñas', address: 'Anabu Road, Burol, Dasmariñas, Cavite, 4114', status: 'Pre-Selling', type: 'Condominium', place: 'Cavite',
+      image: '/assets/projects/newtowne-dasmarinas/hero.webp', small: '/assets/projects/newtowne-dasmarinas/hero-s.webp',
+      isNew: true, words: 'Wee Community Developers WeeComm Dasmarinas Cavite studio one-bedroom De La Salle'
+    },
+    'kalea-estates': {
+      name: 'Kalea Estates', address: 'Mansilingan, Bacolod City, 6100', status: 'Pre-Selling', type: 'House and Lot', place: 'Bacolod',
+      image: '/assets/projects/kalea-estates/hero.webp', small: '/assets/projects/kalea-estates/hero-s.webp',
+      isNew: true, words: 'Wee Community Developers WeeComm Aloha Ohana townhouse Bacolod Negros Occidental'
+    },
+    'akina-homes': {
+      name: 'Akina Homes', address: 'Tangub, Bacolod City, 6100', status: 'Pre-Selling', type: 'House and Lot', place: 'Bacolod',
+      image: '/assets/projects/akina-homes/hero.webp', small: '/assets/projects/akina-homes/hero-s.webp',
+      isNew: true, words: 'Akina Villas ML&D Development Amelia Imelda Ode Kayla Millie Imee Bacolod Negros Occidental'
+    },
+    // In Framer, but not among the home page's featured projects. They fill the row.
     '38-park-avenue': {
-      name: '38 Park Avenue', address: 'Cebu IT Park, Apas, Cebu City, 6000', status: 'RFO', type: 'High-End Property',
+      name: '38 Park Avenue', address: 'Cebu IT Park, Apas, Cebu City, 6000', status: 'RFO', type: 'High-End Property', place: 'Cebu',
       image: 'https://framerusercontent.com/images/esWOhCUS3BWAG0DNHAueK0o7Ls.png', small: 'https://framerusercontent.com/images/esWOhCUS3BWAG0DNHAueK0o7Ls.png?scale-down-to=1024'
+    },
+    'solinea': {
+      name: 'Solinea', address: 'Cebu Business Park, Cebu City, 6000', status: 'Pre-Selling', type: 'Condominium', place: 'Cebu',
+      image: '/assets/projects/solinea/hero.webp', small: '/assets/projects/solinea/hero-s.webp'
     }
   };
-  var both = ['mivela-garden-residences', 'be-uptown-park'];
-  // The cards go in as the second row. On the home page the first tag is the place.
+  var condos = ['mivela-garden-residences', 'be-uptown-park', 'the-suites-at-gorordo', 'vitale-suites'];
+  var homes = ['kalea-estates', 'akina-homes'];
+  var all = condos.concat('newtowne-dasmarinas', homes);
+  // The cards go in after the first row, so add them in threes to fill it. On
+  // the home page the first tag is the place.
   var LISTS = {
-    '/': { cards: both.concat('38-park-avenue'), place: 'Cebu' },
-    '/allproperties/': { cards: both },
-    '/property-type/condominium/': { cards: both },
-    '/location/cebu/': { cards: both }
+    '/': { cards: all.concat('38-park-avenue', 'solinea'), place: true },
+    '/allproperties/': { cards: all },
+    '/property-type/condominium/': { cards: condos.concat('newtowne-dasmarinas') },
+    '/property-type/houseandlot/': { cards: homes },
+    '/location/cebu/': { cards: condos }
   };
   var AFTER = 3;
   var url = function (slug) { return '/allproperties/' + slug + '/'; };
@@ -71,7 +104,7 @@
     img.srcset = c.small + ' ' + (c.isNew ? 720 : 1024) + 'w, ' + c.image + ' 1920w';
     img.alt = c.name;
     img.loading = 'lazy';
-    text(a, 'Status', place || c.status);
+    text(a, 'Status', place ? c.place : c.status);
     text(a, 'Type', c.type);
     // Below the photo: the project's name, then its address.
     var lines = [].filter.call(a.querySelectorAll('h1,h2,h3,h4,h5,h6,p'), function (el) { return !el.closest('[data-framer-name="Tags"]'); });

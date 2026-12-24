@@ -1188,5 +1188,1141 @@
     ]
    }
   ]
+ },
+ "solinea": {
+  "price": ["(Up to 40% Discount)", "₱ 7.8M - ₱ 31.1M"],
+  "facts": [
+   ["Now selling", "Cerule, Tower 5"],
+   ["Building", "32 storeys, 499 units"],
+   ["Shared amenities", "Ultramarine, with a pool area of about 1,000 sqm"],
+   ["Elevators", "4"],
+   ["Parking", "409 slots on 4 podium levels"],
+   ["Turnover", "Starting 4th quarter of 2026"],
+   ["License to Sell", "DHSUD LS No. R07-22-026"]
+  ],
+  "units": [
+   ["Studio", "24 to 25 sqm", "₱7.84M to ₱9.40M", "₱100,000"],
+   ["3 Bedroom with balcony", "107 sqm", "₱30.5M to ₱31.1M", "Ask us"]
+  ],
+  "note": "Cerule price list as of August 19, 2026, for unit types still open on December 22, 2026.",
+  "terms": ["10% spot, 10% over up to 60 months, 80% balance", "20% spot, 10% over up to 48 months, 70% balance", "Spot cash"],
+  "finishes": ["Kitchen cabinet system", "Individual electric and water meters", "Provision for washer and dryer", "Shower enclosure for one-bedroom units and up", "Sprinkler and smoke detection systems", "Full backup power in common areas"],
+  "photos": {
+   "hero": [1920, 1371]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Studio", 1600, 1143],
+     ["units-2", "One-bedroom living and dining area", 1600, 899],
+     ["units-3", "Two-bedroom, kids’ bedroom", 1600, 1143],
+     ["units-4", "Three-bedroom living and dining area", 1600, 1143],
+     ["units-5", "Studio, as delivered", 1600, 1200],
+     ["units-6", "Two-bedroom living area, as delivered", 1600, 1200],
+     ["units-7", "Three-bedroom living area, as delivered", 1600, 1200],
+     ["units-8", "Three-bedroom kitchen, as delivered", 1600, 1200]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Gym", 1600, 1143],
+     ["amenities-2", "Game room", 1600, 1143],
+     ["amenities-3", "Dance studio", 1600, 900],
+     ["amenities-4", "Multimedia room", 1600, 896],
+     ["amenities-5", "Function room", 1600, 899],
+     ["amenities-6", "Children’s playroom", 1600, 1143]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Cerule, 7th floor amenity level", 1500, 1500],
+     ["plans-2", "Cerule, typical floor", 1500, 1500]
+    ]
+   }
+  ]
+ },
+ "avida-towers-riala": {
+  "price": ["₱ 5.8M - ₱ 13M", "₱ 10.3M - ₱ 12.8M"],
+  "facts": [
+   ["Status", "Ready for occupancy"],
+   ["Towers", "5"],
+   ["Open units", "Two-bedroom, Towers 3, 4 and 5"],
+   ["Location", "Cebu IT Park, Apas"]
+  ],
+  "units": [
+   ["2 Bedroom", "47 sqm", "₱10.27M to ₱11.42M", "₱80,000"],
+   ["2 Bedroom, larger layout", "57.1 sqm", "₱11.87M to ₱12.76M", "₱80,000"]
+  ],
+  "note": "Total contract prices from the developer’s list as of November 23, 2026. Units are sold as is, where is.",
+  "terms": ["10% spot downpayment, 10% over 60 months, 80% bank financing", "10% spot cash downpayment, balance through bank financing", "Spot cash"],
+  "photos": {},
+  "galleries": [
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Pool deck", 1170, 876],
+     ["amenities-2", "Lap pool between the towers", 1600, 1200],
+     ["amenities-3", "Pool", 1170, 1560],
+     ["amenities-4", "Garden and play area", 1170, 876]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Site development plan", 1366, 768],
+     ["plans-2", "Tower 5 floor plan", 1500, 917]
+    ]
+   }
+  ]
+ },
+ "grand-residences": {
+  "price": ["₱ 5.9M - ₱ 12M", "₱ 5.9M - ₱ 14.0M"],
+  "facts": [
+   ["Now selling", "North Tower A"],
+   ["Land area", "About 3.2 hectares"],
+   ["Unit types", "Studio to two-bedroom, with balcony"],
+   ["Location", "Kasambagan, Cebu City"]
+  ],
+  "units": [
+   ["Studio with balcony", "24.80 sqm", "₱5.95M", "₱20,000"],
+   ["1 Bedroom with balcony", "43.90 sqm", "₱10.2M", "₱20,000"],
+   ["2 Bedroom with balcony", "59.10 sqm", "₱14.0M", "₱20,000"]
+  ],
+  "note": "From the developer’s sample computations dated April 1, 2026.",
+  "terms": ["Early move-in option with a 2% move-in fee", "Monthly payments over 20 to 22 months, then the remaining balance"],
+  "photos": {},
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "One-bedroom kitchen and dining, furnished", 945, 630],
+     ["units-2", "One-bedroom kitchen, furnished", 945, 532],
+     ["units-3", "One-bedroom living area, furnished", 945, 630],
+     ["units-4", "One-bedroom bedroom, furnished", 945, 630],
+     ["units-5", "Two-bedroom living area, furnished", 1200, 1600],
+     ["units-6", "Two-bedroom dining area, furnished", 1200, 1600],
+     ["units-7", "Two-bedroom bedroom, furnished", 1200, 1600],
+     ["units-8", "Studio kitchen, as delivered", 1034, 1392]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Studio", 783, 552],
+     ["plans-2", "One-bedroom", 784, 541],
+     ["plans-3", "One-bedroom, larger layout", 1080, 764],
+     ["plans-4", "Two-bedroom", 771, 538],
+     ["plans-5", "North Tower A, typical floor", 782, 551],
+     ["plans-6", "Site development plan", 960, 540]
+    ]
+   }
+  ]
+ },
+ "breeza-coves-mactan": {
+  "price": ["Ask For Current Pricing", "₱ 8.0M - ₱ 9.9M"],
+  "facts": [
+   ["Now selling", "Phase 2"],
+   ["Home type", "Two-storey townhouses"],
+   ["Floor area", "96.22 sqm"],
+   ["Location", "Timpolok Road, Babag 1, Lapu-Lapu City"]
+  ],
+  "units": [
+   ["Townhouse, middle unit", "96.22 sqm floor, 56 to 80 sqm lot", "From ₱7.95M", "₱30,000"],
+   ["Townhouse, end unit", "96.22 sqm floor, 76 to 124 sqm lot", "₱9.89M (100 sqm lot)", "₱30,000"]
+  ],
+  "note": "From the developer’s August to September 2026 sample computations. Prices include transfer and miscellaneous fees.",
+  "terms": ["10% equity over 36 to 37 months, 90% bank financing"],
+  "photos": {},
+  "galleries": [
+   {
+    "title": "House models",
+    "kind": "homes",
+    "items": [
+     ["homes-1", "Townhouse model unit", 1200, 1600],
+     ["homes-2", "Homes on site, from the air", 1600, 900]
+    ]
+   },
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Living and dining area", 1200, 1600],
+     ["units-2", "Kitchen", 1200, 1600],
+     ["units-3", "Bedroom", 1200, 1600],
+     ["units-4", "Second bedroom", 1200, 1600],
+     ["units-5", "Upstairs hallway", 1200, 1600],
+     ["units-6", "Toilet and bath", 1200, 1600]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Townhouse, left end and middle left unit", 1500, 844],
+     ["plans-2", "Townhouse, middle right and right end unit", 1500, 844],
+     ["plans-3", "Phase 2 site plan", 1500, 844]
+    ]
+   }
+  ]
+ },
+ "j-tower-residences": {
+  "price": ["₱ 4.3M - ₱ 32M", "₱ 5.3M - ₱ 31.3M"],
+  "facts": [
+   ["Building", "40 storeys, 1,274 units"],
+   ["Status", "Ready for occupancy"],
+   ["Elevators", "8 high-speed, 1 service"],
+   ["Parking", "544 slots"],
+   ["Site area", "5,672 sqm"],
+   ["Next door", "SM J Mall"]
+  ],
+  "units": [
+   ["Studio", "27.13 sqm", "₱5.29M to ₱5.65M", "₱20,000"],
+   ["Garden Villa, 2 Bedroom", "84.89 sqm", "₱19.5M to ₱20.6M", "₱100,000"],
+   ["Garden Villa, end unit", "110 sqm", "₱30.86M", "₱100,000"],
+   ["3 Bedroom", "87.49 sqm", "₱20.6M to ₱27.7M", "₱80,000"],
+   ["3 Bedroom, larger layout", "98.87 sqm", "₱23.3M to ₱31.3M", "₱80,000"]
+  ],
+  "note": "From the developer’s list as of December 15, 2026.",
+  "terms": ["10% equity as spot or over 12 or 24 months, 90% bank financing", "5% spot downpayment, balance through bank financing", "Spot cash"],
+  "extras": ["Swimming pool and open clubhouse, 4th floor", "Walking path and garden fitness area", "Rooftop gym", "Retail podium", "Key card access on every floor and 24-hour security"],
+  "photos": {
+   "g6": [1264, 843]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Studio, furnished", 1600, 1200],
+     ["units-2", "Studio, as delivered", 1600, 1066],
+     ["units-3", "Garden Villa living area", 1183, 780],
+     ["units-4", "Garden Villa dining area", 1181, 779],
+     ["units-5", "Garden Villa master bedroom", 1177, 776],
+     ["units-6", "Three-bedroom living area", 1600, 1200],
+     ["units-7", "Three-bedroom dining area", 1600, 1200],
+     ["units-8", "Three-bedroom master bedroom", 1600, 1200]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Swimming pool", 1264, 843],
+     ["amenities-2", "Garden and jogging path", 1210, 718],
+     ["amenities-3", "Covered poolside lounge", 1133, 757]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Studio units", 1500, 844],
+     ["plans-2", "Garden Villa units", 1500, 844],
+     ["plans-3", "Three-bedroom units", 1500, 844],
+     ["plans-4", "Three-bedroom and end units", 1500, 844],
+     ["plans-5", "5th to 15th floor", 1500, 844],
+     ["plans-6", "4th floor, Garden Villas and amenities", 1500, 844]
+    ]
+   }
+  ]
+ },
+ "amoa": {
+  "price": ["Ask For Current Pricing", "₱ 2.6M - ₱ 9.6M"],
+  "facts": [
+   ["Land area", "60 hectares"],
+   ["Open space", "46% of the community"],
+   ["Location", "Barangays Tamiao and Cabadiangan, Compostela"],
+   ["Status", "Ready for occupancy homes and lots"]
+  ],
+  "units": [
+   ["Amita, two-storey townhouse", "53 sqm floor, 50 to 144 sqm lot", "₱4.62M to ₱7.18M", "From ₱15,000"],
+   ["Aruna, one-storey single detached", "45 sqm floor, 203 sqm lot", "₱8.06M", "₱25,000"],
+   ["Asha, two-storey single detached", "82 sqm floor, 120 to 180 sqm lot", "₱7.87M to ₱9.62M", ""],
+   ["Asta, two-storey single attached", "84 sqm floor, 136 sqm lot", "₱9.31M", ""],
+   ["Lot only", "108 to 214 sqm", "₱2.55M to ₱5.96M", ""]
+  ],
+  "note": "From the developer’s live inventory, December 2026. Prices include VAT. Transfer charges are extra.",
+  "terms": ["10% downpayment over 12 months, 90% bank financing", "Spot cash"],
+  "photos": {
+   "g1": [1080, 1080],
+   "g2": [1080, 1080],
+   "g3": [900, 900],
+   "g4": [900, 900],
+   "g5": [900, 900],
+   "g6": [1080, 1080]
+  },
+  "galleries": [
+   {
+    "title": "House models",
+    "kind": "homes",
+    "items": [
+     ["homes-1", "Amita, two-storey townhouse", 900, 900],
+     ["homes-2", "Ananda, one-storey single attached", 900, 900],
+     ["homes-3", "Aruna, one-storey single detached", 900, 900],
+     ["homes-4", "Asha, two-storey single detached", 900, 900],
+     ["homes-5", "Asta, two-storey single attached", 1000, 562]
+    ]
+   },
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Amita living and dining area", 1600, 1067],
+     ["units-2", "Amita bedroom", 1067, 1600],
+     ["units-3", "Amita living area", 1067, 1600],
+     ["units-4", "Asha dining area", 900, 900],
+     ["units-5", "Asha kitchen", 900, 900],
+     ["units-6", "Asha living area", 900, 900]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Clubhouse", 1080, 1080],
+     ["amenities-2", "Grand Lawn", 1080, 1080],
+     ["amenities-3", "Playground", 1080, 1080],
+     ["amenities-4", "Lap pool", 1080, 1080]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Amita, middle unit", 588, 554],
+     ["plans-2", "Amita, end unit", 597, 494],
+     ["plans-3", "Ananda", 703, 475],
+     ["plans-4", "Aruna", 703, 480],
+     ["plans-5", "Asha", 689, 580],
+     ["plans-6", "Asta", 698, 546],
+     ["plans-7", "Master plan", 1500, 1179]
+    ]
+   }
+  ]
+ },
+ "mantawi-residences": {
+  "price": ["₱ 15M - ₱ 50M", "₱ 13.0M - ₱ 58.8M"],
+  "facts": [
+   ["Now selling", "Tower 1, 39 storeys, 474 units"],
+   ["Community", "4 towers on 2 hectares"],
+   ["Amenities", "1.3 hectares"],
+   ["Turnover", "From 4th quarter of 2029"],
+   ["Location", "Ouano Avenue corner F.E. Zuellig Avenue, Mandaue City"]
+  ],
+  "units": [
+   ["1 Bedroom", "46 sqm", "₱13.0M to ₱13.9M", ""],
+   ["2 Bedroom", "92 sqm", "₱24.8M to ₱26.6M", ""],
+   ["3 Bedroom", "138 sqm", "₱37.8M to ₱38.9M", ""],
+   ["Penthouse", "207 sqm", "₱58.8M", ""]
+  ],
+  "note": "Tower 1 list as of December 14, 2026. Parking is sold separately.",
+  "photos": {},
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "One-bedroom living and dining area", 1600, 901],
+     ["units-2", "One-bedroom bedroom", 1600, 1225],
+     ["units-3", "Two-bedroom dining area", 1600, 901],
+     ["units-4", "Two-bedroom master bedroom", 1600, 901],
+     ["units-5", "Three-bedroom living and dining area", 1600, 760],
+     ["units-6", "Three-bedroom master bedroom", 1600, 1072],
+     ["units-7", "Penthouse living area", 1600, 901],
+     ["units-8", "Penthouse master bedroom", 1600, 901]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Kiddie pool", 1600, 901],
+     ["amenities-2", "Fitness gym", 1600, 901],
+     ["amenities-3", "Work lounge", 1600, 901],
+     ["amenities-4", "Private theater", 1600, 901],
+     ["amenities-5", "Kids’ play area", 1600, 901],
+     ["amenities-6", "Game room", 1600, 901],
+     ["amenities-7", "Function room", 1600, 901],
+     ["amenities-8", "Clubhouse", 1600, 901]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Low zone", 1500, 1159],
+     ["plans-2", "Mid zone", 1500, 1159],
+     ["plans-3", "High zone", 1500, 1159],
+     ["plans-4", "Penthouse floors", 1500, 1159]
+    ]
+   }
+  ]
+ },
+ "cebu-exchange": {
+  "price": ["₱ 40M - ₱ 116M", "₱ 34M - ₱ 101M"],
+  "facts": [
+   ["Building", "39 storeys"],
+   ["Gross floor area", "108,564 sqm"],
+   ["Elevators", "20 high-speed, with RFID access"],
+   ["Backup power", "100%"],
+   ["Terrace garden", "12th floor"],
+   ["Location", "Salinas Drive, Lahug, Cebu City"]
+  ],
+  "units": [
+   ["Office, bare shell", "160 to 190 sqm", "₱34M to ₱41M", ""],
+   ["Office, warm shell", "316 to 318 sqm", "₱82M", ""],
+   ["Office", "353 sqm", "₱85M", ""],
+   ["Office", "467 sqm", "₱101M", ""]
+  ],
+  "note": "From the developer’s December 2026 inventory.",
+  "terms": ["10% spot, 10% on installment, 80% balance in 2029"],
+  "photos": {
+   "g6": [1600, 1199]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Warm shell office", 1600, 900],
+     ["units-2", "Warm shell office, wide view", 1600, 900],
+     ["units-3", "Bare shell corner office", 1600, 720],
+     ["units-4", "Bare shell office with a city view", 1600, 720]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Main lobby", 1480, 833],
+     ["amenities-2", "Main lobby reception", 1480, 833],
+     ["amenities-3", "Elevator lobby and turnstiles", 1480, 833],
+     ["amenities-4", "Salinas Drive drop-off lobby", 1480, 833],
+     ["amenities-5", "Escalator to the retail floor", 1480, 833],
+     ["amenities-6", "Terrace garden", 1600, 1067]
+    ]
+   },
+   {
+    "title": "Views from the building",
+    "kind": "views",
+    "items": [
+     ["views-1", "Tower at sunset", 1600, 1198],
+     ["views-2", "Cebu IT Park side", 1600, 1198],
+     ["views-3", "City view at dusk", 1600, 1198]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Low zone, sample floor", 1500, 843],
+     ["plans-2", "Mid zone, 24th floor", 1500, 838],
+     ["plans-3", "High zone, 30th floor", 1500, 844],
+     ["plans-4", "High zone, 33rd floor", 1500, 844]
+    ]
+   }
+  ]
+ },
+ "lucima-residences": {
+  "price": ["₱ 32M - ₱ 75M", "₱ 14M - ₱ 35M"],
+  "facts": [
+   ["Building", "37 storeys, 265 residences"],
+   ["Site area", "2,245 sqm"],
+   ["Ceiling height", "2.9 meters"],
+   ["Air quality", "Energy recovery ventilator and CO monitor in every home"],
+   ["Location", "Cardinal Rosales Avenue corner Samar Loop, Cebu Business Park"]
+  ],
+  "units": [
+   ["1 Bedroom", "38 to 56 sqm", "₱14M to ₱19M", ""],
+   ["2 Bedroom", "88 to 106 sqm", "₱31M to ₱35M", ""]
+  ],
+  "note": "From the developer’s December 2026 inventory.",
+  "terms": ["10% spot, 10% on installment, 80% balance in 2029"],
+  "photos": {
+   "g1": [1920, 1440],
+   "g3": [1600, 900],
+   "g5": [1280, 1600],
+   "g6": [1600, 1200]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "One-bedroom bedroom", 1600, 1200],
+     ["units-2", "Two-bedroom kitchen and living area", 1600, 1600],
+     ["units-3", "Two-bedroom living area", 1600, 897],
+     ["units-4", "Showroom living area", 1200, 1600],
+     ["units-5", "Showroom bedroom", 1200, 1600],
+     ["units-6", "Showroom kitchen", 1200, 1600],
+     ["units-7", "Kitchen, as delivered", 1600, 1067],
+     ["units-8", "Bedroom, as delivered", 1600, 1067]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Main lobby", 1280, 1600],
+     ["amenities-2", "Fitness center", 1600, 900],
+     ["amenities-3", "Potager garden", 1600, 1200],
+     ["amenities-4", "Kids’ play area", 1600, 900],
+     ["amenities-5", "Function hall", 1280, 1600],
+     ["amenities-6", "Retail area", 1280, 1600]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "7th floor", 1500, 840],
+     ["plans-2", "8th, 10th, 12th and 15th floor", 1500, 829],
+     ["plans-3", "9th, 11th, 14th and 16th floor", 1500, 841],
+     ["plans-4", "19th to 25th, odd floors", 1500, 836],
+     ["plans-5", "20th to 26th, even floors", 1500, 840],
+     ["plans-6", "6th floor, amenities", 1500, 841]
+    ]
+   }
+  ]
+ },
+ "via-verde": {
+  "price": ["Ask For Current Pricing", "₱ 2.2M - ₱ 11.4M"],
+  "facts": [
+   ["Community", "Via Verde Heights, Estanza"],
+   ["Home type", "Solar-powered single-attached homes"],
+   ["Bedrooms", "2 to 4"],
+   ["Also available", "Residential lots"],
+   ["Advertisement approval", "DHSUD BR-AA-2024/02-004"]
+  ],
+  "units": [
+   ["Alyanna, 2 bedrooms", "70 sqm floor, 80 sqm lot", "₱5.22M", "₱20,000"],
+   ["Elyza, 3 bedrooms", "82.7 sqm floor, 106 to 135 sqm lot", "₱6.08M to ₱6.72M", "₱20,000"],
+   ["Deanne, 4 bedrooms", "108 sqm floor, 167 sqm lot", "₱8.25M", "₱25,000"],
+   ["Cianna, 4 bedrooms", "123 sqm floor, 251 to 253 sqm lot", "₱11.31M to ₱11.36M", "₱30,000"],
+   ["Lot only", "98 to 273 sqm", "₱2.23M to ₱6.12M", "₱10,000"]
+  ],
+  "note": "From the developer’s July to September 2025 sample computations, before any promo. Please ask us for the current price.",
+  "terms": ["Homes: 10% downpayment over 18 months, balance through bank or Pag-IBIG financing", "Lots: 10% downpayment over 12 months, balance over 3, 5 or 8 years with the developer"],
+  "photos": {},
+  "galleries": [
+   {
+    "title": "House models",
+    "kind": "homes",
+    "items": [
+     ["homes-1", "Alyanna, two bedrooms", 1120, 1074],
+     ["homes-2", "Elyza, three bedrooms", 1240, 1074],
+     ["homes-3", "Deanne, four bedrooms", 1080, 491],
+     ["homes-4", "Cianna, four bedrooms", 789, 594]
+    ]
+   }
+  ],
+  "empty_hero": "/assets/projects/via-verde/homes-2.webp"
+ },
+ "futura-monte": {
+  "price": ["₱ 3.7M - ₱ 6M", "₱ 3.8M - ₱ 6.4M"],
+  "facts": [
+   ["Community", "4 mid-rise buildings"],
+   ["Open space and amenities", "60% of the property"],
+   ["Turnover, Building A", "4th quarter of 2025"],
+   ["Turnover, Building B", "4th quarter of 2027"],
+   ["Location", "Roxas Avenue, Triangulo, Naga City"]
+  ],
+  "units": [
+   ["Studio", "21.75 sqm", "₱3.76M to ₱4.51M", "₱20,000"],
+   ["2 Bedroom", "32.10 sqm", "₱6.41M", "₱20,000"],
+   ["Parking", "17 sqm", "₱1.51M", "₱5,000"]
+  ],
+  "note": "From the developer’s 2025 sample computations, including taxes and fees. Please ask us for the current price.",
+  "terms": ["15% downpayment over 36 months, 85% bank financing", "10% downpayment over 18 months, 90% bank financing, for selected units"],
+  "photos": {
+   "g1": [1920, 1080],
+   "g6": [1600, 900]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Studio living area", 1600, 900],
+     ["units-2", "Studio kitchen", 1600, 900],
+     ["units-3", "Studio with loft bed", 1600, 900],
+     ["units-4", "Studio, second layout", 1600, 900],
+     ["units-5", "Two-bedroom living and dining area", 1200, 1600],
+     ["units-6", "Two-bedroom master bedroom", 1200, 1600],
+     ["units-7", "Two-bedroom kitchen", 1200, 1600],
+     ["units-8", "Studio, as delivered", 1600, 900]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Clubhouse and pool", 1600, 900],
+     ["amenities-2", "Function room", 1600, 900],
+     ["amenities-3", "Game room", 1600, 900],
+     ["amenities-4", "Fitness gym", 1600, 900],
+     ["amenities-5", "Outdoor gym", 1600, 900],
+     ["amenities-6", "Main entrance", 1600, 900]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Studio", 1500, 1061],
+     ["plans-2", "Two-bedroom", 1500, 1061],
+     ["plans-3", "One-bedroom", 1500, 1061],
+     ["plans-4", "Building A, 3rd floor", 1500, 1059],
+     ["plans-5", "Building B, 3rd floor", 1500, 844],
+     ["plans-6", "Site development plan", 1500, 1061]
+    ]
+   },
+   {
+    "title": "Construction update, February 2026",
+    "kind": "progress",
+    "items": [
+     ["progress-1", "Buildings A and B", 1600, 1067],
+     ["progress-2", "Site, from the air", 1600, 1067],
+     ["progress-3", "Main gate", 1600, 1067]
+    ]
+   }
+  ]
+ },
+ "idesia-dasmarinas": {
+  "price": ["₱ 5.5M - ₱ 6.8M", "₱ 6.0M - ₱ 13.3M"],
+  "facts": [
+   ["Now selling", "Idesia Dasmariñas, Idesia Heights and Idesia City"],
+   ["Home types", "Townhouses, single-attached and single-detached homes, shophouses"],
+   ["Developer", "P.A. Properties and Hankyu Hanshin"],
+   ["Location", "San Agustin I, Dasmariñas, Cavite"]
+  ],
+  "units": [
+   ["Aria townhouse, complete", "42 sqm floor, 89 sqm lot", "₱6.01M", ""],
+   ["Yuri, core", "63.3 sqm floor, 96 to 97 sqm lot", "₱7.47M to ₱8.14M", ""],
+   ["Gaia, core", "63 sqm floor, 141 sqm lot", "₱7.64M", ""],
+   ["Hasu, core", "77 sqm floor, 96 to 199 sqm lot", "₱7.95M to ₱11.17M", ""],
+   ["Fuji, core", "82.98 sqm floor, 120 to 125 sqm lot", "₱9.12M to ₱9.54M", ""],
+   ["Fuji, complete", "82.98 sqm floor, 126 to 179 sqm lot", "₱11.0M to ₱13.3M", ""],
+   ["Shophouse", "127 to 154 sqm floor, 119 to 142 sqm lot", "₱11.1M to ₱13.3M", ""]
+  ],
+  "note": "From the developer’s lists dated July to November 2026. Shophouse prices are from September 2025. Core homes come without partitions, ceilings and floor tiles.",
+  "terms": ["10% downpayment, 90% bank financing", "Pag-IBIG financing for selected homes"],
+  "photos": {
+   "hero": [1920, 1280],
+   "g1": [1920, 1082],
+   "g2": [1600, 1067],
+   "g4": [1600, 900],
+   "g5": [1600, 841],
+   "g6": [1600, 1317]
+  },
+  "galleries": [
+   {
+    "title": "House models",
+    "kind": "homes",
+    "items": [
+     ["homes-1", "Aria, townhouse", 1600, 1063],
+     ["homes-2", "Talia, single attached", 1600, 900],
+     ["homes-3", "Gaia, single detached", 1600, 1067],
+     ["homes-4", "Hasu, single attached", 1200, 1600],
+     ["homes-5", "Fuji, single detached", 1044, 668],
+     ["homes-6", "Yuri, single attached", 1104, 684],
+     ["homes-7", "Shophouse", 1200, 1600]
+    ]
+   },
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Hasu, furnished dining area", 1600, 1067],
+     ["units-2", "Hasu, furnished living area", 1600, 1067],
+     ["units-3", "Fuji, furnished dining area", 1600, 1067],
+     ["units-4", "Fuji, furnished bedroom", 1600, 1067],
+     ["units-5", "Yuri, furnished living and dining area", 1600, 1067],
+     ["units-6", "Yuri, furnished kitchen", 1600, 1067],
+     ["units-7", "Gaia, furnished living area", 1600, 900],
+     ["units-8", "Aria, as delivered", 720, 960]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Clubhouse", 1600, 901],
+     ["amenities-2", "Covered court", 1600, 841],
+     ["amenities-3", "Indoor gym", 1600, 778],
+     ["amenities-4", "Playground", 1600, 778],
+     ["amenities-5", "Jogging path", 1600, 901],
+     ["amenities-6", "Gazebos", 1600, 778]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Aria", 516, 932],
+     ["plans-2", "Talia", 516, 932],
+     ["plans-3", "Gaia", 516, 932],
+     ["plans-4", "Yuri", 831, 1500],
+     ["plans-5", "Hasu", 501, 904],
+     ["plans-6", "Fuji", 831, 1500],
+     ["plans-7", "Master plan", 1159, 1500]
+    ]
+   }
+  ]
+ },
+ "the-suites-at-gorordo": {
+  "facts": [
+   ["Building", "29 storeys"],
+   ["Serviced suites", "Somerset Gorordo Cebu, managed by Ascott"],
+   ["Ceiling height", "3 meters"],
+   ["Backup power", "100%"],
+   ["Pets", "Dogs, cats and fish are welcome, with guidelines"],
+   ["Status", "Ready for occupancy"]
+  ],
+  "units": [
+   ["1 Bedroom", "36.08 to 59.80 sqm", "₱8.64M to ₱13.92M", "₱75,000"],
+   ["1 Bedroom with den and balcony", "40.70 to 59.80 sqm", "₱8.96M to ₱14.05M", "₱75,000"],
+   ["2 Bedroom", "66.76 sqm", "₱16.36M", "₱125,000"],
+   ["3 Bedroom, combined unit", "179.92 to 179.96 sqm", "₱43.2M", "₱250,000"],
+   ["Serviced studio, furnished", "26.19 to 51.97 sqm", "₱7.27M to ₱14.42M", "₱100,000"],
+   ["Serviced 1 bedroom, furnished", "48.79 to 58.25 sqm", "₱13.44M to ₱15.85M", "₱100,000"],
+   ["Serviced 2 bedroom, furnished", "75.57 sqm", "₱20.98M", "₱100,000"]
+  ],
+  "note": "From the developer’s inventory dated December 24, 2026. Prices include VAT and miscellaneous fees.",
+  "finishes": ["Engineered wood floors in the bedrooms", "Modular kitchen", "Double-glazed windows", "Provision for multi-split aircon", "Provision for multi-point heater", "Provision for washer and dryer", "Sprinkler, fire and smoke detection systems"],
+  "extras": ["Residential lobby, ground floor", "Swimming pool, 8th floor", "Co-working residence lounge, 22nd floor", "Fitness center, sky garden and grilling station, 31st floor"],
+  "new": {
+   "template": "north-grove",
+   "name": "The Suites at Gorordo",
+   "status": "RFO",
+   "type": "Condominium",
+   "developer": "Worldwide Central Properties",
+   "price": "₱ 7.3M - ₱ 43.2M",
+   "address": "Gorordo Avenue corner Archbishop Reyes Avenue, Cebu City, 6000",
+   "map": "The Suites at Gorordo, Gorordo Avenue, Cebu City",
+   "title": "The Suites at Gorordo in Cebu City | Property Palette",
+   "description": "The Suites at Gorordo is a ready-for-occupancy condominium near Ayala Center Cebu. See photos, floor plans, amenities and prices from ₱7.3M.",
+   "intro": "The Suites at Gorordo is a ready-for-occupancy condominium by Worldwide Central Properties at the corner of Gorordo and Archbishop Reyes Avenues in Cebu City. The 29-storey tower takes its shape from New York’s Flatiron Building and stands steps away from Ayala Center Cebu and Cebu Business Park.",
+   "body": "Residential suites range from one-bedroom homes of about 36 square meters to combined three-bedroom units, and some come with a den for a home office or hobby room. The building is also home to Somerset Gorordo Cebu, a serviced residence managed by Ascott, with its own lobby. Residents have a pool, a fitness center, a co-working lounge and a sky garden.",
+   "summary": "The Suites at Gorordo is a ready-for-occupancy condominium near Ayala Center Cebu. Its 29-storey tower offers one- to three-bedroom suites and serviced suites managed by Ascott.",
+   "features": ["Swimming Pool", "Fitness Center", "Co-Working Lounge", "Sky Garden", "Grilling Station", "Residential Lobby", "Garden Deck", "Somerset Serviced Suites", "24-Hour Security", "100% Backup Power", "High-Speed Elevators", "Pet-Friendly Homes", "", "", ""],
+   "landmarks": ["Ayala Center Cebu", "Cebu Business Park", "Quest Hotel", "The Hotel Elizabeth", "Perpetual Succour Hospital", "Sacred Heart School", "University of San Carlos North Campus", "Cebu Doctors’ University Hospital", "Robinsons Fuente", "SM City Cebu"]
+  },
+  "photos": {
+   "hero": [1920, 1359],
+   "g1": [1600, 1066],
+   "g2": [1600, 1067],
+   "g3": [1600, 1067],
+   "g4": [1600, 1067],
+   "g5": [1600, 900],
+   "g6": [1600, 832]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Two-bedroom kitchen and dining area", 1600, 1067],
+     ["units-2", "Two-bedroom master bedroom", 1600, 1067],
+     ["units-3", "One-bedroom living area and kitchen", 1600, 1068],
+     ["units-4", "One-bedroom bedroom", 1600, 1068],
+     ["units-5", "Den as a hobby room", 1600, 900],
+     ["units-6", "Den as a home office", 1600, 900],
+     ["units-7", "Serviced suite", 1600, 1068],
+     ["units-8", "Suite designed by HBA", 1600, 888],
+     ["units-9", "Suite designed by HBA, living area", 1600, 852]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Residential lobby", 1600, 1067],
+     ["amenities-2", "Co-working residence lounge", 973, 525],
+     ["amenities-3", "Swimming pool", 973, 525],
+     ["amenities-4", "Residential gym", 1600, 900],
+     ["amenities-5", "Sky garden", 973, 525],
+     ["amenities-6", "Grilling station", 973, 525],
+     ["amenities-7", "Somerset lobby", 973, 525],
+     ["amenities-8", "Playroom", 973, 525]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "One-bedroom, 36.08 sqm", 1500, 981],
+     ["plans-2", "One-bedroom, 40.18 sqm", 1500, 981],
+     ["plans-3", "One-bedroom with den, 40.70 sqm", 1500, 981],
+     ["plans-4", "One-bedroom with den, 59.80 sqm", 1500, 981],
+     ["plans-5", "Two-bedroom, 65.35 sqm", 1500, 981],
+     ["plans-6", "Two-bedroom, 75.57 sqm", 1500, 981],
+     ["plans-7", "Three-bedroom, combined unit", 1500, 981],
+     ["plans-8", "Building composition", 1125, 1500]
+    ]
+   }
+  ]
+ },
+ "vitale-suites": {
+  "facts": [
+   ["Building", "23 storeys"],
+   ["Residential suites", "233"],
+   ["Serviced suites", "150, as Citadines Mandaue Cebu"],
+   ["Architect", "LPPA Design Group"],
+   ["Location", "Hernan Cortes Street corner F. Cabahug Street, Subangdaku, Mandaue City"]
+  ],
+  "units": [
+   ["Accessible studio", "33.82 sqm", "₱7.30M", "₱25,000"],
+   ["1 Bedroom", "43.99 to 45 sqm", "₱9.04M to ₱9.25M", "₱25,000"],
+   ["Serviced studio, furnished", "27 to 28.85 sqm", "₱7.17M to ₱7.64M", "₱100,000"],
+   ["Serviced 1 bedroom, furnished", "43.88 to 48.50 sqm", "₱11.39M to ₱13.05M", "₱100,000"]
+  ],
+  "note": "From the developer’s inventory, December 2026. Prices include VAT and miscellaneous fees.",
+  "finishes": ["Provision for water heater", "Provision for window-type aircon", "Provision for washer and dryer", "Provision for cable TV and telephone", "Sprinkler, fire and smoke detection systems", "Accessible suites with wider doors, grab bars and knee space under the counter"],
+  "extras": ["Residential lounge, gym, pool, play area, climbing wall and jogging path, 6th floor", "Citadines serviced suites, 16th to 22nd floor", "Sky deck, roof level"],
+  "new": {
+   "template": "north-grove",
+   "name": "Vitale Suites",
+   "status": "Pre-Selling",
+   "type": "Condominium",
+   "developer": "Worldwide Central Properties",
+   "price": "₱ 7.2M - ₱ 13.0M",
+   "address": "Hernan Cortes Street corner F. Cabahug Street, Subangdaku, Mandaue City, 6014",
+   "map": "Vitale Suites, Hernan Cortes Street, Subangdaku, Mandaue City",
+   "title": "Vitale Suites in Mandaue City, Cebu | Property Palette",
+   "description": "Vitale Suites is a pre-selling condominium in Subangdaku, Mandaue City, with Citadines serviced suites. See renders, unit sizes and prices from ₱7.2M.",
+   "intro": "Vitale Suites is a pre-selling condominium by Worldwide Central Properties at the corner of Hernan Cortes and F. Cabahug Streets in Subangdaku, Mandaue City. The 23-storey tower is planned around wellness, with homes, serviced suites and health-focused shops in one address.",
+   "body": "The tower has 233 residential suites and 150 serviced suites that will operate as Citadines Mandaue Cebu under Ascott. Homes come as studios and one-bedroom suites, including accessible suites designed for wheelchair users. The 6th floor brings together a pool, gym, rock climbing wall, jogging path, herb garden and play area.",
+   "summary": "Vitale Suites is a pre-selling condominium in Subangdaku, Mandaue City. Its 23-storey tower combines studio and one-bedroom homes with Citadines serviced suites and a full floor of active amenities.",
+   "features": ["Swimming Pool", "Rock Climbing Wall", "Jogging Path", "Indoor Gym", "Outdoor Fitness Area", "Kiddie Play Area", "Herb Garden", "Residential Lounge", "Sky Deck", "Bicycle Parking", "Golf Bag Lockers", "Retail Shops", "Accessible Suites", "", ""],
+   "landmarks": ["Bonifacio District", "Gatewalk Central", "Chong Hua Hospital Mandaue", "University of Cebu Medical Center", "Parkmall", "SM City Cebu", "Ayala Center Cebu", "Cebu Business Park", "Cebu IT Park", "Mactan-Cebu International Airport"]
+  },
+  "photos": {
+   "hero": [1880, 1576],
+   "g1": [1880, 1576],
+   "g2": [1600, 900],
+   "g3": [1600, 900],
+   "g4": [1600, 900],
+   "g5": [1600, 900],
+   "g6": [1600, 1067]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Studio suite", 1600, 900],
+     ["units-2", "Residential suite, furnished", 1600, 1067],
+     ["units-3", "Residential suite kitchen", 1600, 1067],
+     ["units-4", "Residential suite, bed and living area", 1600, 1067],
+     ["units-5", "Accessible suite", 1600, 1067],
+     ["units-6", "One-bedroom suite, kitchen", 1600, 900],
+     ["units-7", "One-bedroom suite, bedroom", 1600, 900],
+     ["units-8", "Two-bedroom suite", 1600, 900]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Reception", 1600, 900],
+     ["amenities-2", "Residential lounge", 1600, 900],
+     ["amenities-3", "Kids’ play area", 1600, 900],
+     ["amenities-4", "Rock climbing wall", 1600, 900]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Sample suite layouts", 1500, 750],
+     ["plans-2", "Building composition", 1500, 1484],
+     ["plans-3", "16th floor", 1061, 1500],
+     ["plans-4", "20th and 21st floor", 1061, 1500],
+     ["plans-5", "22nd floor", 1061, 1500]
+    ]
+   }
+  ]
+ },
+ "newtowne-dasmarinas": {
+  "facts": [
+   ["Community", "7 towers, 8 to 12 storeys"],
+   ["Homes", "1,565 units"],
+   ["Land area", "14,851.50 sqm"],
+   ["Now selling", "Tower 1"],
+   ["Architect", "LPPA Design Group"],
+   ["Location", "Anabu Road, Burol, Dasmariñas, Cavite"]
+  ],
+  "units": [
+   ["Studio", "21.45 to 22 sqm", "₱3.76M to ₱4.63M", "₱20,000"],
+   ["Studio with balcony", "24.72 to 25.24 sqm", "₱4.71M to ₱5.29M", "₱20,000"],
+   ["1 Bedroom with balcony", "33.49 to 36.24 sqm", "₱6.35M to ₱7.72M", "₱20,000"]
+  ],
+  "note": "Total contract prices from the developer’s October 2026 sample computations. Two studios can be combined into a 44 sqm home.",
+  "terms": ["Downpayment over 29 months, balance through bank financing", "Downpayment over 29 months, balance through Pag-IBIG financing"],
+  "finishes": ["Homogeneous floor tiles", "Quartz kitchen countertop with base cabinet", "Stainless steel sink and gooseneck faucet", "Non-skid ceramic tiles in the toilet and bath", "Outlet for a water heater", "Provision for a front-loading washing machine"],
+  "new": {
+   "template": "north-grove",
+   "name": "Newtowne Dasmariñas",
+   "status": "Pre-Selling",
+   "type": "Condominium",
+   "developer": "Wee Community Developers",
+   "price": "₱ 3.8M - ₱ 7.7M",
+   "address": "Anabu Road, Burol, Dasmariñas, Cavite, 4114",
+   "map": "Newtowne Dasmariñas, Anabu Road, Dasmariñas, Cavite",
+   "title": "Newtowne Dasmariñas Condo in Cavite | Property Palette",
+   "description": "Newtowne Dasmariñas is a pre-selling condominium on Anabu Road, Dasmariñas, Cavite. See renders, floor plans, unit sizes and prices from ₱3.8M.",
+   "intro": "Newtowne Dasmariñas is a pre-selling condominium community by Wee Community Developers on Anabu Road in Barangay Burol, Dasmariñas, Cavite. Seven towers of 8 to 12 storeys are planned on about 1.5 hectares, 800 meters from De La Salle Medical and Health Sciences Institute.",
+   "body": "The community will have 1,565 homes, from studios of about 22 square meters to one-bedroom units with a balcony, and studios can be combined into a 44-square-meter home. Shared spaces include a swimming pool, linear park, basketball court, fitness gym and co-working space, with shops on the ground level.",
+   "summary": "Newtowne Dasmariñas is a pre-selling condominium in Barangay Burol, Dasmariñas, Cavite. Its seven towers offer studio and one-bedroom homes near schools and hospitals, with a pool, linear park and co-working space.",
+   "features": ["Swimming Pool", "Linear Park", "Play Area", "Basketball Court", "Jogging Path", "Fitness Gym", "Co-Working Space", "Function Room", "View Deck", "Retail Spaces", "Basement Parking", "Off-Street Parking", "24/7 Security", "", ""],
+   "landmarks": ["De La Salle Medical and Health Sciences Institute – 800 m", "Cavite State University – 1.6 km", "Southern Luzon College – 1.8 km", "Emilio Aguinaldo College Medical Center – 2.3 km", "De La Salle University Medical Center – 2.6 km", "National College of Science and Technology – 3 km", "Waltermart Dasmariñas – 3.3 km", "Puregold Dasmariñas – 3.7 km", "City of Dasmariñas Arena – 3.8 km", "Immaculate Conception Parish – 4 km"]
+  },
+  "photos": {
+   "hero": [1920, 951],
+   "g1": [1920, 951],
+   "g2": [1600, 793],
+   "g3": [1600, 793],
+   "g4": [1600, 793],
+   "g5": [1600, 793],
+   "g6": [1600, 793]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "One-bedroom combined unit, bedroom", 1600, 1067],
+     ["units-2", "One-bedroom combined unit, living area", 1600, 1067],
+     ["units-3", "One-bedroom combined unit, dining area", 1600, 1067],
+     ["units-4", "One-bedroom combined unit, kitchen", 1600, 1165],
+     ["units-5", "Dorm studio with study area", 1600, 1067],
+     ["units-6", "Dorm studio, bunk beds", 1600, 1067],
+     ["units-7", "Dorm studio, kitchen", 1600, 1067],
+     ["units-8", "Studio, as delivered", 1600, 1090]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Basketball court", 1600, 793],
+     ["amenities-2", "Playground and jogging path", 1600, 793],
+     ["amenities-3", "Linear park", 1600, 793],
+     ["amenities-4", "Roof deck", 1600, 793],
+     ["amenities-5", "Function room", 1600, 793],
+     ["amenities-6", "Fitness gym, Tower 2", 1600, 793],
+     ["amenities-7", "Co-working space, Tower 2", 1600, 793],
+     ["amenities-8", "All seven towers", 1600, 793]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Typical units", 1500, 844],
+     ["plans-2", "Combined units", 1500, 844],
+     ["plans-3", "Tower 1, ground floor", 1500, 844],
+     ["plans-4", "Tower 1, 2nd floor", 1500, 844],
+     ["plans-5", "Tower 1, 3rd to 12th floor", 1500, 844],
+     ["plans-6", "Site development plan", 1500, 844]
+    ]
+   }
+  ]
+ },
+ "kalea-estates": {
+  "facts": [
+   ["Land area", "14.9 hectares"],
+   ["Homes", "1,246"],
+   ["Aloha townhouses", "948"],
+   ["Ohana single-attached homes", "298"],
+   ["Location", "Handumanan Access Road, Mansilingan, Bacolod City"]
+  ],
+  "units": [
+   ["Aloha townhouse, 2 bedrooms", "53.30 sqm floor, 50 sqm lot", "₱3.52M to ₱3.59M", "₱10,000"],
+   ["Aloha end lot, 2 bedrooms", "53.30 sqm floor, 70 to 83.8 sqm lot", "₱3.96M to ₱4.86M", "₱10,000"],
+   ["Ohana single-attached, 4 bedrooms", "80 sqm floor, 96 sqm lot", "₱6.93M", "₱15,000"]
+  ],
+  "note": "Total contract prices from the developer’s December 2026 sample computations, including legal and miscellaneous fees.",
+  "terms": ["20% equity over 42 to 56 months, 80% bank or Pag-IBIG financing", "Step-up equity, with lower payments at the start", "Deferred cash"],
+  "new": {
+   "template": "north-grove",
+   "name": "Kalea Estates",
+   "status": "Pre-Selling",
+   "type": "House and Lot",
+   "developer": "Wee Community Developers",
+   "price": "₱ 3.5M - ₱ 6.9M",
+   "address": "Handumanan Access Road, Mansilingan, Bacolod City, 6100",
+   "map": "Kalea Estates, Mansilingan, Bacolod City",
+   "title": "Kalea Estates House and Lot in Bacolod | Property Palette",
+   "description": "Kalea Estates is a house and lot community in Mansilingan, Bacolod City. See the Aloha and Ohana homes, floor plans, amenities and prices from ₱3.5M.",
+   "intro": "Kalea Estates is a master-planned house and lot community by Wee Community Developers on Handumanan Access Road in Barangay Mansilingan, Bacolod City. It covers about 15 hectares and is planned for 1,246 homes.",
+   "body": "Buyers can choose between Aloha, a two-storey townhouse with a floor area of 53.30 square meters, and Ohana, an 80-square-meter single-attached home. Both use large windows and high ceilings for light and airflow. The community has a clubhouse with a multipurpose hall, a swimming pool, courts, parks and a picnic area.",
+   "summary": "Kalea Estates is a house and lot community in Barangay Mansilingan, Bacolod City. It offers two-bedroom Aloha townhouses and larger Ohana single-attached homes, with a clubhouse, pool, courts and parks.",
+   "features": ["Clubhouse", "Multipurpose Hall", "Swimming Pool", "Multipurpose Court", "Basketball Court", "Parks and Playground", "Picnic Area", "Gate and Guardhouse", "", "", "", "", "", "", ""],
+   "landmarks": ["Kabugwason Elementary School – 1.3 km", "Panaad Park and Stadium – 2 km", "SM Hypermarket Handumanan – 2 km", "Robinsons Supermarket Mansilingan – 3 km", "Puregold Mansilingan – 4 km", "Ceres South Terminal – 6 km", "Ayala Malls Capitol Central – 7 km", "South Bacolod General Hospital – 7 km", "University of St. La Salle – 9 km", "Bacolod-Silay International Airport – 22 km"]
+  },
+  "photos": {
+   "hero": [1920, 967],
+   "g1": [1902, 881],
+   "g2": [1600, 752],
+   "g3": [1506, 1078],
+   "g4": [1600, 806],
+   "g5": [1600, 752],
+   "g6": [1600, 806]
+  },
+  "galleries": [
+   {
+    "title": "House models",
+    "kind": "homes",
+    "items": [
+     ["homes-1", "Aloha townhouse, blue", 1600, 725],
+     ["homes-2", "Aloha townhouse, orange", 1600, 741],
+     ["homes-3", "Ohana single-attached home, green", 1600, 697],
+     ["homes-4", "Ohana single-attached home, saffron", 1506, 1078]
+    ]
+   },
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Aloha living, dining and kitchen", 1600, 900],
+     ["units-2", "Aloha master bedroom", 1600, 900],
+     ["units-3", "Aloha bedroom", 1600, 900],
+     ["units-4", "Ohana living, dining and kitchen", 1600, 900],
+     ["units-5", "Ohana master bedroom", 1600, 900],
+     ["units-6", "Ohana bedroom", 1600, 900]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Clubhouse and multipurpose hall", 1600, 752],
+     ["amenities-2", "Swimming pool (artist’s perspective)", 1600, 806],
+     ["amenities-3", "Multipurpose court (artist’s perspective)", 1600, 806],
+     ["amenities-4", "Basketball court (artist’s perspective)", 1600, 806],
+     ["amenities-5", "Parks and playground (artist’s perspective)", 1600, 806],
+     ["amenities-6", "Picnic area (artist’s perspective)", 1600, 806]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Aloha, 53.30 sqm", 1500, 842],
+     ["plans-2", "Ohana, 80 sqm", 1500, 846],
+     ["plans-3", "Site development plan", 1500, 844]
+    ]
+   }
+  ]
+ },
+ "akina-homes": {
+  "facts": [
+   ["Developer", "ML&D Development Corporation"],
+   ["Home types", "Single-attached and single-detached homes, shophouses and lots"],
+   ["Bedrooms", "2 to 4"],
+   ["Location", "Tangub, Bacolod City"]
+  ],
+  "units": [
+   ["Imee, 1 storey, 2 bedrooms", "70.40 sqm floor, 100 sqm lot", "₱4.43M", "₱20,000"],
+   ["Millie, 2 bedrooms", "70.40 sqm floor, 90 sqm lot", "₱4.61M", "₱20,000"],
+   ["Kayla, 2 bedrooms", "84.67 sqm floor, 90 sqm lot", "₱5.16M", "₱20,000"],
+   ["Ode, 3 bedrooms", "88.85 sqm floor, 100 sqm lot", "₱5.32M", "₱20,000"],
+   ["Imelda, 3 bedrooms", "92.02 sqm floor, 100 sqm lot", "₱5.64M", "₱20,000"],
+   ["Amelia, 4 bedrooms", "111.23 sqm floor, 100 sqm lot", "₱6.74M", "₱20,000"],
+   ["Shophouse, 3 bedrooms", "146.23 sqm floor, 100 sqm lot", "₱8.03M", "₱20,000"],
+   ["Lot only", "90 to 120 sqm", "₱1.66M to ₱2.22M", "₱10,000"]
+  ],
+  "note": "Total contract prices from the developer’s June 2026 price list, including transfer charges and miscellaneous fees.",
+  "terms": ["Homes: 10% downpayment over 26 months at zero interest, 90% bank financing", "Lots: 10% downpayment over 20 months, 90% bank financing"],
+  "new": {
+   "template": "north-grove",
+   "name": "Akina Homes",
+   "status": "Pre-Selling",
+   "type": "House and Lot",
+   "developer": "ML&D Development Corporation",
+   "price": "₱ 1.7M - ₱ 8.0M",
+   "address": "Tangub, Bacolod City, 6100",
+   "map": "Akina Villas, Tangub, Bacolod City",
+   "title": "Akina Homes (Akina Villas) in Bacolod | Property Palette",
+   "description": "Akina Homes, also called Akina Villas, is a house and lot community in Tangub, Bacolod City. See seven home models, floor plans and prices.",
+   "intro": "Akina Homes, also known as Akina Villas, is a house and lot community by ML&D Development Corporation in Barangay Tangub, Bacolod City. The community had its grand launch in May 2026, and its model houses are open for viewing.",
+   "body": "There are seven home models, from Imee, a one-storey home with two bedrooms, to Amelia, a two-storey home with four bedrooms, along with shophouses and lots. Homes come with a carport. The community has a clubhouse, a swimming pool, landscaped gardens and a guarded entrance.",
+   "summary": "Akina Homes is a house and lot community in Barangay Tangub, Bacolod City. It offers one- and two-storey homes with two to four bedrooms, shophouses and lots, with a clubhouse, pool and guarded entrance.",
+   "features": ["Clubhouse", "Swimming Pool", "Guardhouse", "24-Hour Security", "Landscaped Gardens", "Concrete Roads", "Carport", "Shophouses", "", "", "", "", "", "", ""],
+   "landmarks": ["Circumferential Road", "Immaculate Heart of Mary School", "Don R.A. Medel Sr. Elementary School", "Luisa Medel National High School", "Palmas del Mar"]
+  },
+  "photos": {
+   "hero": [1412, 913],
+   "g1": [796, 658],
+   "g2": [1335, 913],
+   "g3": [1460, 913],
+   "g4": [1372, 913],
+   "g5": [1080, 789],
+   "g6": [1080, 688]
+  },
+  "galleries": [
+   {
+    "title": "House models",
+    "kind": "homes",
+    "items": [
+     ["homes-1", "Amelia, four bedrooms", 796, 658],
+     ["homes-2", "Imelda, three bedrooms", 1600, 1324],
+     ["homes-3", "Ode, three bedrooms", 1600, 1324],
+     ["homes-4", "Kayla, two bedrooms", 1600, 1324],
+     ["homes-5", "Millie, two bedrooms", 1600, 1324],
+     ["homes-6", "Imee, one storey, two bedrooms", 955, 635],
+     ["homes-7", "Shophouse", 937, 728],
+     ["homes-8", "Ode, built model house", 1080, 1004]
+    ]
+   },
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Amelia living area", 1080, 1004],
+     ["units-2", "Amelia dining area", 1080, 1004],
+     ["units-3", "Amelia bedroom", 1080, 1004],
+     ["units-4", "Millie living area", 1080, 918],
+     ["units-5", "Millie bedroom", 1080, 918],
+     ["units-6", "Kayla, as delivered", 1080, 1004],
+     ["units-7", "Ode stairs, as delivered", 1080, 1004],
+     ["units-8", "Imee living area", 1080, 1015]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Roundabout", 1431, 913],
+     ["amenities-2", "Clubhouse parking", 1440, 913],
+     ["amenities-3", "Guardhouse and entrance", 1152, 913]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Amelia", 796, 1126],
+     ["plans-2", "Imelda", 1060, 1500],
+     ["plans-3", "Ode", 1060, 1500],
+     ["plans-4", "Kayla", 1060, 1500],
+     ["plans-5", "Millie", 1060, 1500],
+     ["plans-6", "Imee", 955, 1156],
+     ["plans-7", "Shophouse", 937, 1245]
+    ]
+   }
+  ]
  }
 }
