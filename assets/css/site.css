@@ -222,3 +222,9 @@ form button[disabled]{opacity:.6}
 @media (max-width:480px){#message-us-button{right:10px;width:96px;font-size:14px}#contact-buttons{right:10px;width:96px}}
 @media (max-height:640px){#contact-buttons{gap:0}.contact-button{gap:3px;padding:3px 0}}
 @media (max-height:520px){#contact-buttons{flex-direction:row;gap:0}.contact-button{width:92px}#contact-buttons{width:auto}}
+.viber-help{box-sizing:border-box;width:min(440px,calc(100vw - 32px));margin:auto;padding:28px;border:0;border-radius:12px;background:#fff;color:#000;font:16px/1.5 Arial,sans-serif}
+.viber-help::backdrop{background:rgba(0,0,0,.5)}
+.viber-help h2{margin:0 0 8px;font-size:22px;line-height:1.2}.viber-help p{margin:0 0 16px}
+.viber-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #d5dae3}
+.viber-help button,.viber-help a{flex:none;min-height:44px;box-sizing:border-box;padding:10px 14px;border:1px solid #0a3aa8;border-radius:8px;background:#fff;color:#0a3aa8;font:bold 15px/22px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.viber-acts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0!important}.viber-help .viber-acts a:first-child{background:#7360F2;border-color:#7360F2;color:#fff}
