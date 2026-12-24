@@ -574,6 +574,9 @@ def process(root, f, overrides, today, corrections):
     block.append("<script>" + RELOAD_JS.replace("__PATHS__", json.dumps(corrections["_paths"])) + "</script>")
     if kind == "property":
         block.append(EMPTY_SLOT_CSS)
+    # Extra home page sections; on every page because in-site navigation to the
+    # home page does not load a new document.
+    block.append('<script defer src="/assets/home/sections.js"></script>')
     block.append(jsonld(graph))
     block.append(END)
     t2 = re.search(r"</title>", head)

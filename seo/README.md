@@ -47,6 +47,14 @@ property's URL name. Each entry applies only while the export still shows the
 be deleted. Because in-site navigation loads content from Framer's servers, a
 small script turns a visit to a corrected page into a normal page load.
 
+## Extra home page sections
+
+"Meet John and Hannah" and "Key Features" are not in Framer. They live in
+`assets/home/` (`sections.js` for the text, `sections.css` for the design) and
+are placed after Framer's section named `FEATURED`. If that section is renamed
+in Framer, update the name in `sections.js`. To remove the sections, delete the
+script line that `postprocess.py` adds.
+
 ## GA4 events added
 
 | Event | Fires when | Useful parameters |
