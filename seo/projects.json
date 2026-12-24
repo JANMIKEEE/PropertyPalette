@@ -1,0 +1,1205 @@
+{
+ "38-park-avenue": {
+  "price": ["₱ 13M - ₱ 131M", "₱ 6.2M - ₱ 146.5M"],
+  "hide_carousel": true,
+  "facts": [
+   ["Building", "38 storeys, 764 residences"],
+   ["Elevators", "8"],
+   ["Amenity floors", "26th to 28th"],
+   ["Parking", "360 slots, 3 basement levels"]
+  ],
+  "units": [
+   ["Studio", "24 to 29 sqm", "From ₱6.2M", "₱50,000"],
+   ["1 Bedroom", "54 to 60 sqm", "₱13.5M to ₱15.3M", "₱50,000"],
+   ["2 Bedroom", "74 to 103 sqm", "₱20.3M to ₱28.3M", "₱100,000"],
+   ["3 Bedroom", "110 to 141 sqm", "From ₱30.2M", "₱100,000"],
+   ["Penthouse", "431 sqm", "From ₱146.5M, with parking", "₱200,000"]
+  ],
+  "note": "Total contract prices from the developer’s October to December 2026 sample computations. Only a few units are left, so ask us what is still open.",
+  "terms": ["Spot cash, with discount", "10% spot downpayment, balance through bank financing", "5% downpayment, 95% bank financing"],
+  "finishes": ["Homogeneous tiles in the living, dining and kitchen areas", "Laminated flooring in the bedrooms", "Slip-resistant tiles in the toilet and bath", "Provisions for multi-point heater and split-type aircon", "Shower enclosure and laminated closets for one-bedroom units and up", "Sprinkler system and smoke detectors"],
+  "photos": {
+   "g4": [1600, 1067]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Two-bedroom living area", 1600, 1200],
+     ["units-2", "Two-bedroom kitchen", 1600, 1200],
+     ["units-3", "City view from an upper-floor unit", 1600, 1200],
+     ["units-4", "Penthouse living area", 1600, 1200],
+     ["units-5", "Penthouse staircase", 1200, 1600]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Infinity pool", 1600, 1067],
+     ["amenities-2", "Fitness gym", 1600, 1067],
+     ["amenities-3", "Kids' play area", 1600, 1067],
+     ["amenities-4", "Recreation room", 1600, 1067],
+     ["amenities-5", "Function room", 1600, 1067],
+     ["amenities-6", "Function room, second area", 1600, 1067]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "1st to 14th floor plan", 955, 1500],
+     ["plans-2", "16th to 25th floor plan", 955, 1500],
+     ["plans-3", "29th to 33rd floor plan", 955, 1500],
+     ["plans-4", "28th floor amenity plan", 955, 1500],
+     ["plans-5", "Penthouse plan", 955, 1500]
+    ]
+   }
+  ]
+ },
+ "alto-ranudo": {
+  "price": ["₱ 5.8M - ₱ 10.5M", "₱ 5.7M - ₱ 11.2M"],
+  "facts": [
+   ["Building", "20 storeys, 389 units"],
+   ["Per floor", "22 studios and 5 one-bedroom units"],
+   ["Elevators", "3 passenger, 1 service"],
+   ["Backup power", "100%"]
+  ],
+  "units": [
+   ["Studio", "22.38 to 23.43 sqm", "₱5.74M to ₱6.86M", "₱30,000"],
+   ["1 Bedroom", "39.57 to 39.60 sqm", "₱9.57M to ₱11.25M", "₱50,000"]
+  ],
+  "note": "Total contract prices from the developer’s November 11, 2026 price list.",
+  "terms": ["Spot cash with 10% discount", "2% spot downpayment, 10% over 59 months, 88% bank financing", "12% over 60 months, 88% bank financing"],
+  "finishes": ["Homogeneous tiled flooring in all areas", "Painted walls, partitions and ceilings", "Kitchen counter with top and base cabinets", "Cooktop with rangehood", "Smart lockset and intercom", "Split-type aircon installed", "Provisions for washer/dryer and water heater", "Fire detection and suppression system"],
+  "photos": {},
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Studio, as delivered", 864, 624],
+     ["units-2", "One-bedroom, as delivered", 864, 624]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Main lobby", 1600, 900],
+     ["amenities-2", "Kids' playroom", 1600, 900],
+     ["amenities-3", "Kiddie pool", 1600, 900],
+     ["amenities-4", "Amenity lounge", 1600, 900],
+     ["amenities-5", "Function room", 1600, 900]
+    ]
+   }
+  ]
+ },
+ "costa-mira-beachtown-mactan": {
+  "price": ["₱ 6.2M - ₱ 24M", "₱ 6.3M - ₱ 24.8M"],
+  "facts": [
+   ["Beach", "160-meter private beachfront"],
+   ["From CCLEX", "About 6 minutes"],
+   ["Towers for sale", "Tower 3 and Tower 4"],
+   ["Shared by the towers", "Pools, tennis courts, chapel"]
+  ],
+  "note": "Total contract prices from the developer’s October 10, 2026 price lists.",
+  "towers": [
+   {
+    "id": "t3",
+    "name": "Tower 3",
+    "lead": "Faces the sea and the amenity deck, with a landscaped roof deck for residents.",
+    "facts": [
+     ["Homes", "288"],
+     ["Residential floors", "3rd to 17th"],
+     ["Elevators", "4 passenger"],
+     ["Parking", "2-level podium"],
+     ["License to Sell", "TLTS No. 062"]
+    ],
+    "units": [
+     ["Studio", "24.80 to 27.93 sqm", "₱6.47M to ₱7.28M", "₱30,000"],
+     ["1 Bedroom", "39.29 to 63.21 sqm", "₱8.91M to ₱14.27M", "₱50,000"],
+     ["2 Bedroom, with parking", "77.60 to 96.30 sqm", "₱20.0M to ₱24.8M", "₱100,000"]
+    ],
+    "terms": ["Spot cash with 8% discount", "2% spot downpayment, 8% over 59 months, 90% bank financing"],
+    "features": ["Adult and kiddie pools with pool deck", "Multi-purpose roof deck", "Fitness gym and function rooms", "Cabanas, tropical garden and chapel"],
+    "finishes": ["Wood-like homogeneous plank tiles", "Anti-slip tiles on the balcony and in the toilet and bath", "Kitchen base cabinet with countertop and fixtures", "Split-type aircon: 1 for studio, 2 for 1 bedroom, 3 for 2 bedroom", "Fire detection and suppression system", "Provision for shower heater, kitchen exhaust and internet"],
+    "cover": ["t3-cover", 847, 651],
+    "galleries": [
+     {
+      "title": "Inside the units",
+      "kind": "units",
+      "items": [
+       ["t3-units-1", "Studio", 1540, 867],
+       ["t3-units-2", "One-bedroom living area", 1540, 867],
+       ["t3-units-3", "One-bedroom bedroom", 1540, 867],
+       ["t3-units-4", "Two-bedroom living area", 1540, 867],
+       ["t3-units-5", "Two-bedroom master bedroom", 1540, 867],
+       ["t3-units-6", "Two-bedroom second bedroom", 1540, 867]
+      ]
+     },
+     {
+      "title": "Amenities",
+      "kind": "amenities",
+      "items": [
+       ["t3-amenities-1", "Reception", 1540, 867],
+       ["t3-amenities-2", "Lobby", 1540, 867],
+       ["t3-amenities-3", "Multi-purpose roof deck", 1540, 867],
+       ["t3-amenities-4", "Roof deck by the sea", 1540, 867],
+       ["t3-amenities-5", "Roof deck lounge", 1540, 867]
+      ]
+     },
+     {
+      "title": "Unit plans",
+      "kind": "plans",
+      "items": [
+       ["t3-plans-1", "Studio, 27.29 sqm", 1500, 844],
+       ["t3-plans-2", "One-bedroom, 62.41 sqm", 1500, 844],
+       ["t3-plans-3", "Two-bedroom, 96.30 sqm", 1500, 844]
+      ]
+     },
+     {
+      "title": "Floor plans",
+      "kind": "floors",
+      "items": [
+       ["t3-floors-1", "3rd floor", 1500, 844],
+       ["t3-floors-2", "4th floor", 1500, 844],
+       ["t3-floors-3", "5th floor", 1500, 844],
+       ["t3-floors-4", "6th floor", 1500, 844],
+       ["t3-floors-5", "7th floor", 1500, 844],
+       ["t3-floors-6", "8th floor", 1500, 844],
+       ["t3-floors-7", "9th floor", 1500, 844],
+       ["t3-floors-8", "10th floor", 1500, 844],
+       ["t3-floors-9", "11th floor", 1500, 844],
+       ["t3-floors-10", "12th floor", 1500, 844],
+       ["t3-floors-11", "14th floor", 1500, 844],
+       ["t3-floors-12", "15th floor", 1500, 844],
+       ["t3-floors-13", "16th floor", 1500, 844],
+       ["t3-floors-14", "17th floor", 1500, 844]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "t4",
+    "name": "Tower 4",
+    "lead": "The tower closest to the beach. All units have a sea view and a balcony, with a sky deck on the 17th floor.",
+    "facts": [
+     ["Homes", "202"],
+     ["Residential floors", "3rd to 16th"],
+     ["Elevators", "3 passenger"],
+     ["Parking", "Lower ground and podium"],
+     ["License to Sell", "TLTS No. 068"]
+    ],
+    "units": [
+     ["Studio", "23.54 to 31.09 sqm", "₱6.27M to ₱7.65M", "₱50,000"],
+     ["1 Bedroom", "38.36 to 65.79 sqm", "₱9.23M to ₱14.44M", "₱80,000"],
+     ["2 Bedroom, with parking", "95.61 to 96.91 sqm", "₱24.4M to ₱24.6M", "₱120,000"]
+    ],
+    "terms": ["Spot cash with 8% discount", "2% spot downpayment, 10% over 59 months, 88% bank financing"],
+    "features": ["Sky deck, sky lounge and function room", "Fitness gym and yoga studio", "Game room, theater room and kids’ playroom", "Main lobby with 24-hour concierge"],
+    "finishes": ["Wood-like homogeneous tile flooring", "Anti-slip tiles on the balcony and in the toilet and bath", "Kitchen base and upper cabinets with countertop", "Rangehood and kitchen fixtures", "Shower glass partition", "Split-type aircon", "Fire detection and suppression system", "Provision for shower heater and internet"],
+    "cover": ["t4-cover", 1100, 1051],
+    "galleries": [
+     {
+      "title": "Inside the units",
+      "kind": "units",
+      "items": [
+       ["t4-units-1", "Studio", 1600, 900],
+       ["t4-units-2", "One-bedroom living area", 1600, 900],
+       ["t4-units-3", "One-bedroom bedroom", 1600, 900],
+       ["t4-units-4", "Two-bedroom living area", 1600, 900],
+       ["t4-units-5", "Two-bedroom bedroom", 1600, 900]
+      ]
+     },
+     {
+      "title": "Amenities",
+      "kind": "amenities",
+      "items": [
+       ["t4-amenities-1", "Sky lounge", 1600, 900],
+       ["t4-amenities-2", "2nd floor: playroom, theater, yoga, gym, game room", 1600, 900],
+       ["t4-amenities-3", "17th floor: sky deck", 1600, 900]
+      ]
+     },
+     {
+      "title": "Unit plans",
+      "kind": "plans",
+      "items": [
+       ["t4-plans-1", "Studio, 31.09 sqm", 1500, 844],
+       ["t4-plans-2", "One-bedroom, 64.69 sqm", 1500, 844],
+       ["t4-plans-3", "Two-bedroom, 95.61 sqm", 1500, 844]
+      ]
+     },
+     {
+      "title": "Floor plans",
+      "kind": "floors",
+      "items": [
+       ["t4-floors-1", "Ground floor, restaurants", 1500, 844],
+       ["t4-floors-2", "3rd floor", 1500, 844],
+       ["t4-floors-3", "4th floor", 1500, 844],
+       ["t4-floors-4", "5th floor", 1500, 844],
+       ["t4-floors-5", "6th floor", 1500, 844],
+       ["t4-floors-6", "7th floor", 1500, 844],
+       ["t4-floors-7", "8th floor", 1500, 844],
+       ["t4-floors-8", "9th floor", 1500, 844],
+       ["t4-floors-9", "10th floor", 1500, 844],
+       ["t4-floors-10", "11th floor", 1500, 844],
+       ["t4-floors-11", "12th floor", 1500, 844],
+       ["t4-floors-12", "14th floor", 1500, 844],
+       ["t4-floors-13", "15th floor", 1500, 844],
+       ["t4-floors-14", "16th floor", 1500, 844]
+      ]
+     }
+    ]
+   }
+  ],
+  "photos": {},
+  "galleries": [
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Main entrance", 1600, 900],
+     ["amenities-2", "Ground-level pool", 1600, 900],
+     ["amenities-3", "Chapel", 1600, 900],
+     ["amenities-4", "Function room", 1600, 900],
+     ["amenities-5", "Fitness gym", 1600, 900]
+    ]
+   },
+   {
+    "title": "Construction update, Towers 1 and 2, December 2025",
+    "kind": "progress",
+    "items": [
+     ["progress-1", "View from the sea", 1011, 597],
+     ["progress-2", "Tower progress", 1011, 597],
+     ["progress-3", "Tower progress", 1011, 597]
+    ]
+   }
+  ]
+ },
+ "the-wave-towers": {
+  "price": ["₱ 7.6M - ₱ 54.7M", "₱ 7.6M - ₱ 57.7M"],
+  "facts": [
+   ["Nagomi Tower", "40 storeys, 709 units"],
+   ["Lot area", "5,828 sqm"],
+   ["Parking", "381 slots"],
+   ["Target turnover", "2030"]
+  ],
+  "units": [
+   ["Studio", "24 to 31 sqm", "₱7.6M to ₱9.5M", "₱50,000"],
+   ["1 Bedroom Jr", "38 sqm", "₱11.6M to ₱11.7M", "₱80,000"],
+   ["1 Bedroom", "48 to 58 sqm", "₱15M to ₱17.7M", "₱80,000"],
+   ["2 Bedroom Jr", "67 to 71 sqm", "₱22.6M to ₱23.3M", "₱130,000"],
+   ["2 Bedroom", "76 to 97 sqm", "₱25.1M to ₱32.7M", "₱130,000"],
+   ["3 Bedroom", "103 to 125 sqm", "₱35M to ₱40.3M", "₱210,000"],
+   ["3 Bedroom, bi-level", "137 to 182 sqm", "₱45.6M to ₱57.7M", "₱210,000"]
+  ],
+  "note": "Indicative prices from the developer’s project sheet. DHSUD License to Sell No. 0002199.",
+  "terms": ["12% equity over 60 months, balance through bank financing"],
+  "finishes": ["Porcelain tiles in the living and dining areas, vinyl tiles in the bedrooms", "Toto bathroom fixtures or equivalent, with glass shower enclosure", "Top and base kitchen cabinets, stone countertop and rangehood", "Smart lockset and intercom", "Split-type aircon", "Wardrobe for one-bedroom units and up", "Provisions for washer/dryer and water heater"],
+  "photos": {
+   "hero": [1920, 1080],
+   "g1": [1920, 1080],
+   "g2": [1600, 900],
+   "g3": [1600, 900],
+   "g4": [1600, 900],
+   "g5": [1600, 900],
+   "g6": [1600, 901]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Furnished studio", 1600, 1251],
+     ["units-2", "Furnished studio", 1600, 1139],
+     ["units-3", "Furnished one-bedroom", 1600, 1076],
+     ["units-4", "Furnished one-bedroom", 1600, 1065],
+     ["units-5", "Furnished two-bedroom", 1600, 1075],
+     ["units-6", "Furnished two-bedroom", 1600, 1075],
+     ["units-7", "Furnished three-bedroom", 1600, 1251],
+     ["units-8", "Furnished three-bedroom", 1600, 1251]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Aerial view", 1600, 901],
+     ["amenities-2", "Drop-off area", 1600, 900],
+     ["amenities-3", "Fitness gym", 1280, 720],
+     ["amenities-4", "Kids' room", 1600, 900],
+     ["amenities-5", "Theater room", 1600, 900],
+     ["amenities-6", "Lounge hall", 1280, 720],
+     ["amenities-7", "Swimming pool", 1600, 900],
+     ["amenities-8", "Pool deck", 1600, 900]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Studio", 1500, 1066],
+     ["plans-2", "One-bedroom", 1500, 1066],
+     ["plans-3", "Two-bedroom Jr", 1500, 1066],
+     ["plans-4", "Two-bedroom", 1500, 1066],
+     ["plans-5", "Three-bedroom", 1500, 1066],
+     ["plans-6", "6th floor amenities", 1500, 1066]
+    ]
+   },
+   {
+    "title": "Construction update, October 12, 2026",
+    "kind": "progress",
+    "items": [
+     ["progress-1", "Foundation and basement works", 1600, 900],
+     ["progress-2", "Site from above", 1600, 900],
+     ["progress-3", "Tower cranes on site", 1600, 900]
+    ]
+   }
+  ]
+ },
+ "north-grove": {
+  "price": ["₱ 3.5M - ₱ 8.9M", "₱ 4.6M - ₱ 6.7M"],
+  "facts": [
+   ["Towers", "Lumina (Tower 1) and Terra (Tower 2)"],
+   ["Homes", "1,029"],
+   ["Lot area", "8,284 sqm"],
+   ["Parking", "187 slots"]
+  ],
+  "note": "Total contract prices from the developer’s October 10, 2026 price lists, for unit types still open on December 23, 2026.",
+  "towers": [
+   {
+    "id": "lumina",
+    "name": "Lumina Tower",
+    "lead": "Tower 1, right above the supermarket and shops. Full-height windows, and balconies on selected units.",
+    "facts": [
+     ["Homes", "386"],
+     ["Building", "12 floors"],
+     ["Unit types", "323 studios, 63 one-bedroom"],
+     ["Parking", "87 slots"]
+    ],
+    "units": [
+     ["Studio", "24.00 to 30.96 sqm", "₱5.46M to ₱6.71M", "₱20,000"],
+     ["1 Bedroom", "32.51 to 35.14 sqm", "Sold out", ""]
+    ],
+    "terms": ["Spot cash with 10% discount", "2% spot downpayment, 8% over 58 to 59 months, 90% bank financing"],
+    "features": ["Fitness gym and game room", "Zen garden and sky garden deck", "Lounge deck and multi-purpose deck"],
+    "finishes": ["Homogeneous tiles in the living, dining and kitchen areas", "Vinyl plank flooring in the bedroom of one-bedroom units", "Full-height windows", "Kitchen base cabinet with granite countertop", "Complete toilet and bath fixtures", "Smoke detector and fire suppression system", "Ready for telephone, internet and cable TV"],
+    "cover": ["lumina-cover", 856, 1100],
+    "galleries": [
+     {
+      "title": "Inside the units",
+      "kind": "units",
+      "items": [
+       ["lumina-units-1", "Studio, as delivered", 1600, 900],
+       ["lumina-units-2", "One-bedroom, as delivered", 1600, 900]
+      ]
+     },
+     {
+      "title": "Amenities",
+      "kind": "amenities",
+      "items": [
+       ["lumina-amenities-1", "Tower entrance", 1600, 900],
+       ["lumina-amenities-2", "Lobby", 1600, 900],
+       ["lumina-amenities-3", "Lounge", 1600, 900],
+       ["lumina-amenities-4", "Game room", 1600, 900],
+       ["lumina-amenities-5", "Fitness gym", 1600, 900],
+       ["lumina-amenities-6", "Garden", 1600, 900]
+      ]
+     },
+     {
+      "title": "Unit plans",
+      "kind": "plans",
+      "items": [
+       ["lumina-plans-1", "One-bedroom, 34.41 sqm", 1080, 542]
+      ]
+     },
+     {
+      "title": "Floor plans",
+      "kind": "floors",
+      "items": [
+       ["lumina-floors-1", "2nd floor", 1280, 720],
+       ["lumina-floors-2", "3rd floor", 1280, 720],
+       ["lumina-floors-3", "4th floor", 1280, 720],
+       ["lumina-floors-4", "5th floor", 1280, 720],
+       ["lumina-floors-5", "6th to 9th floor", 1280, 720],
+       ["lumina-floors-6", "10th floor", 1280, 720],
+       ["lumina-floors-7", "11th floor", 1280, 720]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "terra",
+    "name": "Terra Tower",
+    "lead": "Tower 2, the taller tower. All studios, with the lowest starting price in the project.",
+    "facts": [
+     ["Homes", "643"],
+     ["Building", "16 floors"],
+     ["Unit types", "All studios"],
+     ["Parking", "100 slots"]
+    ],
+    "units": [
+     ["Studio", "22.75 to 23.19 sqm", "From ₱4.63M", "₱20,000"],
+     ["Larger studio", "25.20 to 25.38 sqm", "From ₱5.12M", "₱20,000"]
+    ],
+    "terms": ["Spot cash with 10% discount", "2% spot downpayment, 8% over 58 to 59 months, 90% bank financing"],
+    "features": ["Fitness gym", "Pocket garden", "Multi-purpose deck"],
+    "finishes": ["Ceramic tile flooring", "Non-slip ceramic tiles in the toilet and bath", "Casement windows", "Kitchen base cabinet with granite countertop", "Complete toilet and bath fixtures", "Smoke detector and fire suppression system", "Ready for telephone, internet and cable TV"],
+    "cover": ["terra-cover", 486, 781],
+    "galleries": [
+     {
+      "title": "Inside the units",
+      "kind": "units",
+      "items": [
+       ["terra-units-1", "Studio, as delivered", 1600, 900]
+      ]
+     },
+     {
+      "title": "Amenities",
+      "kind": "amenities",
+      "items": [
+       ["terra-amenities-1", "Tower entrance", 1600, 900],
+       ["terra-amenities-2", "Lobby lounge", 1600, 900],
+       ["terra-amenities-3", "Lounge", 1600, 900],
+       ["terra-amenities-4", "Fitness gym", 1600, 900],
+       ["terra-amenities-5", "Pocket garden", 1600, 900]
+      ]
+     },
+     {
+      "title": "Unit plans",
+      "kind": "plans",
+      "items": [
+       ["terra-plans-1", "Studio, 22.75 sqm", 1080, 542]
+      ]
+     },
+     {
+      "title": "Floor plans",
+      "kind": "floors",
+      "items": [
+       ["terra-floors-1", "2nd floor", 1280, 720],
+       ["terra-floors-2", "3rd to 5th floor", 1280, 720],
+       ["terra-floors-3", "6th to 12th floor", 1280, 720],
+       ["terra-floors-4", "14th floor", 1280, 720],
+       ["terra-floors-5", "15th to 16th floor", 1280, 720]
+      ]
+     }
+    ]
+   }
+  ],
+  "photos": {
+   "hero": [1920, 1080],
+   "g1": [1920, 1080],
+   "g2": [1600, 900],
+   "g3": [1600, 900],
+   "g4": [1600, 900],
+   "g5": [1600, 900],
+   "g6": [1600, 900]
+  },
+  "galleries": [
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Yoga station", 1600, 900],
+     ["amenities-2", "Clubhouse", 1600, 900],
+     ["amenities-3", "Kids' play area", 1600, 900]
+    ]
+   }
+  ]
+ },
+ "mandtra-residences": {
+  "price": ["₱ 3.8M - ₱ 6.4M", "₱ 3.7M - ₱ 7.2M"],
+  "hide_carousel": true,
+  "facts": [
+   ["Towers", "Tower 1: 595 units, Tower 2: 685, Tower 3: 599"],
+   ["Lot area", "12,405 sqm"],
+   ["Parking", "3 podium levels"],
+   ["Backup power", "100%"]
+  ],
+  "units": [
+   ["Studio", "21.04 to 27.85 sqm", "₱3.67M to ₱5.43M", "₱20,000"],
+   ["1 Bedroom", "37.08 to 41.48 sqm", "₱6.14M to ₱7.22M", "₱20,000"]
+  ],
+  "note": "Total contract prices from the developer’s August 2026 price lists.",
+  "terms": ["Towers 1 and 3: 2% spot downpayment, 8% over 29 months, 90% bank financing", "Tower 2: 2% spot downpayment, 8% over 47 months, 90% bank financing"],
+  "finishes": ["Vinyl plank flooring", "Non-slip ceramic tiles in the toilet and bath and on the balcony", "Kitchen base cabinets with granite countertop", "Kitchen sink with grease trap", "Smoke detector and fire suppression system", "Aircon opening and outlet", "Ready for telephone, internet and cable"],
+  "photos": {
+   "g2": [1600, 910],
+   "g4": [1600, 1200],
+   "g5": [1200, 1600],
+   "g6": [1600, 900]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Studio", 1200, 1600],
+     ["units-2", "Studio", 1200, 1600],
+     ["units-3", "One-bedroom", 1200, 1600],
+     ["units-4", "Studio, as delivered", 1200, 1600],
+     ["units-5", "Studio, as delivered", 1200, 1600]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Garden and pool deck", 1484, 841],
+     ["amenities-2", "Garden walkway", 1502, 852],
+     ["amenities-3", "Playground", 1515, 847],
+     ["amenities-4", "Function room", 1000, 564],
+     ["amenities-5", "Chapel", 1000, 563],
+     ["amenities-6", "Fitness gym", 1000, 563],
+     ["amenities-7", "Wellness lounge", 1000, 563],
+     ["amenities-8", "Sky garden", 1125, 633],
+     ["amenities-9", "Sky lounge", 1137, 633]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Studio", 1136, 1500],
+     ["plans-2", "Studio with balcony", 1046, 1500],
+     ["plans-3", "One-bedroom with balcony", 1485, 1500]
+    ]
+   },
+   {
+    "title": "Construction update, July 2026",
+    "kind": "progress",
+    "items": [
+     ["progress-1", "Lobby", 728, 430],
+     ["progress-2", "Tower progress", 728, 430]
+    ]
+   }
+  ]
+ },
+ "danarra-north": {
+  "price": ["₱ 8M - ₱ 20M", "₱ 8.2M - ₱ 21.5M"],
+  "hide_carousel": true,
+  "facts": [
+   ["Development", "3.5 hectares, 153 homes"],
+   ["Clubhouse", "With swimming and wading pools"],
+   ["Fitness loop", "1 kilometer"],
+   ["Reservation fee", "₱35,000"]
+  ],
+  "units": [
+   ["Laila, single attached", "83 sqm floor, 99 to 213 sqm lot", "₱8.16M to ₱14.47M", "₱35,000"],
+   ["Camila, shophouse cluster", "100 sqm floor, 86 to 144 sqm lot", "₱9.14M to ₱11.95M", "₱35,000"],
+   ["Sienna, single detached", "100 sqm floor, 141 to 333 sqm lot", "₱11.43M to ₱21.47M", "₱35,000"]
+  ],
+  "note": "Total contract prices from the developer’s December 2, 2026 list. Ask us about the other house models, which are not on that list.",
+  "terms": ["10% equity over up to 12 months, 90% bank financing"],
+  "finishes": ["Reinforced concrete structure with steel roof framing", "Ceramic tiles on the ground and second floors", "Painted interior and exterior", "Granite-type kitchen countertop with base cabinet", "Rain shower and bidet spray", "Solar panels and rainwater tank", "LED lighting"],
+  "photos": {
+   "hero": [1920, 1080],
+   "g1": [1920, 1080],
+   "g2": [1600, 1067],
+   "g3": [1600, 1067],
+   "g4": [1600, 1067],
+   "g5": [1600, 900],
+   "g6": [1600, 900]
+  },
+  "galleries": [
+   {
+    "title": "House models",
+    "kind": "homes",
+    "items": [
+     ["homes-1", "Sienna, single detached", 1600, 900],
+     ["homes-2", "Laila, single attached", 1600, 900],
+     ["homes-3", "Camila, shophouse cluster", 1600, 900],
+     ["homes-4", "Dahlia, duplex", 1600, 900],
+     ["homes-5", "Amalia, single shophouse", 1600, 900],
+     ["homes-6", "One-storey, two-bedroom home", 1600, 1067],
+     ["homes-7", "One-storey, three-bedroom home", 1600, 1067]
+    ]
+   },
+   {
+    "title": "Inside the homes",
+    "kind": "units",
+    "items": [
+     ["units-1", "Duplex dining area", 1600, 1067],
+     ["units-2", "Duplex dining and kitchen", 1600, 1067],
+     ["units-3", "Single attached living and dining", 1600, 1067],
+     ["units-4", "Single attached living area", 1600, 1067],
+     ["units-5", "Single detached living and dining", 1600, 1067],
+     ["units-6", "Single detached living area", 1600, 1067]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Arbor Point", 1600, 900],
+     ["amenities-2", "Clubhouse", 1600, 900],
+     ["amenities-3", "Swimming pool", 1600, 900],
+     ["amenities-4", "Craft Yard", 1600, 900],
+     ["amenities-5", "Play Field", 1600, 893],
+     ["amenities-6", "Green Field", 1600, 900]
+    ]
+   },
+   {
+    "title": "Site plan",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Site development plan", 1500, 1500]
+    ]
+   },
+   {
+    "title": "Built homes",
+    "kind": "progress",
+    "items": [
+     ["progress-1", "Built homes on site", 1600, 1067],
+     ["progress-2", "Inside a built home", 1600, 1067],
+     ["progress-3", "Inside a built home", 1600, 1067]
+    ]
+   }
+  ]
+ },
+ "the-highline-by-avenir": {
+  "price": ["₱ 4.6M - ₱ 7.3M", "₱ 4.5M - ₱ 5.6M"],
+  "hide_carousel": true,
+  "facts": [
+   ["Building", "23 storeys, 26 to 28 units per floor"],
+   ["Basement", "Gym, games area, karaoke lounge and laundry"],
+   ["5th floor", "Co-working space and function rooms"],
+   ["Roof deck", "Lounge, running track, dining and BBQ area"]
+  ],
+  "units": [
+   ["Studio", "22.01 sqm", "₱4.48M to ₱4.58M", "₱25,000"],
+   ["Studio Deluxe", "24.76 sqm", "₱4.96M to ₱5.07M", "₱25,000"],
+   ["Premiere 2A", "27.10 sqm", "₱5.56M", "₱25,000"],
+   ["Other Premiere layouts", "26.20 to 36.99 sqm", "Ask for availability", "₱25,000"]
+  ],
+  "note": "Total contract prices from the developer’s December 23, 2026 list. Units on the 23rd floor are due in June 2027.",
+  "terms": ["100% bank financing with no downpayment", "10% over 23 months, 90% bank financing", "2% spot downpayment, 8% over 22 months, 90% bank financing"],
+  "photos": {
+   "g1": [1171, 748],
+   "g2": [1372, 877],
+   "g3": [1177, 796],
+   "g4": [1163, 795],
+   "g5": [1171, 748],
+   "g6": [1600, 900]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Corner Premiere unit", 1600, 1075],
+     ["units-2", "Corner Premiere unit", 1600, 1075],
+     ["units-3", "Premiere unit", 1600, 1075],
+     ["units-4", "Studio unit", 1600, 1075],
+     ["units-5", "Showroom unit", 1200, 1600],
+     ["units-6", "Showroom unit", 1200, 1600],
+     ["units-7", "Showroom balcony", 1200, 1600]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Studio", 1500, 1159],
+     ["plans-2", "Studio Deluxe", 1500, 1159],
+     ["plans-3", "Premiere 1A", 1500, 1159],
+     ["plans-4", "Premiere 1B", 1500, 1159],
+     ["plans-5", "Premiere 1C", 1500, 1159],
+     ["plans-6", "Premiere 2A", 1500, 1159],
+     ["plans-7", "Premiere 2B", 1500, 1159],
+     ["plans-8", "Premiere 2C", 1500, 1159],
+     ["plans-9", "Premiere 3", 1500, 1159],
+     ["plans-10", "Premiere 4", 1500, 1159]
+    ]
+   }
+  ]
+ },
+ "sakura-residences": {
+  "price": ["₱ 3.4M - ₱ 6M", "₱ 3.1M - ₱ 5.9M"],
+  "hide_carousel": true,
+  "facts": [
+   ["Tower 1", "294 units, 6 residential floors"],
+   ["Tower 2", "288 units, 10 residential floors"],
+   ["Lot area", "5,092 sqm"],
+   ["Parking", "90 slots"]
+  ],
+  "units": [
+   ["Studio", "20 to 21 sqm", "₱3.06M to ₱3.37M", "₱25,000"],
+   ["Studio with balcony", "21.8 sqm", "₱3.33M", "₱25,000"],
+   ["1 Bedroom", "24 to 25 sqm", "₱4.29M to ₱4.47M", "₱25,000"],
+   ["1 Bedroom with balcony", "26.8 sqm", "₱4.79M", "₱25,000"],
+   ["1 Bedroom, corner", "32 to 33 sqm", "₱5.72M to ₱5.90M", "₱25,000"],
+   ["2 Bedroom", "43 sqm", "Ask for price", "₱25,000"]
+  ],
+  "note": "Total contract prices from the developer’s December 4, 2026 list.",
+  "terms": ["10% over 36 months, 90% bank financing", "Deferred cash over 36 months with 3% discount"],
+  "photos": {},
+  "galleries": [
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Studio, 20 and 21.8 sqm", 1500, 844],
+     ["plans-2", "Studio, 20 and 21 sqm", 1500, 844],
+     ["plans-3", "Studio, 24 sqm and one-bedroom, 25 sqm", 1500, 844],
+     ["plans-4", "One-bedroom, 25 and 26.8 sqm", 1500, 844],
+     ["plans-5", "Corner one-bedroom, 32 and 33 sqm", 1500, 844],
+     ["plans-6", "Two-bedroom, 43 sqm", 1500, 844],
+     ["plans-7", "2nd floor", 1500, 844],
+     ["plans-8", "3rd floor", 1500, 844],
+     ["plans-9", "4th floor", 1500, 844],
+     ["plans-10", "Project map", 1500, 844]
+    ]
+   }
+  ]
+ },
+ "aruga": {
+  "facts": [
+   ["Beachfront", "270 meters"],
+   ["Development", "About 5.2 hectares"],
+   ["Residences", "One to four bedrooms"],
+   ["Villas", "22"]
+  ],
+  "photos": {
+   "g1": [1920, 1080],
+   "g4": [1600, 900],
+   "g5": [1600, 900]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "One-bedroom", 1600, 923],
+     ["units-2", "One-bedroom", 1600, 837],
+     ["units-3", "Two-bedroom", 1600, 900],
+     ["units-4", "Three-bedroom", 1600, 900],
+     ["units-5", "Three-bedroom", 1600, 900],
+     ["units-6", "Four-bedroom", 1600, 900],
+     ["units-7", "Villa", 1600, 673],
+     ["units-8", "Villa", 1600, 916],
+     ["units-9", "Villa", 1600, 731],
+     ["units-10", "Villa", 1600, 740],
+     ["units-11", "Villa", 1600, 900],
+     ["units-12", "Villa", 1600, 1200]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Dining", 1600, 900],
+     ["amenities-2", "Function room", 1600, 900],
+     ["amenities-3", "Game room", 1600, 900],
+     ["amenities-4", "Fitness gym", 1600, 900],
+     ["amenities-5", "Kids' play area", 1600, 900],
+     ["amenities-6", "Library lounge", 1600, 900],
+     ["amenities-7", "Building exterior", 1600, 900]
+    ]
+   }
+  ]
+ },
+ "lincoln-at-ipi-center": {
+  "hide_carousel": true,
+  "facts": [
+   ["Building", "53 storeys"],
+   ["Per floor", "Up to 12 residences"],
+   ["Residences", "Studio to three bedrooms, plus garden villas"],
+   ["Developer", "Rockwell Land with IPI"]
+  ],
+  "photos": {
+   "hero": [1920, 1080],
+   "g1": [1920, 1080],
+   "g6": [1600, 900]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Two-bedroom model unit", 1600, 1067],
+     ["units-2", "Two-bedroom model unit", 1600, 1067],
+     ["units-3", "Two-bedroom model unit", 1600, 1067],
+     ["units-4", "Two-bedroom model unit", 1600, 1067],
+     ["units-5", "Two-bedroom model unit", 1600, 1067],
+     ["units-6", "Two-bedroom model unit", 1600, 1067],
+     ["units-7", "Kitchen and dining", 1600, 987]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Aerial view", 1600, 972],
+     ["amenities-2", "Retail area", 1600, 900],
+     ["amenities-3", "Retail area", 1600, 900],
+     ["amenities-4", "Retail area", 1600, 900],
+     ["amenities-5", "Function room", 1600, 1000],
+     ["amenities-6", "Fitness gym", 1600, 1000],
+     ["amenities-7", "Library lounge", 1600, 1000],
+     ["amenities-8", "Lobby", 1600, 1000],
+     ["amenities-9", "Swimming pool", 1600, 1019]
+    ]
+   }
+  ]
+ },
+ "the-rise-at-monterrazas": {
+  "price": ["₱ 64M -₱ 350M", "₱ 59.5M - ₱ 350M"],
+  "facts": [
+   ["Development", "19 floors, 146 villas"],
+   ["Elevators", "6 inclined, 5 vertical"],
+   ["Target completion", "May 30, 2030"],
+   ["Developer", "The Mont Property Group"]
+  ],
+  "units": [
+   ["3 Bedroom Villa, 2 parking slots", "173.75 sqm indoor, 70 to 334 sqm outdoor", "₱59.5M to ₱85.5M", ""],
+   ["Loft Villa, 4 bedrooms, 3 parking slots", "304 to 306.8 sqm indoor, 76.5 to 271.75 sqm outdoor", "₱110.3M to ₱120.2M", ""],
+   ["Penthouse Loft", "", "₱133.6M", ""],
+   ["Bi-level Pool Villa, 4 bedrooms, 3 parking slots", "322.5 sqm indoor, 300.25 to 398.75 sqm outdoor", "Ask for price", ""]
+  ],
+  "note": "Prices from the developer’s June 2026 list. Temporary License to Sell No. 0002130.",
+  "terms": ["95% cash with 10% discount", "20% downpayment, 80% over 60 months", "10% downpayment, 30% over 60 months, 60% balance", "10% downpayment, 20% installment, 70% balance"],
+  "photos": {},
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Three-bedroom villa terrace", 1600, 900],
+     ["units-2", "Three-bedroom villa exterior", 1600, 900],
+     ["units-3", "Three-bedroom villa terrace pool", 1600, 900],
+     ["units-4", "Three-bedroom villa garden", 1600, 900],
+     ["units-5", "Three-bedroom villa kitchen", 1600, 900],
+     ["units-6", "Three-bedroom villa living area", 1600, 900],
+     ["units-7", "Three-bedroom villa living and dining", 1600, 900],
+     ["units-8", "Three-bedroom villa bedroom", 1600, 900]
+    ]
+   },
+   {
+    "title": "Inside the model villa",
+    "kind": "model",
+    "items": [
+     ["model-1", "Bedroom", 1600, 1200],
+     ["model-2", "Living area", 1200, 1600],
+     ["model-3", "Dining area", 1200, 1600],
+     ["model-4", "Dining area", 1600, 1200],
+     ["model-5", "Kitchen", 1600, 1200],
+     ["model-6", "Bathroom", 1200, 1600],
+     ["model-7", "Bathtub", 1600, 1200],
+     ["model-8", "Terrace", 1600, 1067],
+     ["model-9", "Outdoor dining", 1600, 1067],
+     ["model-10", "Kitchen", 1600, 1067]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Three-bedroom villa plan", 446, 1241]
+    ]
+   }
+  ]
+ },
+ "be-residences": {
+  "hide_carousel": true,
+  "facts": [
+   ["Building", "20 levels, 647 units"],
+   ["Location", "St. Lawrence Street, beside Cebu IT Park"],
+   ["Home types", "Studios to two-storey Condovision homes"],
+   ["Status", "Ready for occupancy"]
+  ],
+  "units": [
+   ["Studio", "24.50 sqm", "₱5.26M", "₱25,000"],
+   ["Studio with balcony", "29.75 sqm", "₱6.46M", "₱25,000"],
+   ["Studio Deluxe", "31.43 sqm", "₱6.74M", "₱25,000"],
+   ["1 Bedroom", "36.75 sqm", "₱8.80M", "₱30,000"],
+   ["1 Bedroom Deluxe with balcony", "49.00 sqm", "₱11.59M", "₱30,000"],
+   ["2 Bedroom", "48.30 sqm", "₱11.56M", "₱50,000"],
+   ["2 Bedroom with balcony", "74.41 sqm", "₱17.81M", "₱50,000"],
+   ["Garden Suite", "67.10 sqm", "₱15.86M", "₱100,000"],
+   ["Maisonette", "100.53 sqm", "₱21.52M", "₱100,000"],
+   ["Condovision, with parking", "157.13 sqm", "₱32.04M", "₱150,000"]
+  ],
+  "note": "Sample total contract prices from the developer’s July to August 2026 computations. Prices change per floor and view.",
+  "terms": ["Deferred cash over 24 months", "10% over 24 months, 90% bank financing", "Move in with no downpayment, 90% bank financing"],
+  "finishes": ["Smart lock", "600 x 600 mm porcelain tiles", "Laminated wood flooring in the bedrooms", "Granite kitchen counter", "Double-pane windows", "Rain shower", "Provision for washer and dryer"],
+  "photos": {
+   "g2": [1600, 900],
+   "g3": [1600, 900],
+   "g4": [1600, 900],
+   "g5": [1600, 900],
+   "g6": [1600, 900]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Studio", 1600, 900],
+     ["units-2", "Studio kitchen", 1600, 900],
+     ["units-3", "Studio with balcony", 1600, 900],
+     ["units-4", "One-bedroom", 1600, 900],
+     ["units-5", "One-bedroom bedroom", 1600, 900],
+     ["units-6", "Two-bedroom", 1600, 900],
+     ["units-7", "Two-bedroom master bedroom", 1600, 900],
+     ["units-8", "Garden Suite entrance", 1600, 900],
+     ["units-9", "Garden Suite living area", 1600, 900],
+     ["units-10", "Condovision living area", 1600, 900],
+     ["units-11", "Condovision master bedroom", 1600, 900],
+     ["units-12", "Condovision kitchen", 1600, 900]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Fitness gym", 1600, 900],
+     ["amenities-2", "Playground", 1600, 900],
+     ["amenities-3", "Courtyard and pool at dusk", 1600, 900],
+     ["amenities-4", "Open lounge", 1600, 900],
+     ["amenities-5", "Mail room", 1600, 900]
+    ]
+   },
+   {
+    "title": "Views from the building",
+    "kind": "views",
+    "items": [
+     ["views-1", "Northeast view", 1600, 900],
+     ["views-2", "Southeast view", 1600, 900],
+     ["views-3", "Southwest view", 1600, 900]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Studio", 1500, 844],
+     ["plans-2", "One-bedroom", 1500, 844],
+     ["plans-3", "Two-bedroom", 1500, 844],
+     ["plans-4", "Garden Suite", 1500, 844],
+     ["plans-5", "Maisonette", 1500, 844],
+     ["plans-6", "Condovision", 1500, 844],
+     ["plans-7", "10th floor", 1500, 1061],
+     ["plans-8", "19th and 20th floor", 1500, 1061]
+    ]
+   }
+  ]
+ },
+ "be-u-talamban": {
+  "price": ["₱ 3.5M ₱ 8.2M", "₱ 3.5M - ₱ 9.1M"],
+  "hide_carousel": true,
+  "facts": [
+   ["Building", "28 floors, about 22 units per floor"],
+   ["Lot area", "1,686 sqm"],
+   ["Elevators", "3"],
+   ["Parking", "4 levels"]
+  ],
+  "units": [
+   ["Studio", "18.00 sqm", "Ask for availability", ""],
+   ["1 Bedroom", "25.28 sqm", "Ask for availability", ""],
+   ["2 Bedroom", "37.27 sqm", "₱9.14M", "₱50,000"]
+  ],
+  "note": "Sample total contract price from the developer’s July to August 2026 computation. As of December 18, 2026, the open units are two-bedroom.",
+  "terms": ["Spot cash with 7% discount", "Deferred cash over 60 months"],
+  "extras": ["Splash pool, 3rd floor", "Fit Pad gym, 4th floor", "Zen Zone, 12th floor", "Collab Cloud, 21st floor", "Launch Pad, roof deck"],
+  "photos": {
+   "hero": [1450, 827],
+   "g1": [768, 615],
+   "g2": [767, 615],
+   "g3": [768, 615],
+   "g4": [768, 612],
+   "g5": [767, 612],
+   "g6": [768, 612]
+  },
+  "galleries": [
+   {
+    "title": "Views from the building",
+    "kind": "views",
+    "items": [
+     ["views-1", "Northeast view", 1600, 900],
+     ["views-2", "Northwest view", 1600, 900],
+     ["views-3", "Southeast view", 1600, 900],
+     ["views-4", "Southwest view", 1600, 900]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Low zone floor plan", 1500, 1061],
+     ["plans-2", "High zone floor plan", 1500, 1064]
+    ]
+   }
+  ]
+ },
+ "mivela-garden-residences": {
+  "hide_carousel": true,
+  "facts": [
+   ["Towers", "4 towers, 1,585 units"],
+   ["Land area", "1.26 hectares"],
+   ["Parking", "507 slots"],
+   ["Status", "Ready for occupancy"]
+  ],
+  "units": [
+   ["Studio", "20.00 to 30.42 sqm", "₱3.06M to ₱5.12M", "₱20,000"],
+   ["1 Bedroom", "47.76 to 63.13 sqm", "₱7.89M to ₱9.85M", "₱20,000"]
+  ],
+  "note": "Total contract prices from the developer’s October 2026 price lists.",
+  "terms": ["Spot cash with 3% discount", "5% downpayment, 95% bank financing, subject to bank approval"],
+  "new": {
+   "template": "north-grove",
+   "name": "Mivela Garden Residences",
+   "status": "RFO",
+   "type": "Condominium",
+   "developer": "Cebu Landmasters",
+   "price": "₱ 3.1M - ₱ 9.9M",
+   "address": "Banilad, Cebu City, 6000",
+   "map": "Mivela Garden Residences, Banilad, Cebu City",
+   "title": "Mivela Garden Residences in Banilad, Cebu City | Property Palette",
+   "description": "Mivela Garden Residences is a ready-for-occupancy condominium in Banilad, Cebu City. See photos, floor plans, unit sizes and prices from ₱3.1M.",
+   "intro": "Mivela Garden Residences is a ready-for-occupancy condominium community by Cebu Landmasters in Banilad, Cebu City. Four towers stand around landscaped gardens and swimming pools on a 1.26-hectare property, about 8 minutes from Cebu IT Park.",
+   "body": "The community has 1,585 units and 507 parking slots, with studios from 20 square meters and one-bedroom homes of up to 63 square meters. Residents share a multi-level clubhouse with a lounge, fitness gym, chapel and function rooms, along with swimming pools, a pavilion and a play area.",
+   "summary": "Mivela Garden Residences is a ready-for-occupancy condominium community in Banilad, Cebu City. Its four garden-themed towers by Cebu Landmasters offer 1,585 studio and one-bedroom units.",
+   "features": ["Swimming Pools", "Multi-Level Clubhouse", "Lounge Area", "Fitness Gym", "Chapel", "Function Rooms", "Pavilion", "Play Area", "Landscaped Gardens", "Basement Parking", "", "", "", "", ""],
+   "landmarks": ["Gaisano Country Mall – 6 minutes", "UV Gullas – 6 minutes", "Cebu IT Park – 8 minutes", "Banilad Town Center – 9 minutes", "UC Banilad – 10 minutes", "Adoration Convent – 13 minutes", "Camp Lapu-Lapu Hospital – 14 minutes", "PAREF Southcrest – 18 minutes"]
+  },
+  "photos": {
+   "hero": [1920, 1080],
+   "g1": [1651, 928],
+   "g2": [1600, 899],
+   "g3": [1600, 899],
+   "g4": [1600, 899],
+   "g5": [1600, 899],
+   "g6": [1600, 900]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "One-bedroom", 1600, 1200],
+     ["units-2", "One-bedroom window area", 1600, 1200],
+     ["units-3", "One-bedroom kitchen", 1600, 1200],
+     ["units-4", "Kitchen sink", 1600, 1200],
+     ["units-5", "Furnished one-bedroom dining", 1600, 899],
+     ["units-6", "Furnished one-bedroom kitchen", 1600, 899]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Swimming pools", 1600, 899],
+     ["amenities-2", "Playground", 1600, 899],
+     ["amenities-3", "Pavilion", 1600, 899],
+     ["amenities-4", "Chapel", 1600, 899],
+     ["amenities-5", "Function rooms", 1600, 899],
+     ["amenities-6", "Fitness gym", 1600, 899]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Tower 1, 2nd floor", 1500, 844],
+     ["plans-2", "Tower 1, 3rd to 5th floor", 1500, 844],
+     ["plans-3", "Tower 2, 2nd to 5th floor", 1500, 844],
+     ["plans-4", "Tower 3, 2nd to 5th floor", 1500, 844],
+     ["plans-5", "Tower 4, 2nd to 5th floor", 1500, 844]
+    ]
+   }
+  ]
+ },
+ "be-uptown-park": {
+  "hide_carousel": true,
+  "facts": [
+   ["Residences", "6th to 24th floors, plus Sky Villas"],
+   ["Amenities", "The Commune, 3rd floor mezzanine to 5th floor"],
+   ["Retail", "3-level boutique mall"],
+   ["Neighbor", "AC Hotels by Marriott"]
+  ],
+  "units": [
+   ["Studio Suite", "23.55 to 24.45 sqm", "From ₱8.99M", "₱50,000"],
+   ["Studio Deluxe", "28.20 to 31.94 sqm", "₱10.71M to ₱12.22M", "₱50,000"],
+   ["Patio Suite", "32 to 63.55 sqm", "₱12.22M to ₱23.79M", "₱50,000"],
+   ["1 Bedroom", "36 sqm", "₱13.75M", "₱50,000"],
+   ["1 Bedroom Deluxe", "47.55 to 52.2 sqm", "₱17.84M to ₱19.77M", "₱50,000"],
+   ["2 Bedroom", "60.6 sqm", "₱22.88M", "₱100,000"],
+   ["Sky Villa", "322.48 to 335.56 sqm", "₱121.2M to ₱126.1M", "₱200,000"]
+  ],
+  "note": "Prices from the developer’s December 2026 price list, including VAT and miscellaneous fees.",
+  "terms": ["15% over 60 months, 85% balance", "Step-up downpayment of 4%, 5% and 6%, 85% balance"],
+  "finishes": ["Digital lockset with facial recognition", "Smart switches and video intercom", "Smart toilet and rain shower", "Porcelain tiles, with laminate flooring in the bedrooms", "Rangehood, induction cooktop and food waste disposer", "Split-type aircon", "Built-in wardrobe", "Double-pane windows with built-in blinds"],
+  "new": {
+   "template": "north-grove",
+   "name": "BE Uptown Park",
+   "status": "Pre-Selling",
+   "type": "Condominium",
+   "developer": "BE Residences",
+   "price": "₱ 9.0M - ₱ 126.1M",
+   "address": "Juana Osmeña Street, Capitol Site, Cebu City, 6000",
+   "map": "BE Uptown Park, Juana Osmeña Street, Cebu City",
+   "title": "BE Uptown Park in Capitol Site, Cebu City | Property Palette",
+   "description": "BE Uptown Park is a pre-selling condominium on Juana Osmeña Street, Cebu City. See renders, unit plans, amenities and prices from ₱9.0M.",
+   "intro": "BE Uptown Park is a pre-selling residential development by BE Residences on Juana Osmeña Street, Capitol Site, in uptown Cebu City. It brings residences, a three-level boutique mall and AC Hotels by Marriott together in one address.",
+   "body": "Homes range from Studio Suites of about 24 square meters to one- and two-bedroom residences, Patio Suites with outdoor space on the 6th floor, and Sky Villas of more than 320 square meters. The Commune, the shared amenity levels, has the Splash and Ripple Cove pools, the Eco Garden, the Veranda lounge and the Uplift gym.",
+   "summary": "BE Uptown Park is a pre-selling condominium on Juana Osmeña Street in uptown Cebu City. It offers studios to two-bedroom homes, Patio Suites and Sky Villas, with a boutique mall and AC Hotels by Marriott in the same development.",
+   "features": ["Eco Garden", "Ripple Cove", "Splash Pool", "Wonder Patch", "Escalade", "Veranda Lounge", "Uplift Gym", "Boutique Mall", "AC Hotels by Marriott", "Digital Lockset", "Smart Switches", "", "", "", ""],
+   "landmarks": ["Century Plaza – 120 m", "Base Line – 130 m", "Mango Plaza – 200 m", "Raintree Mall – 260 m", "St. Theresa’s College – 300 m", "Velez Hospital – 350 m", "Robinsons Fuente – 400 m", "Sacred Heart – 500 m", "Cebu Doctors’ University Hospital – 530 m", "Chong Hua Hospital – 650 m"]
+  },
+  "photos": {
+   "hero": [1920, 980],
+   "g1": [1920, 1081],
+   "g2": [1600, 901],
+   "g3": [1600, 901],
+   "g4": [1600, 901],
+   "g5": [1600, 1232],
+   "g6": [1600, 901]
+  },
+  "galleries": [
+   {
+    "title": "Inside the units",
+    "kind": "units",
+    "items": [
+     ["units-1", "Studio Suite", 1600, 1232],
+     ["units-2", "One-bedroom bedroom", 1600, 901],
+     ["units-3", "One-bedroom living area", 1600, 1232],
+     ["units-4", "Two-bedroom living area", 1600, 901],
+     ["units-5", "Two-bedroom bedroom", 1600, 1232],
+     ["units-6", "Sky Villa exterior", 1600, 900],
+     ["units-7", "Sky Villa living area", 1600, 901],
+     ["units-8", "Sky Villa living and dining", 1600, 901]
+    ]
+   },
+   {
+    "title": "Amenities and surroundings",
+    "kind": "amenities",
+    "items": [
+     ["amenities-1", "Escalade", 1600, 901],
+     ["amenities-2", "Escalade seating", 1600, 901],
+     ["amenities-3", "Ripple Cove", 1600, 901],
+     ["amenities-4", "Veranda lounge", 1600, 901],
+     ["amenities-5", "Uplift gym", 1600, 901],
+     ["amenities-6", "Lifestyle Center arrival", 1600, 900],
+     ["amenities-7", "Lifestyle Center atrium", 1600, 900]
+    ]
+   },
+   {
+    "title": "Floor plans",
+    "kind": "plans",
+    "items": [
+     ["plans-1", "Studio Suite", 1500, 844],
+     ["plans-2", "Studio Deluxe", 1500, 844],
+     ["plans-3", "One-bedroom Deluxe", 1500, 844],
+     ["plans-4", "Two-bedroom", 1500, 844],
+     ["plans-5", "Patio Suite", 1500, 844],
+     ["plans-6", "6th floor", 1500, 844],
+     ["plans-7", "11th floor", 1500, 844],
+     ["plans-8", "Location map", 1500, 1258]
+    ]
+   }
+  ]
+ }
+}

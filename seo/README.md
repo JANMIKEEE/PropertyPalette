@@ -17,9 +17,9 @@ python3 seo/postprocess.py           # apply the fixes, regenerate sitemap.xml
 git add -A && git commit -m "Export from Framer + SEO post-processing"
 ```
 
-The script only edits `<head>` and adds one script before `</body>`. It never
-touches the Framer-rendered page (`<div id="main">`), so design, layout,
-content and animations stay exactly as exported. Running it twice changes
+The script edits `<head>`, adds one script before `</body>`, and applies the
+property details in `content-corrections.json` to the Framer-rendered page.
+Design, layout and animations stay exactly as exported. Running it twice changes
 nothing the second time.
 
 ## What it fixes
@@ -38,6 +38,36 @@ nothing the second time.
 To change a page's title or description, edit `page-overrides.json` (keyed by
 URL path) and rerun the script. Better still, set it in Framer's page or CMS
 SEO settings so the export already carries it.
+
+## Correcting property details
+
+`content-corrections.json` holds details that are wrong in Framer, keyed by the
+property's URL name. Each entry applies only while the export still shows the
+`from` value, so once the same change is made in Framer it does nothing and can
+be deleted. Because in-site navigation loads content from Framer's servers, a
+small script turns a visit to a corrected page into a normal page load.
+
+## Extra home page sections
+
+"Meet John and Hannah" and "Key Features" are not in Framer. They live in
+`assets/home/` (`sections.js` for the text, `sections.css` for the design) and
+are placed after Framer's section named `FEATURED`. If that section is renamed
+in Framer, update the name in `sections.js`. `HOME_SECTIONS` in
+`postprocess.py` turns them on or off; they are off until the design is approved.
+
+## Extra project page sections
+
+`projects.json` holds unit prices, payment terms, finishes, photos and floor
+plans for 16 projects, keyed by the property's URL name. `projects.py` turns
+each entry into sections on the property page, updates its price range, and
+replaces blurry gallery photos with the files in `assets/projects/<name>/`.
+Entries marked `new` (Mivela Garden Residences, BE Uptown Park) have no Framer
+page, so the script builds one for them. Every price note names the date of its
+price list: update both together. A project with `towers` (Costa Mira, North Grove)
+gets a card for each tower and a section per tower with its own units, terms,
+photos and floor plans.
+
+`PROJECT_PAGES` in `postprocess.py` turns all of this on or off.
 
 ## GA4 events added
 

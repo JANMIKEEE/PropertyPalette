@@ -10,8 +10,8 @@ export, from the repository root:
 
 It is idempotent: running it twice gives the same result.
 
-What it does, and only in <head> and just before </body> (never inside the
-Framer-rendered #main, so layout, design and animations are untouched):
+What it does, in <head> and just before </body> only, except step 8 (layout,
+design and animations are never touched):
 
   1. Removes the render-blocking script loaded from the Framer staging host
      (propertypaletteph.framer.wiki).
@@ -22,7 +22,10 @@ Framer-rendered #main, so layout, design and animations are untouched):
   4. Replaces generic or duplicated titles and meta descriptions:
      - pages listed in seo/page-overrides.json get those values;
      - blog articles get their own headline and opening paragraph.
-     Open Graph and Twitter tags are kept in step.
+     Open Graph and Twitter tags are kept in step. Property pages that lack
+     them get them, and share the property's own header photo when the export
+     has no image or only the site-wide one ("own_photo" in the overrides
+     forces this).
   5. Replaces the hand-made JSON-LD blocks with one accurate @graph per page:
      WebSite, RealEstateAgent, WebPage/CollectionPage, BreadcrumbList, and
      BlogPosting or ApartmentComplex/Residence where the page supports it.
@@ -30,7 +33,10 @@ Framer-rendered #main, so layout, design and animations are untouched):
   6. Removes the duplicate GA4 install (two configs = every page view counted
      twice) and keeps Framer's own GA4 snippet.
   7. Adds a small inquiry-tracking script (GA4 events, see seo/README.md).
-  8. Regenerates sitemap.xml from the indexable pages.
+  8. Applies seo/content-corrections.json: property details that are still wrong
+     in Framer. This is the one step that edits the rendered page. It changes
+     the page HTML and the data Framer hydrates from together, so both agree.
+  9. Regenerates sitemap.xml from the indexable pages.
 """
 import argparse
 import datetime
@@ -41,6 +47,9 @@ import os
 import re
 import sys
 from urllib.parse import quote
+
+sys.dont_write_bytecode = True
+import projects  # noqa: E402  (seo/projects.py)
 
 SITE = "https://propertypaletteph.com"
 GA_ID = "G-40NHKG1VW7"
@@ -74,6 +83,9 @@ GENERIC_DESC_PREFIXES = (
     "Welcome to Property Palette! We make finding",
     "Explore a wide portfolio of properties curated",
 )
+
+# Images every property page carries (logo, call-to-action banner, avatar).
+SHARED_IMAGES = ("wvc84aSiSOSeYunXUZsvlpSwqw", "zsrMrfA0nkI9fNoe9vM5cNO79Y", "N63z3wupOArmK7LSDZjOK9lk")
 
 START, END = "<!-- pp-seo:start -->", "<!-- pp-seo:end -->"
 TSTART, TEND = "<!-- pp-track:start -->", "<!-- pp-track:end -->"
@@ -136,7 +148,10 @@ def property_facts(s):
         intro = next((p for p in paras if len(p) > 120), "")
     locs = [k for k, x in enumerate(items) if x == "Location"]
     addr = items[locs[-1] + 1] if locs else ""
-    return {"status": status, "type": ptype, "name": name, "intro": intro, "address": addr}
+    # The first image that is not site furniture is the property's own header photo.
+    imgs = re.findall(r'<img\b[^>]*?\bsrc="(https://framerusercontent\.com/images/[^"?]+)', main_html(s))[:4]
+    photo = imgs[2] if len(imgs) > 2 and not any(x in imgs[2] for x in SHARED_IMAGES) else ""
+    return {"status": status, "type": ptype, "name": name, "intro": intro, "address": addr, "photo": photo}
 
 
 def parse_address(addr):
@@ -211,6 +226,13 @@ def set_meta(s, attr, key, value):
     return s
 
 
+def put_meta(s, attr, key, value):
+    """Like set_meta, but adds the tag before </head> when it is missing."""
+    if re.search(r'<meta %s="%s" content=' % (attr, re.escape(key)), s):
+        return set_meta(s, attr, key, value)
+    return s.replace("</head>", '<meta %s="%s" content="%s">\n</head>' % (attr, key, esc(value)), 1)
+
+
 def remove_extra_meta(s, attr, key):
     pat = r'\s*<meta %s="%s" content=\s*"[^"]*"\s*/?>' % (attr, re.escape(key))
     found = list(re.finditer(pat, s, re.S))
@@ -274,15 +296,145 @@ def breadcrumbs(url, trail):
                                 for i, (n, u) in enumerate(trail)]}
 
 
+# ------------------------------------------------------ content corrections
+
+FEATURE_FIELDS = ["lJ2tnvIug", "jtJBui2bF", "yUTb9gatC", "B6W3YFRl1", "QVmdeb9Oh", "y_Qv8iPyw", "a7TvtzAC5", "tTnJblFVa", "xGZmf3Zsh", "fUinNgTJP", "NROqrfhhj", "iggZL3QGg", "tClMb1Uxc", "zBdGy1FR6", "DDOztq9S2"]
+STATUS_FIELD, SLUG_FIELD = "wocF8Sapx", "UhEKaGAK1"
+STATUS_IDS = {"RFO": "fQectAuK8", "Pre-Selling": "TaJVb8zw2"}
+HANDOVER = re.compile(r'(<script type="framer/handover" id="__framer__handoverData">)(.*?)(</script>)', re.S)
+
+
+def _resolve(d, i):
+    """Value behind a field reference in Framer's flattened page data."""
+    v = d[i]
+    if isinstance(v, dict) and set(v) == {"type", "value"}:
+        v = d[v["value"]]
+    return v
+
+
+def _assign(d, record, field, value):
+    # Append instead of overwriting: other records may share the old entry.
+    d.append(value)
+    d.append({"type": d[record[field]]["type"], "value": len(d) - 1})
+    record[field] = len(d) - 1
+
+
+def _fix_record(d, record, c, full):
+    for field in list(record):
+        if field in FEATURE_FIELDS or not isinstance(record[field], int) or record[field] < 0:
+            continue
+        v = _resolve(d, record[field])
+        if isinstance(v, str):
+            new = v
+            for a, b in c.get("text", []):
+                if b not in new or not b:
+                    new = new.replace(a, b)
+            if new != v and isinstance(d[record[field]], dict):
+                _assign(d, record, field, new)
+    want = STATUS_IDS.get(c.get("status"))
+    if want and STATUS_FIELD in record and _resolve(d, record[STATUS_FIELD]) != want:
+        _assign(d, record, STATUS_FIELD, want)
+    if full and "features" in c:
+        now = [_resolve(d, record[k]) for k in FEATURE_FIELDS]
+        if now == c["features"]["from"]:
+            for k, v in zip(FEATURE_FIELDS, c["features"]["to"]):
+                _assign(d, record, k, v)
+
+
+def _fix_html(h, c):
+    for a, b in c.get("text", []):
+        a, b = html.escape(a, quote=False), html.escape(b, quote=False)
+        if b not in h or not b:
+            # Some exports keep the CMS's Windows line endings in the HTML.
+            h = h.replace(a, b).replace(a.replace("\n", "\r\n"), b)
+    return h
+
+
+def correct_content(s, path, corrections, project_data):
+    m = HANDOVER.search(s)
+    i = s.find('<div id="main"')
+    if not m or i < 0:
+        return s
+    d = json.loads(m.group(2))
+    before = json.dumps(d)
+    body = s[i:m.start()]
+    own = re.match(r"^/allproperties/([^/]+)/$", path)
+    c = corrections.get(own.group(1)) if own else None
+    if c:
+        record = next(x for x in d if isinstance(x, dict) and FEATURE_FIELDS[0] in x)
+        if "features" in c and [_resolve(d, record[k]) for k in FEATURE_FIELDS] == c["features"]["from"]:
+            for n, v in enumerate(c["features"]["to"], 1):
+                body = re.sub(r'(data-framer-name="PA%d" name="PA%d">.*?<p\b[^>]*>)[^<]*(</p>)' % (n, n),
+                              lambda k: k.group(1) + html.escape(v, quote=False) + k.group(2), body, count=1, flags=re.S)
+        if c.get("status"):
+            # The page's own badge sits before its title; related cards come later.
+            j = body.find("Let's take a tour")
+            other = [k for k in STATUS_IDS if k != c["status"]][0]
+            body = body[:j].replace(">%s</p>" % other, ">%s</p>" % c["status"]) + body[j:]
+        body = _fix_html(body, c)
+        _fix_record(d, record, c, True)
+    if own and own.group(1) in project_data:
+        record = next(x for x in d if isinstance(x, dict) and FEATURE_FIELDS[0] in x)
+        body = projects.swap_photos(body, d, record, own.group(1), project_data[own.group(1)], _resolve)
+    # Cards for corrected properties on listing pages.
+    for x in [x for x in d if isinstance(x, dict) and SLUG_FIELD in x]:
+        slug = _resolve(d, x[SLUG_FIELD])
+        if isinstance(slug, str) and slug in corrections:
+            _fix_record(d, x, corrections[slug], False)
+
+    def card(k):
+        cc = corrections.get(k.group(1))
+        if not cc:
+            return k.group(0)
+        t = _fix_html(k.group(0), cc)
+        if cc.get("status"):
+            for o in STATUS_IDS:
+                t = t.replace(">%s</p>" % o, ">%s</p>" % cc["status"])
+        return t
+    body = re.sub(r'<a\b[^>]*href="[^"]*?/([a-z0-9-]+)"[^>]*>.*?</a>', card, body, flags=re.S)
+    data = m.group(2) if json.dumps(d) == before else json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return s[:i] + body + m.group(1) + data + s[m.end(2):]
+
+
+# In-site navigation renders from Framer's servers, which still hold the old
+# values, so moving to a corrected page is turned into a normal page load.
+RELOAD_JS = """
+(function(){
+ var c=__PATHS__,push=history.pushState,go=false;
+ // Framer intercepts every navigation, reloads included; let ours through.
+ if(window.navigation&&navigation.addEventListener)navigation.addEventListener('navigate',function(e){if(go)e.stopImmediatePropagation();});
+ history.pushState=function(s,t,u){
+  var r=push.apply(this,arguments),p=location.pathname.replace(/\\/?$/,'/');
+  if(c.indexOf(p)>=0){go=true;location.reload();}
+  return r;
+ };
+})();
+""".strip()
+
+# Switch for the extra home page sections in assets/home/. Off until the design
+# is approved.
+HOME_SECTIONS = False
+
+# Switch for everything in projects.json: sharper photos, price changes, extra
+# sections and the pages for Mivela and BE Uptown Park. Off until approved.
+PROJECT_PAGES = True
+
+# Unused feature slots otherwise show as small empty pills.
+EMPTY_SLOT_CSS = '<style>[data-framer-name^="PA"][name^="PA"]:has(p:empty),[data-framer-name^="PA"][name^="PA"]:has(p>br:only-child){display:none}</style>'
+
+
 # ------------------------------------------------------------------ main
 
-def process(root, f, overrides, today):
+def process(root, f, overrides, today, corrections, project_data):
     path = page_path(root, f)
     s = open(f, encoding="utf-8", newline="").read()
     orig = s
     url = url_for(path) if path != "/404.html" else None
     indexable = path not in NOINDEX_PATHS
     info = {"path": path, "url": url, "indexable": indexable}
+
+    # 8. content corrections (first, so titles and structured data see them)
+    s = correct_content(s, path, corrections, project_data)
 
     # 1. staging-host script
     s = re.sub(r"<script type='text/javascript' src='https://propertypaletteph\.framer\.wiki/[^']*'></script>", "", s)
@@ -338,6 +490,17 @@ def process(root, f, overrides, today):
                            ("property", "og:description", desc), ("name", "twitter:description", desc)):
         head = set_meta(head, attr, key, val)
     image = get_meta(head, "property", "og:image")
+    if kind == "property":
+        # Missing or site-wide sharing image: use the property's own photo.
+        if not image or "framerusercontent.com/assets/" in image or ov.get("own_photo"):
+            image = facts.get("photo") or image
+        for attr, key, val in (("property", "og:type", "website"), ("property", "og:title", title),
+                               ("property", "og:description", desc), ("name", "twitter:card", "summary_large_image"),
+                               ("name", "twitter:title", title), ("name", "twitter:description", desc)):
+            head = put_meta(head, attr, key, val)
+        if image:
+            head = put_meta(head, "property", "og:image", image)
+            head = put_meta(head, "name", "twitter:image", image)
     if kind == "article":
         if facts.get("image") and (not image or "framerusercontent.com/assets/" in image):
             image = facts["image"]
@@ -422,6 +585,13 @@ def process(root, f, overrides, today):
             "o": SITE, "p": url[len(SITE):], "t": title, "d": desc,
             "ni": sorted(NOINDEX_PATHS)}, ensure_ascii=False).replace("</", "<\\/"))
         block.append("<script>" + guard + "</script>")
+    block.append("<script>" + RELOAD_JS.replace("__PATHS__", json.dumps(corrections["_paths"])) + "</script>")
+    if kind == "property":
+        block.append(EMPTY_SLOT_CSS)
+    # Extra home page sections; on every page because in-site navigation to the
+    # home page does not load a new document.
+    if HOME_SECTIONS:
+        block.append('<script defer src="/assets/home/sections.js"></script>')
     block.append(jsonld(graph))
     block.append(END)
     t2 = re.search(r"</title>", head)
@@ -433,7 +603,9 @@ def process(root, f, overrides, today):
     if info.get("property_name"):
         page_info["property"] = info["property_name"]
     tracker = TRACKING_JS.replace("__PAGE__", json.dumps(page_info, ensure_ascii=False).replace("</", "<\\/"))
-    snippet = TSTART + "\n<script>" + tracker + "</script>\n" + TEND + "\n</body>"
+    slug = path.strip("/").split("/")[-1]
+    extra = projects.snippet(slug, project_data[slug], facts.get("name") or title) if kind == "property" and slug in project_data else ""
+    snippet = TSTART + "\n" + extra + "<script>" + tracker + "</script>\n" + TEND + "\n</body>"
     b = rest.rfind("</body>")
     if b >= 0:
         rest = rest[:b] + snippet + rest[b + len("</body>"):]
@@ -572,16 +744,31 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap.add_argument("--projects", action="store_true", help="apply projects.json even while PROJECT_PAGES is off (for previews)")
     args = ap.parse_args()
     root = args.root
     overrides = json.load(open(os.path.join(root, "seo", "page-overrides.json"), encoding="utf-8"))
+    corrections = json.load(open(os.path.join(root, "seo", "content-corrections.json"), encoding="utf-8"))
+    corrections.pop("_comment", None)
+    corrections["_paths"] = ["/allproperties/%s/" % k for k in sorted(corrections)] + [
+        "/location/ncr/", "/property-type/condominium/", "/property-type/highendproperties/"]
     today = datetime.date.today().isoformat()
+    project_data = projects.load(root) if PROJECT_PAGES or args.projects else {}
+    projects.add_prices(corrections, project_data)
+    corrections["_paths"] = sorted(set(corrections["_paths"]) | {"/allproperties/%s/" % k for k in project_data})
+    if not args.check:
+        for slug, p in project_data.items():
+            if "new" in p:
+                d = os.path.join(root, "allproperties", slug)
+                os.makedirs(d, exist_ok=True)
+                page = projects.build_page(root, slug, p, HANDOVER, FEATURE_FIELDS, _resolve)
+                open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="").write(page)
     files = sorted(glob.glob(os.path.join(root, "**", "index.html"), recursive=True))
     files = [f for f in files if "/assets/" not in f.replace(os.sep, "/") and "/.git/" not in f]
     files.append(os.path.join(root, "404.html"))
     infos, changed = [], 0
     for f in files:
-        new, info = process(root, f, overrides, today)
+        new, info = process(root, f, overrides, today, corrections, project_data)
         infos.append(info)
         if info["changed"]:
             changed += 1

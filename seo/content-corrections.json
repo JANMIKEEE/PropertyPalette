@@ -1,0 +1,390 @@
+{
+ "_comment": "Corrections to property content that is still wrong in Framer. seo/postprocess.py applies each one only while the exported page still shows the 'from' value, so once the same change is made in Framer the entry does nothing and can be deleted. 'text' edits any field, 'features' is the 15-slot list, 'status' is the badge.",
+ "100-west-makati": {
+  "text": [
+   [
+    "Alabang, Muntinlupa City, 1781",
+    "Pio del Pilar, Makati City, 1200"
+   ]
+  ]
+ },
+ "1001-parkway-residences": {
+  "text": [
+   [
+    "Pio del Pilar, Makati City, 1200",
+    "Filinvest City, Alabang, Muntinlupa City, 1781"
+   ]
+  ]
+ },
+ "sea-residences": {
+  "text": [
+   [
+    "Central Business Park 1-A, Pasay City, 1300",
+    "Sunrise Drive corner Pearl Road, Mall of Asia Complex, Pasay City, 1300"
+   ],
+   [
+    "1. SM Mall of Asia – 500 meters\n2. SM Mall of Asia Bus Stop –  427 meters \n3. City of Dreams Manila –  1.5 kilometers\n4. Solaire Resort & Casino –  2 kilometers\n5. Mall of Asia Arena –  1 kilometer\n6. SMX Convention Center –  1 kilometer\n7. Embassy of Japan –  1 kilometer ",
+    "1. SM Mall of Asia – within the same complex\n2. Mall of Asia Arena – within the same complex\n3. SMX Convention Center – within the same complex\n4. Ayala Malls Manila Bay – nearby\n5. Solaire Resort – nearby\n6. NAIA Terminal 1 – about 10 minutes by car"
+   ]
+  ],
+  "features": {
+   "from": [
+    "Adult Pool",
+    "Kiddie Pool",
+    "Pool Lounge",
+    "Cabana",
+    "Al Fresco Lounge",
+    "Chillscape Lounge",
+    "Multi-Function Areas",
+    "Zen Park",
+    "Children's Play Area",
+    "Function Rooms",
+    "Lounge Areas",
+    "24-Hour Security",
+    "Retail Shops",
+    "Fitness Center",
+    "Jogging Path"
+   ],
+   "to": [
+    "Adult Lap Pools",
+    "Kiddie Pool",
+    "Toddler Wading Pool",
+    "Pool Deck",
+    "Wet Play Area",
+    "Dry Play Area",
+    "Children's Playground",
+    "Landscaped Gardens",
+    "Open Recreational Areas",
+    "Multi-Purpose Function Rooms",
+    "Lounge in Each Lobby",
+    "Fitness Gym",
+    "Jogging Paths",
+    "Ground-Floor Retail",
+    "24-Hour Security"
+   ]
+  }
+ },
+ "avida-towers-verge": {
+  "features": {
+   "from": [
+    "Four High-Speed Elevators",
+    "Emergency Power Supply",
+    "24/7 CCTV Surveillance",
+    "Fire Protection and Alarm Systems",
+    "Lobby Mailbox Room",
+    "RFID Access Systems",
+    "Pre-wired Units",
+    "Water-Efficient Fixtures",
+    "Sensor-Controlled Lighting",
+    "LED Lighting",
+    "Low Solar Heat Gain Windows",
+    "Laundry Room",
+    "Function Room",
+    "Fitness Center",
+    "Landscaped Gardens"
+   ],
+   "to": [
+    "Clubhouse",
+    "Adult Swimming Pool",
+    "Children's Swimming Pool",
+    "Indoor Gym",
+    "Children's Play Area",
+    "Landscaped Areas",
+    "Elevators",
+    "Alarm System",
+    "Security",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "taft-east-gate": {
+  "text": [
+   [
+    "1. Mango Square Mall – 200 m\n2. St. Theresa’s College – 250 m\n3. Redemptorist Church – 300 m\n4. Robinsons Fuente (Robinsons Galleria Cebu) – 450 m\n5. Perpetual Succour Hospital – 1 km\n6. Cebu Doctors’ Hospital – 1 km\n7. Chong Hua Hospital – 1 km\n8. Fuente Osmeña Circle – 1.5 km\n9. Ayala Center Cebu – 3 km\n10. Cebu Business Park – 3 km\n11. SM City Cebu – 4 km",
+    "1. Cebu Business Park – 630 m\n2. Ayala Center Cebu – 650 m\n3. Landers Superstore Cebu – nearby\n4. Robinsons Galleria Cebu – nearby\n5. Mactan-Cebu International Airport – 7.6 km"
+   ]
+  ],
+  "features": {
+   "from": [
+    "Swimming Pool",
+    "Fitness Center / Gym",
+    "Landscaped Open Spaces",
+    "Multipurpose / Function Hall",
+    "Children’s Playground",
+    "24/7 Security and CCTV Monitoring",
+    "Elevator Access",
+    "Resident Parking Spaces",
+    "Retail Shops at Ground Level",
+    "Wi-Fi Enabled Common Areas",
+    "Jogging / Walking Paths",
+    "Modern Condo Unit Layouts and Finishes",
+    "Garbage Collection / Waste Management",
+    "Central Location along Mango Avenue",
+    "Easy Access to Schools, Hospitals, Malls, and Entertainment Hubs"
+   ],
+   "to": [
+    "Swimming Pool",
+    "Fitness Center / Gym",
+    "Landscaped Open Spaces",
+    "Multipurpose / Function Hall",
+    "Children’s Playground",
+    "24/7 Security and CCTV Monitoring",
+    "Elevator Access",
+    "Resident Parking Spaces",
+    "Retail Shops at Ground Level",
+    "Wi-Fi Enabled Common Areas",
+    "Jogging / Walking Paths",
+    "Modern Condo Unit Layouts and Finishes",
+    "Garbage Collection / Waste Management",
+    "Beside Cebu Business Park",
+    "Easy Access to Schools, Hospitals, Malls, and Entertainment Hubs"
+   ]
+  }
+ },
+ "amaia-skies-cubao": {
+  "text": [
+   [
+    "1. Trinoma Mall – approximately 500 meters\n2. Quezon Avenue MRT Station – approximately 400 meters\n3. Philippine Science High School – approximately 500 meters\n4. SM North EDSA – approximately 1.3 kilometers\n5. University of the Philippines Diliman – approximately 3 kilometers\n6. Ateneo de Manila University – approximately 8 kilometers\n7. Veteran’s Memorial Medical Center – approximately 1.7 kilometers",
+    "1. MRT Cubao Station – 490 m\n2. Smart Araneta Coliseum – 650 m\n3. Gateway Mall – 720 m\n4. LRT-2 Cubao Station – 810 m\n5. St. Luke's Medical Center Quezon City – 3.3 km"
+   ]
+  ]
+ },
+ "the-orabella": {
+  "status": "RFO"
+ },
+ "balai-mandaue-central": {
+  "text": [
+   [
+    "A.S. Fortuna Street, Bakilid, Mandaue City, Cebu, 6014",
+    "A.S. Fortuna Street, Banilad, Mandaue City, Cebu, 6014"
+   ]
+  ]
+ },
+ "minglanilla-highlands": {
+  "text": [
+   [
+    "Pakigne, Minglanilla, Cebu, 6046",
+    "Tubod, Minglanilla, Cebu, 6046"
+   ]
+  ]
+ },
+ "mantawi-residences": {
+  "text": [
+   [
+    "Labogon, Mandaue City, 6014",
+    "Ouano Avenue, Subangdaku, Mandaue City, 6014"
+   ]
+  ]
+ },
+ "ovialand-seriya": {
+  "text": [
+   [
+    "Pulilan Exit (NLEX) - 44 minutes",
+    "Pulilan Exit (NLEX) – 10 minutes"
+   ]
+  ]
+ },
+ "be-u-talamban": {
+  "text": [
+   [
+    "University of San Carlos Talamban - 0.5 km",
+    "University of San Carlos Talamban - 300 m"
+   ]
+  ]
+ },
+ "amoa": {
+  "text": [
+   [
+    "1. Gaisano Grand Mall Danao – 9 km (Danao City)\n2. Robinsons Place Liloan – 7 km (Liloan)\n3. Gaisano Grand Liloan – 8 km (Liloan)\n4. Carcar Public Market – 18 km (Carcar City)\n5. Tayud Public Market – 12 km (Liloan)\n6. Mactan Doctors’ Hospital – 23 km (Mactan)\n7. SM Consolacion – 16 km (Consolacion)",
+    "1. Gaisano Grand Mall Danao – 9 km (Danao City)\n2. Robinsons Place Liloan – 7 km (Liloan)\n3. Gaisano Grand Liloan – 8 km (Liloan)\n4. Tayud Public Market – 12 km (Liloan)\n5. Mactan Doctors’ Hospital – 23 km (Mactan)\n6. SM Consolacion – 16 km (Consolacion)"
+   ]
+  ]
+ },
+ "intalio-flats": {
+  "text": [
+   [
+    " Exact tower specifications and the current completion schedule should be confirmed with the developer before publication.",
+    ""
+   ]
+  ]
+ },
+ "alto-ranudo": {
+  "text": [
+   [
+    "premium suniversities",
+    "premium universities"
+   ]
+  ]
+ },
+ "cebu-exchange": {
+  "features": {
+   "from": [
+    "Sky Park",
+    "Indoor Multi-Purpose Court",
+    "Social Hall",
+    "Function Rooms",
+    "Boardroom",
+    "Retail Area",
+    "Well-Appointed Lobby",
+    "High-Speed Elevators",
+    "Driver’s Lounge",
+    "Family Loung",
+    "Dual Signature Lobbies",
+    "Landscaped Decks",
+    "Penthouse Deck",
+    "Terrace Garden",
+    "24/7 Security & CCTV Surveillance"
+   ],
+   "to": [
+    "Sky Park",
+    "Indoor Multi-Purpose Court",
+    "Social Hall",
+    "Function Rooms",
+    "Boardroom",
+    "Retail Area",
+    "Well-Appointed Lobby",
+    "High-Speed Elevators",
+    "Driver’s Lounge",
+    "Family Lounge",
+    "Dual Signature Lobbies",
+    "Landscaped Decks",
+    "Penthouse Deck",
+    "Terrace Garden",
+    "24/7 Security & CCTV Surveillance"
+   ]
+  }
+ },
+ "costa-mira-beachtown-mactan": {
+  "features": {
+   "from": [
+    "Beachfront Access",
+    "Adult & Kiddie Pools",
+    "Jacuzzi",
+    "Sky Gardens",
+    "Tropical Garden",
+    "Grand Event / Stepped Law",
+    "Function Lawn",
+    "Cabanas",
+    "Pool Bar",
+    "Fitness Gym",
+    "Tennis Court",
+    "Al Fresco Dining",
+    "3rd Floor Amenity Deck",
+    "Retail Building",
+    "Dedicated Lobby and Reception"
+   ],
+   "to": [
+    "Beachfront Access",
+    "Adult & Kiddie Pools",
+    "Jacuzzi",
+    "Sky Gardens",
+    "Tropical Garden",
+    "Grand Event / Stepped Lawn",
+    "Function Lawn",
+    "Cabanas",
+    "Pool Bar",
+    "Fitness Gym",
+    "Tennis Court",
+    "Al Fresco Dining",
+    "3rd Floor Amenity Deck",
+    "Retail Building",
+    "Dedicated Lobby and Reception"
+   ]
+  },
+  "text": [
+   [
+    "Brgy. Subabasbas",
+    "Brgy. Suba-Basbas"
+   ]
+  ]
+ },
+ "the-rise-at-monterrazas": {
+  "features": {
+   "from": [
+    "Rainwater Irrigation & Catchment System",
+    "EV Charging Provisions in Parking",
+    "Pool Bar Lounge",
+    "Adult & Kiddie Pools",
+    "Fully Equipped Gym",
+    "Landscaped Terraces",
+    "Lobby Lounge & Concierge",
+    "Boardrooms / Meeting Rooms",
+    "Driver’s Lounge",
+    "Sauna with Showe",
+    "Solar-Supplemented Amenities",
+    "Function Hall",
+    "Carwash Bay ",
+    "24/7 Security",
+    "CCTV & 100% Backup Power"
+   ],
+   "to": [
+    "Rainwater Irrigation & Catchment System",
+    "EV Charging Provisions in Parking",
+    "Pool Bar Lounge",
+    "Adult & Kiddie Pools",
+    "Fully Equipped Gym",
+    "Landscaped Terraces",
+    "Lobby Lounge & Concierge",
+    "Boardrooms / Meeting Rooms",
+    "Driver’s Lounge",
+    "Sauna with Shower",
+    "Solar-Supplemented Amenities",
+    "Function Hall",
+    "Carwash Bay ",
+    "24/7 Security",
+    "CCTV & 100% Backup Power"
+   ]
+  }
+ },
+ "arcenas-highland-residences": {
+  "text": [
+   [
+    "Banawa, Cebu CIty, 6000",
+    "Banawa, Cebu City, 6000"
+   ]
+  ]
+ },
+ "mandani-bay-residential": {
+  "features": {
+   "from": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "to": [
+    "Lap Pool",
+    "Kids' Pool",
+    "Fitness Gym",
+    "Clubhouse",
+    "Function Room",
+    "Reading Nook",
+    "Kids' Play Room",
+    "Karaoke Rooms",
+    "Game Hall",
+    "Outdoor Reading Garden",
+    "Yoga Deck",
+    "Barbecue Pit",
+    "300-Meter Green Promenade",
+    "Waterfront Boardwalk",
+    "Retail Spaces"
+   ]
+  }
+ }
+}
