@@ -9,7 +9,7 @@
 
   /* menu */
   var nav = d.querySelector('.nav'), menu = nav && nav.querySelector('nav'), burger = nav && nav.querySelector('.nav-toggle');
-  var wide = w.matchMedia('(min-width:1100px)'), home = d.body.dataset.page === 'home', last = 0;
+  var wide = w.matchMedia('(min-width:1100px)'), home = d.body.dataset.page === 'home';
   function subs(keep) {
     all('.nav-sub', nav).forEach(function (s) {
       var on = s === keep;
@@ -43,8 +43,6 @@
     var onScroll = function () {
       var y = w.scrollY;
       nav.classList.toggle('small', y > 60);
-      nav.classList.toggle('away', !home && y > 300 && y > last && !nav.contains(d.activeElement));
-      last = y;
       grow(y);
     };
     w.addEventListener('scroll', onScroll, { passive: true });
