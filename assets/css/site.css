@@ -19,7 +19,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .nav .nav-man button,.nav .nav-man a{font-family:Manrope,"Manrope Placeholder",Arial,sans-serif}
 .nav a:hover,.nav li>button:hover,.nav .open>button{color:#fff952}
 .nav li>button svg{width:15px;height:15px;transition:transform .2s}.nav .open>button svg{transform:rotate(180deg)}
-.nav-sub{position:relative}.nav-sub+.nav-sub{margin-left:0}
+.nav-sub{position:relative}.nav-sub>button{position:relative;z-index:1;touch-action:manipulation}.nav-sub+.nav-sub{margin-left:0}
 .nav-sub>ul{position:absolute;top:calc(100% + 40px);left:0;width:max-content;min-width:212px;padding:20px!important;border-radius:10px;background:#141c36;box-shadow:0 12px 30px rgba(0,0,0,.18);visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 .nav.small .nav-sub>ul{top:calc(100% + 24px)}
 .nav-sub>ul:before{content:"";position:absolute;inset:-46px 0 100%}
@@ -31,15 +31,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .nav-sub:not(.nav-man) ul a{color:#fffdd1}.nav-sub ul a:hover{color:#fff952!important}
 .nav-sub small{display:block;margin-top:4px;color:#fff;font-size:12px;line-height:14px}
 .nav-toggle{display:none;margin:-10px -10px -10px 0;padding:10px;border:0;background:none;color:#fbfafe;cursor:pointer}.nav-toggle svg{display:block;width:30px;height:30px}.nav-toggle svg+svg,.nav-toggle[aria-expanded=true] svg{display:none}.nav-toggle[aria-expanded=true] svg+svg{display:block}
+@media(max-width:1239.98px){.nav{padding:0 30px}.nav nav>ul{gap:19px}}
 @media(max-width:1439.98px){.nav{height:80px}.nav-sub>ul{top:calc(100% + 24px)}}
 @media(max-width:1099.98px){
 .nav,.nav.small{height:91px;padding:0 20px;background:rgba(0,11,94,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
 .nav-logo img{width:130px;height:41px}.nav-toggle{display:block}
-.nav nav{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 91px);max-height:calc(100dvh - 91px);overflow:auto;padding:20px 20px 28px;background:rgba(0,11,94,.97);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.nav nav{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 91px);max-height:calc(100dvh - 91px);overflow:auto;overscroll-behavior:contain;padding:20px 20px 28px;background:rgba(0,11,94,.97);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
 .nav.menu{background:#000b5e}.nav.menu nav{visibility:visible;opacity:1}
 .nav nav>ul{display:block}.nav nav>ul>li>a,.nav li>button{min-height:44px;width:100%}
 .nav-sub>ul,.nav.small .nav-sub>ul{position:static;display:none;width:auto!important;margin:2px 0 10px!important;padding:14px 16px!important;opacity:1;transform:none;visibility:inherit;box-shadow:none}.nav-sub>ul:before{content:none}
-.nav-sub.open>ul{display:block}.nav-sub li+li,.nav-sub:not(.nav-man) li+li{margin-top:6px}.nav-sub ul a{min-height:40px}}
+.nav .nav-sub.open>ul{display:block}.nav-sub li+li,.nav-sub:not(.nav-man) li+li{margin-top:6px}.nav-sub ul a{min-height:40px}}
 .nav-space{flex:none;order:0;width:100%;height:0}
 @media(max-width:1099.98px){.nav-space{height:91px}}
 /* contact buttons */
