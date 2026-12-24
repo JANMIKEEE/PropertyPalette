@@ -232,14 +232,14 @@
     return list || [];
   }
   function call(url, options, tries) {
-    var stop = w.AbortController && new AbortController(), timer = setTimeout(function () { if (stop) stop.abort(); }, 30000);
+    var began = Date.now(), stop = w.AbortController && new AbortController(), timer = setTimeout(function () { if (stop) stop.abort(); }, 30000);
     options.method = 'POST'; options.keepalive = true; options.signal = stop ? stop.signal : undefined;
     return fetch(url, options)
       .then(function (r) { return r.json(); })
       .then(function (r) { clearTimeout(timer); if (!r || !(r.ok || String(r.success) === 'true')) throw Error((r && (r.error || r.message)) || 'not saved'); })
       .catch(function (err) {
         clearTimeout(timer);
-        if (tries < 2 || err.message === 'missing_contact') throw err;
+        if (tries < 2 || err.message === 'missing_contact' || (url === MAIL_URL && Date.now() - began > 4000)) throw err;
         return new Promise(function (go) { setTimeout(go, 1500); }).then(function () { return call(url, options, tries - 1); });
       });
   }
@@ -255,7 +255,11 @@
     return { headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, referrerPolicy: 'origin', body: JSON.stringify(out) };
   }
   var WAYS = {
-    mail: function (body, tries) { return call(MAIL_URL, mail(body), tries); },
+    // FormSubmit often delivers the email but answers late or not at all. A request that is still open after
+    // 6 seconds without an error counts as sent: asking again would email the same inquiry twice.
+    mail: function (body, tries) {
+      return Promise.race([call(MAIL_URL, mail(body), tries), new Promise(function (sent) { setTimeout(sent, 6000); })]);
+    },
     sheet: function (body, tries) { return call(FORM_URL, { body: new URLSearchParams(body) }, tries); }
   };
   // Sends an inquiry each way that is still open. Works when at least one way has worked. The others get 8 more seconds,
@@ -305,6 +309,8 @@
     note.className = 'form-note'; note.setAttribute('role', 'status'); note.hidden = true;
     f.appendChild(note);
     var say = function (html) { note.hidden = false; note.innerHTML = html; };
+    // coming back with the Back button: the form is ready to use again
+    w.addEventListener('pageshow', function (e) { if (e.persisted) { f.querySelector('[type=submit]').disabled = false; note.hidden = true; ref = null; } });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var b = f.querySelector('[type=submit]');
