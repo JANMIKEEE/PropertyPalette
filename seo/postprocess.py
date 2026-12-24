@@ -405,6 +405,10 @@ RELOAD_JS = """
 })();
 """.strip()
 
+# Switch for the extra home page sections in assets/home/. Off until the design
+# is approved.
+HOME_SECTIONS = False
+
 # Unused feature slots otherwise show as small empty pills.
 EMPTY_SLOT_CSS = '<style>[data-framer-name^="PA"][name^="PA"]:has(p:empty),[data-framer-name^="PA"][name^="PA"]:has(p>br:only-child){display:none}</style>'
 
@@ -576,7 +580,8 @@ def process(root, f, overrides, today, corrections):
         block.append(EMPTY_SLOT_CSS)
     # Extra home page sections; on every page because in-site navigation to the
     # home page does not load a new document.
-    block.append('<script defer src="/assets/home/sections.js"></script>')
+    if HOME_SECTIONS:
+        block.append('<script defer src="/assets/home/sections.js"></script>')
     block.append(jsonld(graph))
     block.append(END)
     t2 = re.search(r"</title>", head)

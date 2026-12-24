@@ -52,8 +52,8 @@ small script turns a visit to a corrected page into a normal page load.
 "Meet John and Hannah" and "Key Features" are not in Framer. They live in
 `assets/home/` (`sections.js` for the text, `sections.css` for the design) and
 are placed after Framer's section named `FEATURED`. If that section is renamed
-in Framer, update the name in `sections.js`. To remove the sections, delete the
-script line that `postprocess.py` adds.
+in Framer, update the name in `sections.js`. `HOME_SECTIONS` in
+`postprocess.py` turns them on or off; they are off until the design is approved.
 
 ## GA4 events added
 
