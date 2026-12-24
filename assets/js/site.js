@@ -189,7 +189,7 @@
   if (talk) talk.addEventListener('click', function () {
     var open = ways.style.display === 'flex';
     ways.style.display = open ? 'none' : 'flex';
-    talk.textContent = open ? 'Message Us' : 'Close';
+    talk.lastElementChild.textContent = open ? 'Message Us' : 'Close';
     talk.setAttribute('aria-expanded', !open);
   });
   if (pop) {
