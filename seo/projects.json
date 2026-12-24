@@ -125,7 +125,7 @@
     "terms": ["Spot cash with 8% discount", "2% spot downpayment, 8% over 59 months, 90% bank financing"],
     "features": ["Adult and kiddie pools with pool deck", "Multi-purpose roof deck", "Fitness gym and function rooms", "Cabanas, tropical garden and chapel"],
     "finishes": ["Wood-like homogeneous plank tiles", "Anti-slip tiles on the balcony and in the toilet and bath", "Kitchen base cabinet with countertop and fixtures", "Split-type aircon: 1 for studio, 2 for 1 bedroom, 3 for 2 bedroom", "Fire detection and suppression system", "Provision for shower heater, kitchen exhaust and internet"],
-    "cover": ["t3-cover", 847, 651],
+    "cover": ["t3-cover", 477, 550],
     "galleries": [
      {
       "title": "Inside the units",
@@ -147,7 +147,8 @@
        ["t3-amenities-2", "Lobby", 1540, 867],
        ["t3-amenities-3", "Multi-purpose roof deck", 1540, 867],
        ["t3-amenities-4", "Roof deck by the sea", 1540, 867],
-       ["t3-amenities-5", "Roof deck lounge", 1540, 867]
+       ["t3-amenities-5", "Roof deck lounge", 1540, 867],
+       ["t3-amenities-6", "Fitness gym", 1600, 900]
       ]
      },
      {
@@ -200,7 +201,7 @@
     "terms": ["Spot cash with 8% discount", "2% spot downpayment, 10% over 59 months, 88% bank financing"],
     "features": ["Sky deck, sky lounge and function room", "Fitness gym and yoga studio", "Game room, theater room and kids’ playroom", "Main lobby with 24-hour concierge"],
     "finishes": ["Wood-like homogeneous tile flooring", "Anti-slip tiles on the balcony and in the toilet and bath", "Kitchen base and upper cabinets with countertop", "Rangehood and kitchen fixtures", "Shower glass partition", "Split-type aircon", "Fire detection and suppression system", "Provision for shower heater and internet"],
-    "cover": ["t4-cover", 1100, 1051],
+    "cover": ["t4-cover", 485, 538],
     "galleries": [
      {
       "title": "Inside the units",
@@ -254,7 +255,13 @@
     ]
    }
   ],
-  "photos": {},
+  "photos": {
+   "g2": [1600, 900],
+   "g3": [1540, 867],
+   "g4": [1600, 900],
+   "g5": [1540, 867],
+   "g6": [1540, 867]
+  },
   "galleries": [
    {
     "title": "Amenities and surroundings",
@@ -263,17 +270,7 @@
      ["amenities-1", "Main entrance", 1600, 900],
      ["amenities-2", "Ground-level pool", 1600, 900],
      ["amenities-3", "Chapel", 1600, 900],
-     ["amenities-4", "Function room", 1600, 900],
-     ["amenities-5", "Fitness gym", 1600, 900]
-    ]
-   },
-   {
-    "title": "Construction update, Towers 1 and 2, December 2025",
-    "kind": "progress",
-    "items": [
-     ["progress-1", "View from the sea", 1011, 597],
-     ["progress-2", "Tower progress", 1011, 597],
-     ["progress-3", "Tower progress", 1011, 597]
+     ["amenities-4", "Function room", 1600, 900]
     ]
    }
   ]
