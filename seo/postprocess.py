@@ -417,7 +417,7 @@ HOME_SECTIONS = False
 
 # Switch for everything in projects.json: sharper photos, price changes, extra
 # sections and the pages for Mivela and BE Uptown Park. Off until approved.
-PROJECT_PAGES = False
+PROJECT_PAGES = True
 
 # Unused feature slots otherwise show as small empty pills.
 EMPTY_SLOT_CSS = '<style>[data-framer-name^="PA"][name^="PA"]:has(p:empty),[data-framer-name^="PA"][name^="PA"]:has(p>br:only-child){display:none}</style>'

@@ -67,9 +67,7 @@ price list: update both together. A project with `towers` (Costa Mira, North Gro
 gets a card for each tower and a section per tower with its own units, terms,
 photos and floor plans.
 
-`PROJECT_PAGES` in `postprocess.py` turns all of this on or off; it is off until
-the design is approved. `python3 seo/postprocess.py --projects` applies it once
-while it is off. That rewrites the pages, so run it on a copy.
+`PROJECT_PAGES` in `postprocess.py` turns all of this on or off.
 
 ## GA4 events added
 
