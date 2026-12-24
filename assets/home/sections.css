@@ -75,3 +75,17 @@
 .pp-grid figure{order:-1;aspect-ratio:1/1}
 .pp-card{padding:20px;gap:16px}
 }
+
+.pp-loc{background:#ededed;padding:80px 20px;text-align:center}
+.pp-loc-tag{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#333}
+.pp-loc h2{margin-top:10px;font-size:36px;line-height:1.2;letter-spacing:-.03em}
+.pp-places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left}
+.pp-home .pp-place{position:relative;display:block;aspect-ratio:.77;overflow:hidden;border-radius:22px;color:#fff}
+.pp-place img{transition:transform .5s ease}
+.pp-place-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;padding:26px;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.82))}
+.pp-place strong{font-size:28px;line-height:1.1;font-weight:500;letter-spacing:-.03em;color:#fff952}
+.pp-place-btn{padding:9px 14px;border:2px solid #fbfafe;border-radius:10px;font-size:14px;line-height:1.3;transition:background-color .2s ease,color .2s ease}
+@media (hover:hover){.pp-place:hover img{transform:scale(1.05)}.pp-place:hover .pp-place-btn{background:#fff;color:#111}}
+@media (max-width:1099.98px){.pp-loc{padding:64px 20px}.pp-places{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px}.pp-home .pp-place{aspect-ratio:1.15}}
+@media (max-width:809.98px){.pp-loc{padding:50px 20px}.pp-loc h2{font-size:26px}.pp-home .pp-place{aspect-ratio:.77;border-radius:18px}.pp-place-in{padding:14px;gap:10px}.pp-place strong{font-size:22px}.pp-place-btn{padding:8px 11px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.pp-place img{transition:none}}
