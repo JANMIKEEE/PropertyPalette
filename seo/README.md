@@ -69,6 +69,13 @@ photos and floor plans.
 
 `PROJECT_PAGES` in `postprocess.py` turns all of this on or off.
 
+## Cards and search for projects that are not in Framer
+
+`assets/projects/listings.js` adds Mivela Garden Residences and BE Uptown Park to
+the home page, All Properties, Condominium and Cebu lists, and to the site
+search. It copies a card Framer has drawn. When a project is added in Framer
+itself, remove it from this file or it shows twice.
+
 ## GA4 events added
 
 | Event | Fires when | Useful parameters |
