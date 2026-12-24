@@ -55,6 +55,20 @@ are placed after Framer's section named `FEATURED`. If that section is renamed
 in Framer, update the name in `sections.js`. `HOME_SECTIONS` in
 `postprocess.py` turns them on or off; they are off until the design is approved.
 
+## Extra project page sections
+
+`projects.json` holds unit prices, payment terms, finishes, photos and floor
+plans for 16 projects, keyed by the property's URL name. `projects.py` turns
+each entry into sections on the property page, updates its price range, and
+replaces blurry gallery photos with the files in `assets/projects/<name>/`.
+Entries marked `new` (Mivela Garden Residences, BE Uptown Park) have no Framer
+page, so the script builds one for them. Every price note names the date of its
+price list: update both together.
+
+`PROJECT_PAGES` in `postprocess.py` turns all of this on or off; it is off until
+the design is approved. `python3 seo/postprocess.py --projects` applies it once
+while it is off. That rewrites the pages, so run it on a copy.
+
 ## GA4 events added
 
 | Event | Fires when | Useful parameters |

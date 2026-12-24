@@ -48,6 +48,9 @@ import re
 import sys
 from urllib.parse import quote
 
+sys.dont_write_bytecode = True
+import projects  # noqa: E402  (seo/projects.py)
+
 SITE = "https://propertypaletteph.com"
 GA_ID = "G-40NHKG1VW7"
 ORG_ID = SITE + "/#organization"
@@ -347,7 +350,7 @@ def _fix_html(h, c):
     return h
 
 
-def correct_content(s, path, corrections):
+def correct_content(s, path, corrections, project_data):
     m = HANDOVER.search(s)
     i = s.find('<div id="main"')
     if not m or i < 0:
@@ -370,6 +373,9 @@ def correct_content(s, path, corrections):
             body = body[:j].replace(">%s</p>" % other, ">%s</p>" % c["status"]) + body[j:]
         body = _fix_html(body, c)
         _fix_record(d, record, c, True)
+    if own and own.group(1) in project_data:
+        record = next(x for x in d if isinstance(x, dict) and FEATURE_FIELDS[0] in x)
+        body = projects.swap_photos(body, d, record, own.group(1), project_data[own.group(1)], _resolve)
     # Cards for corrected properties on listing pages.
     for x in [x for x in d if isinstance(x, dict) and SLUG_FIELD in x]:
         slug = _resolve(d, x[SLUG_FIELD])
@@ -409,13 +415,17 @@ RELOAD_JS = """
 # is approved.
 HOME_SECTIONS = False
 
+# Switch for everything in projects.json: sharper photos, price changes, extra
+# sections and the pages for Mivela and BE Uptown Park. Off until approved.
+PROJECT_PAGES = False
+
 # Unused feature slots otherwise show as small empty pills.
 EMPTY_SLOT_CSS = '<style>[data-framer-name^="PA"][name^="PA"]:has(p:empty),[data-framer-name^="PA"][name^="PA"]:has(p>br:only-child){display:none}</style>'
 
 
 # ------------------------------------------------------------------ main
 
-def process(root, f, overrides, today, corrections):
+def process(root, f, overrides, today, corrections, project_data):
     path = page_path(root, f)
     s = open(f, encoding="utf-8", newline="").read()
     orig = s
@@ -424,7 +434,7 @@ def process(root, f, overrides, today, corrections):
     info = {"path": path, "url": url, "indexable": indexable}
 
     # 8. content corrections (first, so titles and structured data see them)
-    s = correct_content(s, path, corrections)
+    s = correct_content(s, path, corrections, project_data)
 
     # 1. staging-host script
     s = re.sub(r"<script type='text/javascript' src='https://propertypaletteph\.framer\.wiki/[^']*'></script>", "", s)
@@ -593,7 +603,9 @@ def process(root, f, overrides, today, corrections):
     if info.get("property_name"):
         page_info["property"] = info["property_name"]
     tracker = TRACKING_JS.replace("__PAGE__", json.dumps(page_info, ensure_ascii=False).replace("</", "<\\/"))
-    snippet = TSTART + "\n<script>" + tracker + "</script>\n" + TEND + "\n</body>"
+    slug = path.strip("/").split("/")[-1]
+    extra = projects.snippet(slug, project_data[slug], facts.get("name") or title) if kind == "property" and slug in project_data else ""
+    snippet = TSTART + "\n" + extra + "<script>" + tracker + "</script>\n" + TEND + "\n</body>"
     b = rest.rfind("</body>")
     if b >= 0:
         rest = rest[:b] + snippet + rest[b + len("</body>"):]
@@ -732,6 +744,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap.add_argument("--projects", action="store_true", help="apply projects.json even while PROJECT_PAGES is off (for previews)")
     args = ap.parse_args()
     root = args.root
     overrides = json.load(open(os.path.join(root, "seo", "page-overrides.json"), encoding="utf-8"))
@@ -740,12 +753,22 @@ def main():
     corrections["_paths"] = ["/allproperties/%s/" % k for k in sorted(corrections)] + [
         "/location/ncr/", "/property-type/condominium/", "/property-type/highendproperties/"]
     today = datetime.date.today().isoformat()
+    project_data = projects.load(root) if PROJECT_PAGES or args.projects else {}
+    projects.add_prices(corrections, project_data)
+    corrections["_paths"] = sorted(set(corrections["_paths"]) | {"/allproperties/%s/" % k for k in project_data})
+    if not args.check:
+        for slug, p in project_data.items():
+            if "new" in p:
+                d = os.path.join(root, "allproperties", slug)
+                os.makedirs(d, exist_ok=True)
+                page = projects.build_page(root, slug, p, HANDOVER, FEATURE_FIELDS, _resolve)
+                open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="").write(page)
     files = sorted(glob.glob(os.path.join(root, "**", "index.html"), recursive=True))
     files = [f for f in files if "/assets/" not in f.replace(os.sep, "/") and "/.git/" not in f]
     files.append(os.path.join(root, "404.html"))
     infos, changed = [], 0
     for f in files:
-        new, info = process(root, f, overrides, today, corrections)
+        new, info = process(root, f, overrides, today, corrections, project_data)
         infos.append(info)
         if info["changed"]:
             changed += 1
