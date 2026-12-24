@@ -163,9 +163,8 @@ def snippet(slug, p, name):
     """Goes before </body>. project.js places the blocks once Framer's script has
     taken over the page, because Framer would otherwise throw them away."""
     a, b = sections(slug, p, name)
-    return ('<link rel="stylesheet" href="/assets/projects/project.css">\n<template id="pp-project"%s>%s%s</template>\n'
-            '<script defer src="/assets/projects/project.js"></script>\n') % (
-                ' data-hide-carousel' if p.get("hide_carousel") else "", a, b)
+    return ('<link rel="stylesheet" href="/assets/projects/project.css">\n<template id="pp-project">%s%s</template>\n'
+            '<script defer src="/assets/projects/project.js"></script>\n') % (a, b)
 
 
 # ---------------------------------------------------------------- new pages

@@ -10,8 +10,7 @@
   };
 
   function add() {
-    if (location.pathname !== page) return document.body.classList.remove('pj-nocar');
-    if (tpl.hasAttribute('data-hide-carousel')) document.body.classList.add('pj-nocar');
+    if (location.pathname !== page) return;
     var main = document.querySelector('#main [data-framer-name="Main wrapper"] [data-framer-name="Details wrapper"]');
     var gallery = main && main.querySelector('[data-framer-name="Gallery"]');
     var last = document.querySelector('#main section[data-framer-name="FOOTER"]');

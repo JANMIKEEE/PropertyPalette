@@ -1,7 +1,6 @@
 {
  "38-park-avenue": {
   "price": ["₱ 13M - ₱ 131M", "₱ 6.2M - ₱ 146.5M"],
-  "hide_carousel": true,
   "facts": [
    ["Building", "38 storeys, 764 residences"],
    ["Elevators", "8"],
@@ -508,7 +507,6 @@
  },
  "mandtra-residences": {
   "price": ["₱ 3.8M - ₱ 6.4M", "₱ 3.7M - ₱ 7.2M"],
-  "hide_carousel": true,
   "facts": [
    ["Towers", "Tower 1: 595 units, Tower 2: 685, Tower 3: 599"],
    ["Lot area", "12,405 sqm"],
@@ -576,7 +574,6 @@
  },
  "danarra-north": {
   "price": ["₱ 8M - ₱ 20M", "₱ 8.2M - ₱ 21.5M"],
-  "hide_carousel": true,
   "facts": [
    ["Development", "3.5 hectares, 153 homes"],
    ["Clubhouse", "With swimming and wading pools"],
@@ -658,7 +655,6 @@
  },
  "the-highline-by-avenir": {
   "price": ["₱ 4.6M - ₱ 7.3M", "₱ 4.5M - ₱ 5.6M"],
-  "hide_carousel": true,
   "facts": [
    ["Building", "23 storeys, 26 to 28 units per floor"],
    ["Basement", "Gym, games area, karaoke lounge and laundry"],
@@ -715,7 +711,6 @@
  },
  "sakura-residences": {
   "price": ["₱ 3.4M - ₱ 6M", "₱ 3.1M - ₱ 5.9M"],
-  "hide_carousel": true,
   "facts": [
    ["Tower 1", "294 units, 6 residential floors"],
    ["Tower 2", "288 units, 10 residential floors"],
@@ -799,7 +794,6 @@
   ]
  },
  "lincoln-at-ipi-center": {
-  "hide_carousel": true,
   "facts": [
    ["Building", "53 storeys"],
    ["Per floor", "Up to 12 residences"],
@@ -900,7 +894,6 @@
   ]
  },
  "be-residences": {
-  "hide_carousel": true,
   "facts": [
    ["Building", "20 levels, 647 units"],
    ["Location", "St. Lawrence Street, beside Cebu IT Park"],
@@ -986,7 +979,6 @@
  },
  "be-u-talamban": {
   "price": ["₱ 3.5M ₱ 8.2M", "₱ 3.5M - ₱ 9.1M"],
-  "hide_carousel": true,
   "facts": [
    ["Building", "28 floors, about 22 units per floor"],
    ["Lot area", "1,686 sqm"],
@@ -1032,7 +1024,6 @@
   ]
  },
  "mivela-garden-residences": {
-  "hide_carousel": true,
   "facts": [
    ["Towers", "4 towers, 1,585 units"],
    ["Land area", "1.26 hectares"],
@@ -1110,7 +1101,6 @@
   ]
  },
  "be-uptown-park": {
-  "hide_carousel": true,
   "facts": [
    ["Residences", "6th to 24th floors, plus Sky Villas"],
    ["Amenities", "The Commune, 3rd floor mezzanine to 5th floor"],
