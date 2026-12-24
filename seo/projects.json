@@ -96,6 +96,7 @@
   ]
  },
  "costa-mira-beachtown-mactan": {
+  "website": "https://costamirabeachtown.com/",
   "price": ["₱ 6.2M - ₱ 24M", "₱ 6.3M - ₱ 24.8M"],
   "facts": [
    ["Beach", "160-meter private beachfront"],
@@ -275,6 +276,7 @@
   ]
  },
  "the-wave-towers": {
+  "website": "https://wavetowers.com/",
   "price": ["₱ 7.6M - ₱ 54.7M", "₱ 7.6M - ₱ 57.7M"],
   "facts": [
    ["Nagomi Tower", "40 storeys, 709 units"],

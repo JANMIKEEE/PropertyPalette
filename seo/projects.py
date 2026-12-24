@@ -160,6 +160,9 @@ def sections(slug, p, name):
     rest = [_tower(slug, name, t, p.get("note", "")) for t in towers]
     rest += [_gallery(slug, name, dict(g, title="Shared amenities") if towers and g["kind"] == "amenities" else g)
              for g in p.get("galleries", [])]
+    if p.get("website"):
+        rest.append('<div class="pj-site"><a class="pj-btn" href="%s" target="_blank" rel="noopener" '
+                    'aria-label="View More Details about %s (opens in a new tab)">View More Details</a></div>' % (esc(p["website"]), esc(name)))
     rest.append('<section class="pj-cta"><h2>Interested in %s?</h2><p>Ask us for the latest availability, a sample computation or a site visit.</p>'
                 '<div><a class="pj-btn" href="/contact-us/" data-pj-inquire>Send an inquiry</a><a class="pj-btn pj-alt" href="tel:+639388694235">Call +63 938 869 4235</a></div></section>' % esc(name))
     return '<div class="pp-proj pj-top">%s</div>' % "".join(top), '<div class="pp-proj pj-rest">%s</div>' % "".join(rest)

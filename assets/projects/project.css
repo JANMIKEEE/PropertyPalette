@@ -66,6 +66,8 @@
 .pj-cta p{margin-top:8px;max-width:60ch;color:#d5dfe8}
 .pj-cta div{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
 .pj-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:#fff952;color:#111;font:500 16px/1.2 "Geist",Arial,sans-serif;text-decoration:none}
+.pj-site{display:flex;justify-content:center}
+.pj-site .pj-btn{min-width:260px}
 .pj-btn:hover{background:#fffb8f}
 .pj-btn.pj-alt{background:none;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
 .pj-btn.pj-alt:hover{background:#ffffff1a}
