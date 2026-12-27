@@ -3,4 +3,6 @@ html,body,#main{box-sizing:border-box;margin:0;padding:0}:root{-webkit-font-smoo
 /* Sizes chosen for this page only */
 [data-page=contact-us] #main h1.pp-text{--pp-font-size:clamp(36px,33px + .77vw,44px);font-size:clamp(36px,33px + .77vw,44px)}
 [data-page=contact-us] #main p.cu-kicker{--pp-font-size:clamp(11px,10.6px + .1vw,12px)}
-@media(max-width:600px){[data-page=contact-us] #main h2.cu-values{--pp-font-size:22px}}
+/* the description sits right under the page title on every screen */
+.pp-63xs8g>.team-intro{order:9}
+@media(min-width:1200px){#main section:has(>.pp-63xs8g){gap:0}}
