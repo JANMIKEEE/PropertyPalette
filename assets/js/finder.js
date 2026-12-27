@@ -47,7 +47,8 @@
     var x = p.f, words = plain(f.q).split(/\s+/).filter(Boolean);
     if (words.length && !words.every(function (s) { return p[f.wide ? 'deep' : 'near'].indexOf(s) >= 0; })) return null;
     if (f.location && x.r !== f.location) return null;
-    if (f.status && x.s.indexOf(f.status) < 0) return null;
+    if (f.status && x.s.length && x.s.indexOf(f.status) < 0) return null;
+    var stage = f.status && !x.s.length ? -1 : 1; // the page does not say
     if (f.developer && x.d.indexOf(f.developer) < 0) return null;
     var low = f.min || null, high = f.max || null, byUnit = f.beds !== '' || f.area_min || f.area_max;
     if (x.o && (byUnit || low || high)) return null;
@@ -65,6 +66,7 @@
           else ok = worst(ok, !(some || wide) || (inside && !priced) ? 1 : -1);
         } else ok = -1;
       }
+      ok = worst(ok, stage);
       if (ok) { units.push([ok, u]); if (ok === 1) best = 1; else if (!best) best = -1; }
     });
     return best ? { p: p, sure: best === 1, units: units.filter(function (u) { return u[0] === best; }).map(function (u) { return u[1]; }) } : null;
