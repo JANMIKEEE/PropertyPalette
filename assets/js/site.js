@@ -187,7 +187,7 @@
   if (talk && talk.firstElementChild.decode) { // the greeting bounce starts once the icon can be seen
     talk.firstElementChild.decode().then(function () {
       talk.classList.add('hello');
-      setTimeout(function () { talk.classList.remove('hello'); }, 3100);
+      setTimeout(function () { talk.classList.remove('hello'); }, 10100);
     }, function () {});
   }
   if (talk && ways.showModal) {
@@ -197,6 +197,7 @@
       setTimeout(function () { ways.classList.remove('closing'); ways.close(); }, calm() ? 0 : 190);
     };
     talk.addEventListener('click', function () {
+      talk.classList.remove('hello');
       d.documentElement.style.paddingRight = w.innerWidth - d.documentElement.clientWidth + 'px'; // keeps the page still while its scroll bar is hidden
       ways.showModal();
     });

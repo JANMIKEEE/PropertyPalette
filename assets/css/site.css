@@ -228,9 +228,9 @@ form button[disabled]{opacity:.6}
 /* Message Us: the floating button and its pop-up */
 #message-us-button{position:fixed;right:20px;bottom:18px;z-index:1000;width:76px;height:67px;padding:2px;border:0;border-radius:16px;background:none;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 #message-us-button img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 5px 10px rgba(0,11,94,.32))}
-/* small bounces that die down over the first 3 seconds, then the icon stays still */
-#message-us-button.hello img{animation:talk-hello 3s both}
-@keyframes talk-hello{0%,30%,56%,78%,94%,100%{transform:none;animation-timing-function:cubic-bezier(.3,.6,.5,1)}15%{transform:translateY(-14px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}43%{transform:translateY(-10px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}67%{transform:translateY(-6px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}86%{transform:translateY(-2.5px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}}
+/* a soft double bounce every 2 seconds for the first 10 seconds, then the icon stays still */
+#message-us-button.hello img{animation:talk-hello 2s 5}
+@keyframes talk-hello{0%,42%,74%,100%{transform:none;animation-timing-function:cubic-bezier(.3,.6,.5,1)}21%{transform:translateY(-13px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}58%{transform:translateY(-6px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}}
 #message-us-button:hover{transform:translateY(-3px) scale(1.06)}
 #message-us-button:active{transform:scale(.92)}
 html:has(.talk[open]){overflow:hidden}
