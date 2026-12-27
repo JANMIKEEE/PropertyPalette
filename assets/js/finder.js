@@ -253,7 +253,7 @@
     // On a phone the results come first: the panel folds into one button.
     if (!onHome && w.innerWidth < 810 && chosen(read()).length) form.classList.add('fd-shut');
   }
-  fetch('/assets/data/search.json?v=5').then(function (r) { return r.json(); }).then(function (j) {
+  fetch('/assets/data/search.json?v=6').then(function (r) { return r.json(); }).then(function (j) {
     list = j.filter(function (p) { return p.f; });
     list.forEach(function (p) {
       var x = p.f, kinds = {};

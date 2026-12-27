@@ -3,7 +3,7 @@ html{scroll-padding-top:100px}
 .ju{width:100%;background:#fff;color:#0b1720;font:400 var(--t-body)/var(--l-body) Geist,"Helvetica Neue",Arial,sans-serif}
 .ju *{box-sizing:border-box}
 .ju h1,.ju h2,.ju h3,.ju p,.ju dl,.ju dd{margin:0}
-.ju h2{font-size:var(--t-h2);font-weight:var(--w-heading);line-height:var(--l-heading);letter-spacing:var(--s-heading);text-wrap:balance}
+.ju h2{font-size:var(--t-h2);font-weight:var(--w-section);line-height:var(--l-heading);letter-spacing:var(--s-heading);text-wrap:balance}
 .ju h3{font-size:var(--t-h4);font-weight:var(--w-heading);line-height:1.35;letter-spacing:var(--s-sub)}
 .ju p{color:#3a4650}
 .ju a:focus-visible,.ju summary:focus-visible,.ju button:focus-visible,.ju input:focus-visible,.ju select:focus-visible,.ju textarea:focus-visible{outline:3px solid #4a63c4;outline-offset:2px}
@@ -62,7 +62,7 @@ html{scroll-padding-top:100px}
 .ju-ask{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:18px;padding-top:18px;border-top:1px solid #3d5a74}
 .ju-ask a{padding:6px 0;color:#fff;text-decoration:underline}
 .ju-box{padding:10px;border-radius:18px;background:#f3f14b}
-.ju .ju-box .ju-boxhead{margin-bottom:10px;padding:12px 24px;border-radius:10px;background:#000b5e;color:#fff;font:400 var(--t-form-title)/1.25 "Fjalla One","Arial Narrow",sans-serif;text-transform:uppercase}
+.ju .ju-box .ju-boxhead{margin-bottom:10px;padding:12px 24px;border-radius:10px;background:#000b5e;color:#fff;font:var(--w-section) var(--t-form-title)/1.25 "Geist",Arial,sans-serif;text-transform:uppercase}
 .ju form{display:flex;flex-direction:column;gap:24px;padding:clamp(18px,3vw,32px);border-radius:8px;background:#02223b;color-scheme:dark}
 .ju fieldset{min-width:0;margin:0;padding:0;border:0}
 .ju legend{margin-bottom:10px;padding:0;font-weight:600}
