@@ -224,6 +224,7 @@ form button[disabled]{opacity:.6}
 .viber-acts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0!important}.viber-help .viber-acts a:first-child{background:#7360F2;border-color:#7360F2;color:#fff}
 
 /* Blocks with a yellow icon, a title and a short text: the text sits right under its title */
-#main .pp-Hv2rp .pp-s5q7h2{gap:6px}
+#main .pp-Hv2rp .pp-s5q7h2{gap:0}
 #main .pp-Hv2rp.pp-1uf8bbv{padding-bottom:12px}
-#main :is(.pp-ocSh3.pp-oglwq7,.pp-eTATy.pp-21bug3)>:last-child{margin-top:-14px}
+#main :is(.pp-ocSh3.pp-oglwq7,.pp-eTATy.pp-21bug3)>:last-child{margin-top:-20px}
+#main :is(.pp-s5q7h2,.pp-oglwq7,.pp-21bug3) p.pp-text{--pp-line-height:1.25}
