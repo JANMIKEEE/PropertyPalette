@@ -183,13 +183,41 @@
   });
 
   /* contact buttons and the visit invitation */
-  var talk = d.getElementById('message-us-button'), ways = d.getElementById('contact-buttons'), pop = d.getElementById('custom-popup-overlay');
-  if (talk) talk.addEventListener('click', function () {
-    var open = ways.style.display === 'flex';
-    ways.style.display = open ? 'none' : 'flex';
-    talk.lastElementChild.textContent = open ? 'Message Us' : 'Close';
-    talk.setAttribute('aria-expanded', !open);
-  });
+  var talk = d.getElementById('message-us-button'), ways = d.getElementById('talk'), pop = d.getElementById('custom-popup-overlay');
+  if (talk && ways.showModal) {
+    var shut = function () {
+      if (!ways.open || ways.classList.contains('closing')) return;
+      ways.classList.add('closing');
+      setTimeout(function () { ways.classList.remove('closing'); ways.close(); }, calm() ? 0 : 190);
+    };
+    talk.addEventListener('click', function () {
+      d.documentElement.style.paddingRight = w.innerWidth - d.documentElement.clientWidth + 'px'; // keeps the page still while its scroll bar is hidden
+      ways.showModal();
+    });
+    ways.addEventListener('close', function () { d.documentElement.style.paddingRight = ''; });
+    ways.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
+    ways.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (e.target === ways) { // the padding counts as the pop-up, only the blurred page around it closes it
+        var r = ways.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) shut();
+      } else if (b && b.hasAttribute('data-close')) shut();
+      else if (b) copy(b, b.lastElementChild, 'Copy');
+    });
+  }
+  function copy(b, label, before) {
+    var say = function (t) { label.textContent = t; b.classList.add('said'); clearTimeout(b.wait); b.wait = setTimeout(function () { label.textContent = before; b.classList.remove('said'); }, 2500); };
+    var old = function () { // for in-app browsers that block the newer way
+      var t = d.createElement('textarea'), done;
+      t.value = b.dataset.copy; t.readOnly = true; t.style.cssText = 'position:fixed;opacity:0';
+      ways.appendChild(t); t.select();
+      try { done = d.execCommand('copy'); } catch (e) { done = false; }
+      t.remove(); b.focus();
+      say(done ? 'Copied' : 'Try again');
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(function () { say('Copied'); }, old);
+    else old();
+  }
   /* Viber: browsers do nothing when the app is missing, so if the page is still showing, offer the number and message */
   var viber = ways && ways.querySelector('a.viber'), help;
   function viberHelp() {
@@ -214,10 +242,10 @@
     if (help.showModal && !help.open) help.showModal();
   }
   if (viber) viber.addEventListener('click', function () {
-    setTimeout(function () { if (!d.hidden) viberHelp(); }, 1500);
+    setTimeout(function () { if (d.hidden) return; if (ways.open) ways.close(); viberHelp(); }, 1500);
   });
   if (pop) {
-    setTimeout(function () { pop.style.display = 'flex'; }, 10000);
+    setTimeout(function invite() { if (ways && ways.open) return setTimeout(invite, 10000); pop.style.display = 'flex'; }, 10000);
     pop.addEventListener('click', function (e) { if (e.target.closest('button')) pop.style.display = 'none'; });
   }
 
