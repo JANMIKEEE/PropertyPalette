@@ -12,6 +12,8 @@ The website at https://propertypaletteph.com, hosted on GitHub Pages. Plain HTML
 | `assets/data/search.json` | What the site search and the Property Finder look through |
 | `tools/search-facts.py` | Refreshes the prices, sizes, rooms and status the Property Finder filters by |
 | `assets/projects/`, `assets/img/` | Photos, each in a few sizes |
+| `assets/icons/logo.png` | The official logo. `python3 tools/make-icons.py` makes every browser, phone and Windows icon from it |
+| `manifest.json`, `browserconfig.xml` | Name, colors and icons used when the site is installed or pinned |
 | `assets/share/` | The picture shown when a page is shared |
 
 ## Changing a page
