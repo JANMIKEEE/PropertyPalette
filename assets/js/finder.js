@@ -162,8 +162,8 @@
     sort.addEventListener('change', update);
   }
   function fit(h, f) {
-    if (h.p.f.o) return 'Sold out. Ask us about similar homes.';
-    if (!(f.type || f.min || f.max || f.beds !== '' || f.area_min || f.area_max)) return h.p.f.p ? pesos(h.p.f.p[0]) + (h.p.f.p[1] > h.p.f.p[0] ? ' to ' + pesos(h.p.f.p[1]) : ' and up') : 'Ask us for the price';
+    // The card already shows the project's starting price and sizes, or that it is sold out
+    if (h.p.f.o || !(f.type || f.min || f.max || f.beds !== '' || f.area_min || f.area_max)) return '';
     var u = h.units.slice().sort(function (a, b) { return (a.p ? a.p[0] : 1e12) - (b.p ? b.p[0] : 1e12); })[0], s = [u.n];
     if (u.a) s.push(sqm(u.a[0]) + (u.a[1] > u.a[0] ? ' to ' + sqm(u.a[1]) : '') + ' sqm');
     if (u.p) s.push('from ' + pesos(u.p[0]));
@@ -178,7 +178,8 @@
     var c = cards[h.p.u];
     if (!c) return;
     c.classList.add('hit');
-    c.querySelector('a').lastElementChild.appendChild(make('p', 'fd-fit', fit(h, f)));
+    var t = fit(h, f);
+    if (t) c.querySelector('a').lastElementChild.appendChild(make('p', 'fd-fit', t));
     box.appendChild(c);
   }
   function note(title, txt, actions) {
