@@ -54,3 +54,7 @@
 
 /* Main title of every page except the home page. On phones and tablets a property's title is an h2. */
 body:not([data-page=home]) #main h1,body[data-page=property] #main [data-name="Details wrapper"] h2.pp-styles-preset-1xu6dla{--pp-font-size:var(--t-page);font-size:var(--t-page);text-wrap-style:balance}
+
+/* Starting price and unit sizes on every property card (tools/card-prices.py) */
+#main .card-facts{margin:6px 0 0;color:#000b5e;font-family:Geist,Inter,Arial,sans-serif;font-size:var(--t-body);font-weight:var(--w-title);line-height:1.35;letter-spacing:-.01em;text-align:left}
+#main .pp-2ppawf .card-facts{color:#fff}
