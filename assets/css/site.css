@@ -228,8 +228,9 @@ form button[disabled]{opacity:.6}
 /* Message Us: the floating button and its pop-up */
 #message-us-button{position:fixed;right:20px;bottom:18px;z-index:1000;width:76px;height:67px;padding:2px;border:0;border-radius:16px;background:none;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 #message-us-button img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 5px 10px rgba(0,11,94,.32))}
-/* a soft double bounce every 2 seconds for the first 10 seconds, then the icon stays still */
-#message-us-button.hello img{animation:talk-hello 2s 5}
+/* big, quick jumps for 5 seconds, then a soft double bounce until 20 seconds, then the icon stays still */
+#message-us-button.hello img{transform-origin:50% 100%;animation:talk-jump 1s 5,talk-hello 1.875s 5s 8}
+@keyframes talk-jump{0%,100%{transform:scale(1.12,.86);animation-timing-function:cubic-bezier(.2,.7,.4,1)}32%{transform:translateY(-38px) rotate(-9deg) scale(1.06);animation-timing-function:cubic-bezier(.6,0,.8,.4)}58%{transform:scale(1.1,.88);animation-timing-function:cubic-bezier(.2,.7,.4,1)}78%{transform:translateY(-17px) rotate(8deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}}
 @keyframes talk-hello{0%,42%,74%,100%{transform:none;animation-timing-function:cubic-bezier(.3,.6,.5,1)}21%{transform:translateY(-13px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}58%{transform:translateY(-6px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}}
 #message-us-button:hover{transform:translateY(-3px) scale(1.06)}
 #message-us-button:active{transform:scale(.92)}
@@ -285,7 +286,6 @@ section>.team-intro{margin-bottom:36px}
 @media(min-width:1200px){#main .team-intro+div{align-items:center}}
 /* phone and tablet: no icon rows (Customer-centered Service, Excellence, Integrity) between the text and the form */
 @media(max-width:1199.98px){section>.team-intro{margin-bottom:28px}[data-page=property] section>.team-intro{margin-bottom:8px}#main :is(.pp-eju4jk,.pp-1fxi0yx,.pp-1vqclsw){display:none}}
-@media(min-width:1200px){.pp-1bq3un9+.team-intro{margin-top:16px}}
 
 /* Home page questions: closer together */
 #main [data-name="FAQ Top"]{padding-block:14px}
@@ -297,3 +297,7 @@ section>.team-intro{margin-bottom:36px}
 }
 .gal-4.gal-4.gal-4 .pp-hl3h5g{width:100%;height:auto}
 .pj-more a{color:inherit;font-weight:500;text-underline-offset:3px}
+
+/* Home page blog section: only as tall as its content, with less space above and below */
+#main .pp-yMOFu [data-name="RELATED PROPERTIES"],#main.pp-yMOFu [data-name="RELATED PROPERTIES"]{height:auto;padding-top:20px;padding-bottom:56px}
+@media(max-width:809.98px){#main .pp-yMOFu [data-name="RELATED PROPERTIES"]{padding-top:24px;padding-bottom:40px}}

@@ -187,7 +187,7 @@
   if (talk && talk.firstElementChild.decode) { // the greeting bounce starts once the icon can be seen
     talk.firstElementChild.decode().then(function () {
       talk.classList.add('hello');
-      setTimeout(function () { talk.classList.remove('hello'); }, 10100);
+      setTimeout(function () { talk.classList.remove('hello'); }, 20200);
     }, function () {});
   }
   if (talk && ways.showModal) {
