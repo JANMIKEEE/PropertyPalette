@@ -11,6 +11,7 @@ The website at https://propertypaletteph.com, hosted on GitHub Pages. Plain HTML
 | `assets/js/finder.js`, `assets/css/finder.css` | The Property Finder on the home page and its results on All Properties |
 | `assets/data/search.json` | What the site search and the Property Finder look through |
 | `tools/search-facts.py` | Refreshes the prices, sizes, rooms and status the Property Finder filters by |
+| `tools/card-prices.py` | Writes the "From ₱7.6M · 24–182 sqm" line on every property card |
 | `assets/projects/`, `assets/img/` | Photos, each in a few sizes |
 | `assets/icons/logo.png` | The official logo. `python3 tools/make-icons.py` makes every browser, phone and Windows icon from it |
 | `manifest.json`, `browserconfig.xml` | Name, colors and icons used when the site is installed or pinned |
@@ -18,7 +19,7 @@ The website at https://propertypaletteph.com, hosted on GitHub Pages. Plain HTML
 
 ## Changing a page
 - A project's price appears on its own page. Search the repository for the old price before changing it, because blog posts can mention it too.
-- After changing a price, size, status or address on a property page, run `python3 tools/search-facts.py` so the Property Finder shows it too. A project with no table of units has its facts at the top of that script.
+- After changing a price, size, status or address on a property page, run `python3 tools/search-facts.py`, then `python3 tools/card-prices.py`, so the Property Finder and every property card show it too. A project with no table of units has its facts at the top of that script.
 - After editing `site.css`, `typography.css` or `site.js`, change the `?v=` part of its link on the pages so visitors get the new copy.
 - Text sizes come from `typography.css`. Give new text one of its classes (`t-h2`, `t-h3`, `t-h4`, `t-lead`, `t-body`, `t-small`, `t-label`) or use its variables, such as `var(--t-body)`, instead of typing a size.
 - A new page also needs an entry in `sitemap.xml` and `assets/data/search.json`, and a card on the lists it belongs to.
