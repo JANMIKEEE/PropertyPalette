@@ -226,8 +226,11 @@ form button[disabled]{opacity:.6}
 #main :is(.pp-s5q7h2,.pp-oglwq7,.pp-21bug3) p.pp-text{--pp-line-height:1.25}
 
 /* Message Us: the floating button and its pop-up */
-#message-us-button{position:fixed;right:20px;bottom:18px;z-index:1000;width:68px;height:62px;padding:2px;border:0;border-radius:16px;background:none;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+#message-us-button{position:fixed;right:20px;bottom:18px;z-index:1000;width:76px;height:67px;padding:2px;border:0;border-radius:16px;background:none;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 #message-us-button img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 5px 10px rgba(0,11,94,.32))}
+/* a soft double bounce every 2 seconds for the first 10 seconds, then the icon stays still */
+#message-us-button.hello img{animation:talk-hello 2s 5}
+@keyframes talk-hello{0%,42%,74%,100%{transform:none;animation-timing-function:cubic-bezier(.3,.6,.5,1)}21%{transform:translateY(-13px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}58%{transform:translateY(-6px);animation-timing-function:cubic-bezier(.5,0,.7,.4)}}
 #message-us-button:hover{transform:translateY(-3px) scale(1.06)}
 #message-us-button:active{transform:scale(.92)}
 html:has(.talk[open]){overflow:hidden}
@@ -268,6 +271,6 @@ html:has(.talk[open]){overflow:hidden}
 .talk-tel{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-bottom:4px;border-bottom:1px solid #d5d8e2;color:#5c5e66;font-size:var(--t-small)}
 .talk-tel [data-copy]{background:none;margin-right:-8px}
 @media(hover:hover){.talk .talk-main:hover{background:#dfe7fa;border-color:#0a3aa8}.talk-two a:hover,.talk-mail>a:hover,.talk-tel button:hover{background:#f4f6fc}.talk-mail [data-copy]:hover{background:#e4e7f0}.talk-x:hover{background:#edf1fb}}
-@media(max-width:480px){#message-us-button{right:12px;bottom:14px;width:62px;height:56px}.talk{padding:16px;border-radius:20px}.talk-top{gap:12px;margin-bottom:14px}.talk .talk-main{min-height:60px;margin-bottom:10px;padding:8px 16px;gap:14px}.talk-mail,.talk-two{margin-bottom:10px;gap:10px}.talk-mail{gap:4px}.talk [data-copy]{min-width:78px;padding:0 6px;gap:6px}.talk .said svg{display:none}.talk-mail a{gap:10px;padding:0 2px 0 8px}.talk-mail a span{font-size:14px}.talk-tel{font-size:14px}.talk-tel{margin-top:10px}}
+@media(max-width:480px){#message-us-button{right:10px;bottom:14px;width:68px;height:60px}.talk{padding:16px;border-radius:20px}.talk-top{gap:12px;margin-bottom:14px}.talk .talk-main{min-height:60px;margin-bottom:10px;padding:8px 16px;gap:14px}.talk-mail,.talk-two{margin-bottom:10px;gap:10px}.talk-mail{gap:4px}.talk [data-copy]{min-width:78px;padding:0 6px;gap:6px}.talk .said svg{display:none}.talk-mail a{gap:10px;padding:0 2px 0 8px}.talk-mail a span{font-size:14px}.talk-tel{font-size:14px}.talk-tel{margin-top:10px}}
 @media(max-width:374px){.talk-mail>a svg{display:none}}
-@media(prefers-reduced-motion:reduce){.talk[open],.talk[open]>*,.talk[open]::backdrop,.talk.closing,.talk.closing::backdrop{animation:none}#message-us-button{transition:none}}
+@media(prefers-reduced-motion:reduce){.talk[open],.talk[open]>*,.talk[open]::backdrop,.talk.closing,.talk.closing::backdrop{animation:none}#message-us-button{transition:none}#message-us-button.hello img{animation:none}}
