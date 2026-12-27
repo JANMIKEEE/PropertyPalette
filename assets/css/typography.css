@@ -2,8 +2,9 @@
    Sizes grow smoothly from phone (390px) to desktop (1440px). */
 :root{
   --t-display:clamp(44px,33.6px + 2.67vw,72px); /* "Let's take a tour", "Thank You" */
-  --t-h1:clamp(30px,21.8px + 2.1vw,52px);       /* page title */
-  --t-h2:clamp(26px,21.5px + 1.15vw,38px);      /* section title, property and article title */
+  --t-h1:clamp(30px,21.8px + 2.1vw,52px);       /* the home page's main title */
+  --t-page:26px;                                /* main title of every other page, on every screen */
+  --t-h2:clamp(26px,21.5px + 1.15vw,38px);      /* section title */
   --t-h2s:clamp(23px,21.1px + .48vw,28px);      /* section title inside a page's details */
   --t-h3:clamp(20px,18.5px + .38vw,24px);       /* subheading */
   --t-h4:clamp(18px,17.3px + .19vw,20px);       /* card title, FAQ question */
@@ -50,3 +51,6 @@
 #main [data-name="FOOTER"] div:has(>nav a[href^="sms:09"]){align-items:flex-start}
 #main .t-h4{--pp-font-family-bold:"Geist","Geist Placeholder",sans-serif}
 #main p{text-wrap-style:pretty}
+
+/* Main title of every page except the home page. On phones and tablets a property's title is an h2. */
+body:not([data-page=home]) #main h1,body[data-page=property] #main [data-name="Details wrapper"] h2.pp-styles-preset-1xu6dla{--pp-font-size:var(--t-page);font-size:var(--t-page);text-wrap-style:balance}
