@@ -24,7 +24,12 @@ def facts(entry):
     f = entry['f']
     if f.get('o'):
         return 'Sold out'
-    sizes = [n for unit in f.get('u', []) for n in unit.get('a') or []]
+    units = f.get('u', [])
+    priced = [u for u in units if 'p' in u]
+    # Only the lots have a price: the floor area of the homes next to it would mislead.
+    if priced and all(u['t'] == 'lot-only' for u in priced):
+        units = []
+    sizes = [n for unit in units for n in unit.get('a') or []]
     parts = []
     if f.get('p'):
         parts.append('From ' + millions(f['p'][0]))

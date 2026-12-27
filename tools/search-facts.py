@@ -9,7 +9,7 @@ status or address on a property page:
 
 "f" holds:
   r location, c city, s status list, d developer list, h 1 for a High-End Property,
-  o 1 when sold out, p [lowest, highest] price in pesos, u unit list.
+  o 1 when sold out, k property type pages it is on that its units alone would not tell, p [lowest, highest] price in pesos, u unit list.
 A unit holds: n name, t type, b bedrooms (0 is a studio),
   a [smallest, largest] floor area in sqm, p [lowest, highest] price in pesos.
 Anything a page does not say is left out. Never fill it with a guess.
@@ -20,12 +20,16 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CONDO, HOUSE, TOWN, LOT, SHOP = 'condominium', 'house-and-lot', 'townhouse', 'lot-only', 'commercial'
+CONDO, HOUSE, TOWN, LOT = 'condominium', 'house-and-lot', 'townhouse', 'lot-only'
+OFFICE, SHOP = 'office-space', 'commercial'  # SHOP is a shophouse
 
 LOCATIONS = {
     'bacolod': 'Bacolod', 'bicol': 'Bicol', 'bulacan': 'Bulacan', 'cagayandeoro': 'Cagayan de Oro',
-    'cavite': 'Cavite', 'cebu': 'Cebu', 'iloilo': 'Iloilo', 'laguna': 'Laguna', 'ncr': 'Metro Manila',
+    'cavite': 'Cavite', 'cebu': 'Cebu', 'davao': 'Davao', 'iloilo': 'Iloilo', 'laguna': 'Laguna', 'ncr': 'Metro Manila',
 }
+TYPE_PAGES = {'condominium': CONDO, 'houseandlot': HOUSE, 'officespace': OFFICE}
+# 'For Sale' is for a project whose stage is not confirmed.
+STATUS = {'RFO': ['ready'], 'Pre-Selling': ['pre-selling'], 'For Sale': []}
 CITIES = {'Hipodromo Cebu City': 'Cebu City', 'Mandaluyong': 'Mandaluyong City'}
 CITY_OF = {'emerald-estates': 'Oton'}
 DEVELOPERS = {
@@ -59,7 +63,7 @@ UNITS = {
     'arcenas-highland-residences': [unit('3 to 4 Bedroom home', HOUSE, [3, 4], area=[202, 300])],
     'aruga': homes(CONDO, [1, 2, 3, 4]),
     'ashana-coast-residences': [unit('House and lot', HOUSE)],
-    'astra-corporate': homes(CONDO, [0, 1]) + [unit('Office', SHOP)],
+    'astra-corporate': homes(CONDO, [0, 1]) + [unit('Office', OFFICE)],
     'auria-residences': homes(CONDO, [0, 1, 2]),
     'avida-centralis-towers': [unit('Studio to 2 Bedroom', CONDO, [0, 1, 2], area=[23, 38])],
     'avida-towers-verge': [unit('1 Bedroom', CONDO, [1], area=[22.9, 36])],
@@ -70,7 +74,7 @@ UNITS = {
     'intalio-estates': [unit('2 to 4 Bedroom home', HOUSE, [2, 3, 4], area=[45, 90])],
     'intalio-flats': homes(CONDO, [0]),
     'lincoln-at-ipi-center': homes(CONDO, [0, 1, 2, 3]),
-    'mandani-bay-residential': homes(CONDO, [0, 1, 2, 3]) + [unit('Office', SHOP)],
+    'mandani-bay-residential': homes(CONDO, [0, 1, 2, 3]) + [unit('Office', OFFICE)],
     'minglanilla-highlands': [unit('House and lot', HOUSE), unit('Townhouse', TOWN)],
     'one-manresa-place': [unit('Condominium unit', CONDO)],
     'ovialand-santevi': [unit('3 Bedroom home', HOUSE, [3]), unit('3 Bedroom townhouse', TOWN, [3])],
@@ -141,9 +145,9 @@ def table_units(slug, page, house):
             low = name.lower()
             if price == 'Sold out' or low.startswith('parking'):
                 continue
-            kind = LOT if low == 'lot only' else SHOP if 'office' in low or 'shophouse' in low else CONDO
+            kind = LOT if low == 'lot only' else OFFICE if 'office' in low else SHOP if 'shophouse' in low else CONDO
             if kind == CONDO and house:
-                kind = TOWN if 'townhouse' in low or low.startswith('aloha') else HOUSE
+                kind = TOWN if 'townhouse' in low or 'townhome' in low or low.startswith('aloha') else HOUSE
             m = re.search(r'(\d)[ -]bedroom', low)
             u = unit(name, kind, [int(m[1])] if m else [0] if 'studio' in low else None)
             for start, beds in PLANS.get(slug, {}).items():
@@ -161,7 +165,7 @@ def table_units(slug, page, house):
     return units
 
 
-def facts(slug, where):
+def facts(slug, where, on_pages):
     page = (ROOT / 'allproperties' / slug / 'index.html').read_text()
     t = lines(page)
     badge, kind = t[0], t[1]
@@ -170,7 +174,7 @@ def facts(slug, where):
     city = CITY_OF.get(slug) or re.findall(r'"addressCountry":"PH","addressLocality":"([^"]+)"|"addressLocality":"([^"]+)"', page)[-1]
     city = city if isinstance(city, str) else city[0] or city[1]
     f = {'r': where[slug], 'c': CITIES.get(city, city), 'd': DEVELOPERS.get(developer, [developer]),
-         's': ['ready' if badge == 'RFO' else 'pre-selling']}
+         's': list(STATUS[badge])}
     if slug in ALSO_READY:
         f['s'].append('ready')
     if kind == 'High-End Property':
@@ -189,7 +193,14 @@ def facts(slug, where):
         if top in open_ended:
             top['p'][1] = max(top['p'][1], f['p'][1])
     f['u'] = units
+    also = [t for t in on_pages if t not in [HOUSE if u['t'] in (TOWN, LOT) else u['t'] for u in units]]
+    if also:
+        f['k'] = also
     return f
+
+
+def listed(page):
+    return set(re.findall(r'data-card="".*?href="/allproperties/([a-z0-9-]+)/"', page.read_text(), re.S))
 
 
 def main():
@@ -197,12 +208,14 @@ def main():
     for folder, name in LOCATIONS.items():
         for slug in re.findall(r'href="/allproperties/([a-z0-9-]+)/"', (ROOT / 'location' / folder / 'index.html').read_text()):
             where[slug] = name
+    types = {t: listed(ROOT / 'property-type' / folder / 'index.html') for folder, t in TYPE_PAGES.items()}
     path = ROOT / 'assets' / 'data' / 'search.json'
     entries = json.loads(path.read_text())
     n = 0
     for e in entries:
         if e.get('p'):
-            e['f'] = facts(e['u'].split('/')[2], where)
+            slug = e['u'].split('/')[2]
+            e['f'] = facts(slug, where, [t for t, slugs in types.items() if slug in slugs])
             n += 1
     path.write_text(json.dumps(entries, ensure_ascii=False, separators=(',', ':')))
     print(n, 'properties updated')

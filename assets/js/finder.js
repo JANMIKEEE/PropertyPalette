@@ -7,7 +7,12 @@
   var field = form.elements, onHome = d.body.dataset.page === 'home', RESULTS = '/allproperties/';
   var KEYS = ['q', 'type', 'location', 'min', 'max', 'beds', 'area_min', 'area_max', 'status', 'developer'];
   var MORE = ['beds', 'area_min', 'area_max', 'status', 'developer'];
-  var TYPES = { 'condominium': 'Condominium', 'house-and-lot': 'House and Lot', 'townhouse': 'Townhouse', 'lot-only': 'Lot Only', 'commercial': 'Commercial Property', 'high-end': 'High-End Property' };
+  var TYPES = { 'condominium': 'Condominium', 'house-and-lot': 'House and Lot', 'high-end': 'High-End', 'office-space': 'Office Space' };
+  // Kinds of unit in search.json: the words a visitor can search for, and the filter each one belongs to.
+  var KINDS = { 'condominium': 'Condominium', 'house-and-lot': 'House and Lot', 'townhouse': 'Townhouse House and Lot', 'lot-only': 'Lot Only House and Lot', 'office-space': 'Office Space Commercial Property', 'commercial': 'Commercial Property' };
+  var UNDER = { 'townhouse': 'house-and-lot', 'lot-only': 'house-and-lot' };
+  // The location menu's order
+  var PLACES = ['Cebu', 'Metro Manila', 'Bacolod', 'Bicol', 'Bulacan', 'Cagayan de Oro', 'Cavite', 'Davao', 'Iloilo', 'Laguna'];
   var STATUS = { 'pre-selling': 'Pre-Selling', 'ready': 'Ready for Occupancy' };
   var HIDE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>';
   var list = [], ready = false, EMPTY = {};
@@ -25,10 +30,10 @@
   function worst(a, b) { return a === 0 || b === 0 ? 0 : Math.min(a, b); }
 
   function unitFits(p, u, f) {
-    var ok = 1, home = u.t !== 'commercial' && u.t !== 'lot-only';
+    var ok = 1, home = u.t !== 'commercial' && u.t !== 'office-space' && u.t !== 'lot-only';
     if (f.type) {
       if (f.type === 'high-end') ok = p.f.h ? 1 : 0;
-      else if (u.t !== f.type) ok = 0;
+      else if ((UNDER[u.t] || u.t) !== f.type && !(p.f.k && p.f.k.indexOf(f.type) >= 0)) ok = 0;
     }
     if (ok && f.beds !== '') {
       var want = +f.beds;
@@ -246,19 +251,19 @@
     // On a phone the results come first: the panel folds into one button.
     if (!onHome && w.innerWidth < 810 && chosen(read()).length) form.classList.add('fd-shut');
   }
-  fetch('/assets/data/search.json?v=4').then(function (r) { return r.json(); }).then(function (j) {
+  fetch('/assets/data/search.json?v=5').then(function (r) { return r.json(); }).then(function (j) {
     list = j.filter(function (p) { return p.f; });
     list.forEach(function (p) {
       var x = p.f, kinds = {};
       x.u.forEach(function (u) { kinds[u.t] = 1; });
-      p.near = plain([p.t, p.s, x.c, x.r, x.d.join(' '), Object.keys(kinds).map(function (k) { return TYPES[k]; }).join(' '), x.h ? TYPES['high-end'] : '', x.s.map(function (s) { return STATUS[s]; }).join(' '), x.u.map(function (u) { return u.n; }).join(' ')].join(' '));
+      p.near = plain([p.t, p.s, x.c, x.r, x.d.join(' '), Object.keys(kinds).map(function (k) { return KINDS[k]; }).join(' '), x.h ? 'High-End Property' : '', x.s.map(function (s) { return STATUS[s]; }).join(' '), x.u.map(function (u) { return u.n; }).join(' ')].join(' '));
       p.deep = p.near + ' ' + plain(p.k);
     });
     // Same order as the cards on All Properties; search.json is alphabetical.
     if (order.length) { var at = {}; order.forEach(function (c, i) { at[c.querySelector('a').getAttribute('href')] = i; }); list.sort(function (a, b) { return at[a.u] - at[b.u]; }); }
     var makers = tally(function (p) { return p.f.d; }), places = tally(function (p) { return p.f.r; });
     options('developer', Object.keys(makers).sort(function (a, b) { return a.localeCompare(b); }));
-    options('location', Object.keys(places).sort(function (a, b) { return places[b] - places[a] || a.localeCompare(b); }));
+    options('location', Object.keys(places).sort(function (a, b) { return PLACES.indexOf(a) - PLACES.indexOf(b); }));
     var hints = d.getElementById('fd-hints'), seen = {};
     list.map(function (p) { return p.t; }).concat(Object.keys(makers), Object.keys(tally(function (p) { return p.f.c; }))).forEach(function (n) { if (!seen[n]) { seen[n] = 1; hints.appendChild(new Option('', n)); } });
     ready = true;
