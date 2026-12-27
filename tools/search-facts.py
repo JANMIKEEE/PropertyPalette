@@ -10,7 +10,7 @@ status or address on a property page:
 "f" holds:
   r location, c city, s status list, d developer list, h 1 for a High-End Property,
   o 1 when sold out, p [lowest, highest] price in pesos, u unit list.
-A unit holds: n name, t type, b bedrooms (0 is a studio), k bathrooms,
+A unit holds: n name, t type, b bedrooms (0 is a studio),
   a [smallest, largest] floor area in sqm, p [lowest, highest] price in pesos.
 Anything a page does not say is left out. Never fill it with a guess.
 """
@@ -39,12 +39,10 @@ DEVELOPERS = {
 ALSO_READY = ['park-place-ii']
 
 
-def unit(name, kind, beds=None, baths=None, area=None):
+def unit(name, kind, beds=None, area=None):
     u = {'n': name, 't': kind}
     if beds is not None:
         u['b'] = beds
-    if baths:
-        u['k'] = baths
     if area:
         u['a'] = area
     return u
@@ -75,7 +73,7 @@ UNITS = {
     'mandani-bay-residential': homes(CONDO, [0, 1, 2, 3]) + [unit('Office', SHOP)],
     'minglanilla-highlands': [unit('House and lot', HOUSE), unit('Townhouse', TOWN)],
     'one-manresa-place': [unit('Condominium unit', CONDO)],
-    'ovialand-santevi': [unit('3 Bedroom home', HOUSE, [3], 2), unit('3 Bedroom townhouse', TOWN, [3], 2)],
+    'ovialand-santevi': [unit('3 Bedroom home', HOUSE, [3]), unit('3 Bedroom townhouse', TOWN, [3])],
     'ovialand-seriya': [unit('Duplex', HOUSE), unit('Townhouse', TOWN)],
     'park-central-towers': [unit('Condominium unit', CONDO)],
     'phirst-park-calamba': [unit('House and lot', HOUSE)],
@@ -86,27 +84,27 @@ UNITS = {
     'uma-residences': homes(CONDO, [0, 1, 2]),
     'velmiro-heights-consolacion': [unit('House and lot', HOUSE)],
 }
-# What a row of the table does not say but the floor plan or text on the same page does: bedrooms, bathrooms.
+# What a row of the table does not say but the floor plan or text on the same page does: bedrooms.
 PLANS = {
-    '100-west-makati': {'Condominium units': ([1, 2], None)},
-    'akina-homes': {'Amelia': (4, 2), 'Imelda': (3, 2), 'Ode': (3, 2), 'Kayla': (2, 2), 'Millie': (2, 2), 'Imee': (2, 1), 'Shophouse': (3, 3)},
-    'amoa': {'Amita': (2, 2), 'Aruna': (2, 1), 'Asha': (4, 2), 'Asta': (4, 2)},
-    'be-residences': {'2 Bedroom': (2, 2), 'Garden Suite': (2, 2), 'Condovision': (3, 3)},
-    'be-uptown-park': {'2 Bedroom': (2, 2)},
-    'breeza-coves-mactan': {'Townhouse': (3, 2)},
-    'costa-mira-beachtown-mactan': {'2 Bedroom': (2, 2)},
-    'futura-monte': {'2 Bedroom': (2, 1)},
-    'grand-residences': {'2 Bedroom': (2, 2)},
-    'idesia-dasmarinas': {'Aria': (2, 1), 'Yuri': (2, 2), 'Gaia': (3, 2), 'Hasu': (3, 2), 'Fuji': (3, 2)},
-    'idesia-san-jose-del-monte': {'Yama': (2, 1), 'Sora': (2, 1)},
-    'j-tower-residences': {'Garden Villa, 2 Bedroom': (2, 2), '3 Bedroom': (3, 2)},
-    'kalea-estates': {'Aloha': (2, 2), 'Ohana': (4, 2)},
-    'park-place-ii': {'': (3, 2)},
-    'sakura-residences': {'2 Bedroom': (2, 1)},
-    'the-highline-by-avenir': {'': (0, 1)},
-    'the-rise-at-monterrazas': {'3 Bedroom Villa': (3, 3)},
-    'the-suites-at-gorordo': {'2 Bedroom': (2, 2), '3 Bedroom': (3, 2), 'Serviced 2 bedroom': (2, 2)},
-    'the-wave-towers': {'2 Bedroom Jr': (2, 1), '2 Bedroom': (2, 2), '3 Bedroom, bi-level': (3, None), '3 Bedroom': (3, 2)},
+    '100-west-makati': {'Condominium units': [1, 2]},
+    'akina-homes': {'Amelia': 4, 'Imelda': 3, 'Ode': 3, 'Kayla': 2, 'Millie': 2, 'Imee': 2, 'Shophouse': 3},
+    'amoa': {'Amita': 2, 'Aruna': 2, 'Asha': 4, 'Asta': 4},
+    'be-residences': {'2 Bedroom': 2, 'Garden Suite': 2, 'Condovision': 3},
+    'be-uptown-park': {'2 Bedroom': 2},
+    'breeza-coves-mactan': {'Townhouse': 3},
+    'costa-mira-beachtown-mactan': {'2 Bedroom': 2},
+    'futura-monte': {'2 Bedroom': 2},
+    'grand-residences': {'2 Bedroom': 2},
+    'idesia-dasmarinas': {'Aria': 2, 'Yuri': 2, 'Gaia': 3, 'Hasu': 3, 'Fuji': 3},
+    'idesia-san-jose-del-monte': {'Yama': 2, 'Sora': 2},
+    'j-tower-residences': {'Garden Villa, 2 Bedroom': 2, '3 Bedroom': 3},
+    'kalea-estates': {'Aloha': 2, 'Ohana': 4},
+    'park-place-ii': {'': 3},
+    'sakura-residences': {'2 Bedroom': 2},
+    'the-highline-by-avenir': {'': 0},
+    'the-rise-at-monterrazas': {'3 Bedroom Villa': 3},
+    'the-suites-at-gorordo': {'2 Bedroom': 2, '3 Bedroom': 3, 'Serviced 2 bedroom': 2},
+    'the-wave-towers': {'2 Bedroom Jr': 2, '2 Bedroom': 2, '3 Bedroom, bi-level': 3, '3 Bedroom': 3},
 }
 
 
@@ -148,11 +146,9 @@ def table_units(slug, page, house):
                 kind = TOWN if 'townhouse' in low or low.startswith('aloha') else HOUSE
             m = re.search(r'(\d)[ -]bedroom', low)
             u = unit(name, kind, [int(m[1])] if m else [0] if 'studio' in low else None)
-            for start, (beds, baths) in PLANS.get(slug, {}).items():
+            for start, beds in PLANS.get(slug, {}).items():
                 if name.startswith(start):
                     u['b'] = beds if isinstance(beds, list) else [beds]
-                    if baths:
-                        u['k'] = baths
                     break
             area = None if kind == LOT else floor_area(size)
             if area:

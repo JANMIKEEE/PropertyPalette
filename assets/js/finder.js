@@ -5,8 +5,8 @@
   var d = document, w = window, form = d.querySelector('.finder');
   if (!form) return;
   var field = form.elements, onHome = d.body.dataset.page === 'home', RESULTS = '/allproperties/';
-  var KEYS = ['q', 'type', 'location', 'min', 'max', 'beds', 'baths', 'area_min', 'area_max', 'status', 'developer'];
-  var MORE = ['beds', 'baths', 'area_min', 'area_max', 'status', 'developer'];
+  var KEYS = ['q', 'type', 'location', 'min', 'max', 'beds', 'area_min', 'area_max', 'status', 'developer'];
+  var MORE = ['beds', 'area_min', 'area_max', 'status', 'developer'];
   var TYPES = { 'condominium': 'Condominium', 'house-and-lot': 'House and Lot', 'townhouse': 'Townhouse', 'lot-only': 'Lot Only', 'commercial': 'Commercial Property', 'high-end': 'High-End Property' };
   var STATUS = { 'pre-selling': 'Pre-Selling', 'ready': 'Ready for Occupancy' };
   var HIDE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>';
@@ -34,11 +34,6 @@
       var want = +f.beds;
       ok = u.b ? +u.b.some(function (b) { return want === 4 ? b >= 4 : b === want; }) : home ? -1 : 0;
     }
-    if (ok && f.baths) {
-      var few = u.b && Math.max.apply(0, u.b) < 2; // studios and one-bedroom homes
-      var baths = u.k || (few ? 1 : 0);
-      ok = worst(ok, baths ? +(baths >= f.baths) : home ? (+f.baths === 1 ? 1 : -1) : 0);
-    }
     if (ok && (f.area_min || f.area_max)) ok = worst(ok, u.t === 'lot-only' ? 0 : overlap(u.a, f.area_min || null, f.area_max || null));
     return ok;
   }
@@ -49,7 +44,7 @@
     if (f.location && x.r !== f.location) return null;
     if (f.status && x.s.indexOf(f.status) < 0) return null;
     if (f.developer && x.d.indexOf(f.developer) < 0) return null;
-    var low = f.min || null, high = f.max || null, byUnit = f.beds !== '' || f.baths || f.area_min || f.area_max;
+    var low = f.min || null, high = f.max || null, byUnit = f.beds !== '' || f.area_min || f.area_max;
     if (x.o && (byUnit || low || high)) return null;
     var fits = x.u.map(function (u) { return unitFits(p, u, f); });
     var kept = fits.filter(Boolean).length, some = x.u.length > kept, priced = x.u.some(function (u) { return u.p; }), best = 0, units = [];
@@ -122,7 +117,6 @@
     if (f.location) add(f.location, ['location']);
     if (f.min || f.max) add(range(f.min, f.max, pesos), ['min', 'max']);
     if (f.beds !== '') add(f.beds === '0' ? 'Studio' : f.beds === '4' ? '4 bedrooms or more' : f.beds + (f.beds === '1' ? ' bedroom' : ' bedrooms'), ['beds']);
-    if (f.baths) add(f.baths + (f.baths === '1' ? ' bathroom' : ' bathrooms') + ' or more', ['baths']);
     if (f.area_min || f.area_max) add(range(f.area_min, f.area_max, sqm, ' sqm'), ['area_min', 'area_max']);
     if (f.status) add(STATUS[f.status], ['status']);
     if (f.developer) add(f.developer, ['developer']);
@@ -169,7 +163,7 @@
   }
   function fit(h, f) {
     if (h.p.f.o) return 'Sold out. Ask us about similar homes.';
-    if (!(f.type || f.min || f.max || f.beds !== '' || f.baths || f.area_min || f.area_max)) return h.p.f.p ? pesos(h.p.f.p[0]) + (h.p.f.p[1] > h.p.f.p[0] ? ' to ' + pesos(h.p.f.p[1]) : ' and up') : 'Ask us for the price';
+    if (!(f.type || f.min || f.max || f.beds !== '' || f.area_min || f.area_max)) return h.p.f.p ? pesos(h.p.f.p[0]) + (h.p.f.p[1] > h.p.f.p[0] ? ' to ' + pesos(h.p.f.p[1]) : ' and up') : 'Ask us for the price';
     var u = h.units.slice().sort(function (a, b) { return (a.p ? a.p[0] : 1e12) - (b.p ? b.p[0] : 1e12); })[0], s = [u.n];
     if (u.a) s.push(sqm(u.a[0]) + (u.a[1] > u.a[0] ? ' to ' + sqm(u.a[1]) : '') + ' sqm');
     if (u.p) s.push('from ' + pesos(u.p[0]));
@@ -251,7 +245,7 @@
     // On a phone the results come first: the panel folds into one button.
     if (!onHome && w.innerWidth < 810 && chosen(read()).length) form.classList.add('fd-shut');
   }
-  fetch('/assets/data/search.json?v=3').then(function (r) { return r.json(); }).then(function (j) {
+  fetch('/assets/data/search.json?v=4').then(function (r) { return r.json(); }).then(function (j) {
     list = j.filter(function (p) { return p.f; });
     list.forEach(function (p) {
       var x = p.f, kinds = {};
