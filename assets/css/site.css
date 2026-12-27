@@ -222,3 +222,8 @@ form button[disabled]{opacity:.6}
 .viber-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #d5dae3}
 .viber-help button,.viber-help a{flex:none;min-height:44px;box-sizing:border-box;padding:10px 14px;border:1px solid #0a3aa8;border-radius:8px;background:#fff;color:#0a3aa8;font:600 15px/22px Geist,Arial,sans-serif;text-decoration:none;cursor:pointer}
 .viber-acts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0!important}.viber-help .viber-acts a:first-child{background:#7360F2;border-color:#7360F2;color:#fff}
+
+/* Blocks with a yellow icon, a title and a short text: the text sits right under its title */
+#main .pp-Hv2rp .pp-s5q7h2{gap:6px}
+#main .pp-Hv2rp.pp-1uf8bbv{padding-bottom:12px}
+#main :is(.pp-ocSh3.pp-oglwq7,.pp-eTATy.pp-21bug3)>:last-child{margin-top:-14px}
