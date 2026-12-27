@@ -186,8 +186,21 @@
   var talk = d.getElementById('message-us-button'), ways = d.getElementById('talk'), pop = d.getElementById('custom-popup-overlay');
   if (talk && talk.firstElementChild.decode) { // the greeting bounce starts once the icon can be seen
     talk.firstElementChild.decode().then(function () {
-      talk.classList.add('hello');
-      setTimeout(function () { talk.classList.remove('hello'); }, 20200);
+      /* First visit: 15 seconds of big jumps, carried on if the visitor opens another page meanwhile.
+         After that, and on later visits: one soft bounce every 60 seconds, counted across pages. */
+      var JUMP = 15000, EVERY = 60000, now = Date.now();
+      var read = function (k) { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } };
+      var keep = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage is switched off */ } };
+      var first = read('pp-first-visit'), last = read('pp-last-bounce');
+      if (!first) { first = now; last = now + JUMP; keep('pp-first-visit', first); keep('pp-last-bounce', last); }
+      var left = Math.round((first + JUMP - now) / 1000);
+      talk.addEventListener('animationend', function () { talk.classList.remove('jump', 'hello'); });
+      if (left > 0 && left <= JUMP / 1000) { talk.style.setProperty('--jumps', left); talk.classList.add('jump'); }
+      setTimeout(function soft() {
+        if (!ways.open && !talk.classList.contains('jump')) talk.classList.add('hello');
+        keep('pp-last-bounce', Date.now());
+        setTimeout(soft, EVERY);
+      }, Math.min(EVERY + JUMP, Math.max(0, last + EVERY - now)));
     }, function () {});
   }
   if (talk && ways.showModal) {
@@ -197,7 +210,7 @@
       setTimeout(function () { ways.classList.remove('closing'); ways.close(); }, calm() ? 0 : 190);
     };
     talk.addEventListener('click', function () {
-      talk.classList.remove('hello');
+      talk.classList.remove('jump', 'hello');
       d.documentElement.style.paddingRight = w.innerWidth - d.documentElement.clientWidth + 'px'; // keeps the page still while its scroll bar is hidden
       ways.showModal();
     });
