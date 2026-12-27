@@ -184,6 +184,12 @@
 
   /* contact buttons and the visit invitation */
   var talk = d.getElementById('message-us-button'), ways = d.getElementById('talk'), pop = d.getElementById('custom-popup-overlay');
+  if (talk && talk.firstElementChild.decode) { // the greeting bounce starts once the icon can be seen
+    talk.firstElementChild.decode().then(function () {
+      talk.classList.add('hello');
+      setTimeout(function () { talk.classList.remove('hello'); }, 3100);
+    }, function () {});
+  }
   if (talk && ways.showModal) {
     var shut = function () {
       if (!ways.open || ways.classList.contains('closing')) return;
