@@ -35,8 +35,6 @@ DEVELOPERS = {
     'SMDC and Federal Land': ['SM Development Corporation (SMDC)', 'Federal Land'],
     'SM Development Corporation': ['SM Development Corporation (SMDC)'],
 }
-# The page itself reports building work under way.
-BUILDING = ['be-u-talamban', 'futura-monte', 'mandtra-residences', 'the-wave-towers']
 # Pre-selling projects whose price table also lists finished homes.
 ALSO_READY = ['park-place-ii']
 
@@ -177,8 +175,6 @@ def facts(slug, where):
     city = city if isinstance(city, str) else city[0] or city[1]
     f = {'r': where[slug], 'c': CITIES.get(city, city), 'd': DEVELOPERS.get(developer, [developer]),
          's': ['ready' if badge == 'RFO' else 'pre-selling']}
-    if slug in BUILDING:
-        f['s'].append('under-construction')
     if slug in ALSO_READY:
         f['s'].append('ready')
     if kind == 'High-End Property':

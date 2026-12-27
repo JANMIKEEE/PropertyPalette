@@ -5,10 +5,10 @@
   var d = document, w = window, form = d.querySelector('.finder');
   if (!form) return;
   var field = form.elements, onHome = d.body.dataset.page === 'home', RESULTS = '/allproperties/';
-  var KEYS = ['q', 'type', 'location', 'city', 'min', 'max', 'beds', 'baths', 'area_min', 'area_max', 'status', 'developer'];
-  var MORE = ['city', 'beds', 'baths', 'area_min', 'area_max', 'status', 'developer'];
+  var KEYS = ['q', 'type', 'location', 'min', 'max', 'beds', 'baths', 'area_min', 'area_max', 'status', 'developer'];
+  var MORE = ['beds', 'baths', 'area_min', 'area_max', 'status', 'developer'];
   var TYPES = { 'condominium': 'Condominium', 'house-and-lot': 'House and Lot', 'townhouse': 'Townhouse', 'lot-only': 'Lot Only', 'commercial': 'Commercial Property', 'high-end': 'High-End Property' };
-  var STATUS = { 'pre-selling': 'Pre-selling', 'under-construction': 'Under Construction', 'ready': 'Ready for Occupancy', 'resale': 'Resale' };
+  var STATUS = { 'pre-selling': 'Pre-Selling', 'ready': 'Ready for Occupancy' };
   var HIDE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>';
   var list = [], ready = false, EMPTY = {};
   KEYS.forEach(function (k) { EMPTY[k] = ''; });
@@ -47,7 +47,6 @@
     var x = p.f, words = plain(f.q).split(/\s+/).filter(Boolean);
     if (words.length && !words.every(function (s) { return p[f.wide ? 'deep' : 'near'].indexOf(s) >= 0; })) return null;
     if (f.location && x.r !== f.location) return null;
-    if (f.city && x.c !== f.city) return null;
     if (f.status && x.s.indexOf(f.status) < 0) return null;
     if (f.developer && x.d.indexOf(f.developer) < 0) return null;
     var low = f.min || null, high = f.max || null, byUnit = f.beds !== '' || f.baths || f.area_min || f.area_max;
@@ -115,17 +114,12 @@
     list.forEach(function (p) { [].concat(of(p) || []).forEach(function (v) { n[v] = (n[v] || 0) + 1; }); });
     return n;
   }
-  function cities() {
-    var n = tally(function (p) { return !field.location.value || p.f.r === field.location.value ? p.f.c : null; });
-    options('city', Object.keys(n).sort());
-  }
   function range(low, high, say, unit) { return (low && high ? say(low) + ' to ' + say(high) : low ? 'From ' + say(low) : 'Up to ' + say(high)) + (unit || ''); }
   function labels(f) {
     var out = [], add = function (txt, keys) { out.push({ t: txt, k: keys }); };
     if (f.q) add('“' + f.q + '”', ['q']);
     if (f.type) add(TYPES[f.type], ['type']);
     if (f.location) add(f.location, ['location']);
-    if (f.city) add(f.city, ['city']);
     if (f.min || f.max) add(range(f.min, f.max, pesos), ['min', 'max']);
     if (f.beds !== '') add(f.beds === '0' ? 'Studio' : f.beds === '4' ? '4 bedrooms or more' : f.beds + (f.beds === '1' ? ' bedroom' : ' bedrooms'), ['beds']);
     if (f.baths) add(f.baths + (f.baths === '1' ? ' bathroom' : ' bathrooms') + ' or more', ['baths']);
@@ -141,7 +135,7 @@
       b.type = 'button';
       b.setAttribute('aria-label', 'Remove filter: ' + l.t);
       b.insertAdjacentHTML('beforeend', HIDE);
-      b.addEventListener('click', function () { l.k.forEach(function (k) { set(k, ''); }); if (l.k[0] === 'location') cities(); update(); field[l.k[0]].focus({ preventScroll: true }); });
+      b.addEventListener('click', function () { l.k.forEach(function (k) { set(k, ''); }); update(); field[l.k[0]].focus({ preventScroll: true }); });
       li.appendChild(b); ul.appendChild(li);
     });
   }
@@ -161,7 +155,6 @@
     count.textContent = '';
     if (n || !used.length) { count.appendChild(make('strong', '', plural(n))); count.appendChild(d.createTextNode(!used.length ? ' to explore' : n === 1 ? ' matches' : ' match')); }
     else count.textContent = found.maybe.length ? 'No exact match, ' + found.maybe.length + ' possible' : 'No match yet. Try fewer filters.';
-    all('.fd-quick a[data-place]', form).forEach(function (a) { a.classList.toggle('now', a.dataset.place === f.location); });
     chips(form.querySelector('.fd-chips'), onHome ? f : EMPTY);
     if (!onHome) results(f, found, used.length);
   }
@@ -205,7 +198,7 @@
   function button(txt, go) { var b = make('button', '', txt); b.type = 'button'; b.addEventListener('click', go); return b; }
   function reset() {
     KEYS.forEach(function (k) { field[k].value = ''; });
-    cities(); update();
+    update();
   }
   function results(f, found, on) {
     all('.fd-note', box).forEach(function (n) { n.remove(); });
@@ -226,7 +219,7 @@
     bar.querySelector('h2').textContent = found.sure.length ? plural(found.sure.length) + ' found' : 'No exact match';
     chips(bar.querySelector('.fd-chips'), f);
     found.sure.forEach(function (h) { put(h, f); });
-    if (!found.sure.length) note(f.status === 'resale' ? 'No resale homes are listed right now' : 'Nothing listed matches every filter', 'Remove a filter above or widen your budget. You can also tell us what you need and we will look for it.', [ask(), button('Clear filters', reset)]);
+    if (!found.sure.length) note('Nothing listed matches every filter', 'Remove a filter above or widen your budget. You can also tell us what you need and we will look for it.', [ask(), button('Clear filters', reset)]);
     if (found.maybe.length) {
       note(plural(found.maybe.length) + ' may also fit', 'These match your other filters, but a detail you asked for, such as the price, size or number of rooms, is not published yet. Ask us and we will confirm it.', [link('Ask us about these', '/contact-us/')]);
       found.maybe.forEach(function (h) { put(h, f); });
@@ -238,7 +231,7 @@
   form.querySelector('[data-edit]').addEventListener('click', function () { form.classList.remove('fd-shut'); field.q.focus({ preventScroll: true }); });
   clear.addEventListener('click', function () { reset(); field.q.focus({ preventScroll: true }); });
   form.addEventListener('input', update);
-  form.addEventListener('change', function (e) { if (e.target === field.location) cities(); update(); });
+  form.addEventListener('change', update);
   form.addEventListener('submit', function (e) {
     e.preventDefault(); e.stopPropagation();
     var f = read();
@@ -252,15 +245,13 @@
   function fill() {
     // Coming back to the home page brings the last choices back too.
     var s = new URLSearchParams(onHome && history.state && history.state.finder || location.search);
-    KEYS.forEach(function (k) { if (k !== 'city') set(k, (s.get(k) || '').slice(0, 80)); });
-    cities();
-    set('city', s.get('city') || '');
+    KEYS.forEach(function (k) { set(k, (s.get(k) || '').slice(0, 80)); });
     if (sort) { sort.value = s.get('sort') || ''; if (sort.selectedIndex < 0) sort.value = ''; }
     if (MORE.some(function (k) { return field[k].value !== ''; })) showMore(w.innerWidth >= 810);
     // On a phone the results come first: the panel folds into one button.
     if (!onHome && w.innerWidth < 810 && chosen(read()).length) form.classList.add('fd-shut');
   }
-  fetch('/assets/data/search.json?v=2').then(function (r) { return r.json(); }).then(function (j) {
+  fetch('/assets/data/search.json?v=3').then(function (r) { return r.json(); }).then(function (j) {
     list = j.filter(function (p) { return p.f; });
     list.forEach(function (p) {
       var x = p.f, kinds = {};
