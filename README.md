@@ -6,6 +6,7 @@ The website at https://propertypaletteph.com, hosted on GitHub Pages. Plain HTML
 | --- | --- |
 | `allproperties/`, `blog/`, `location/`, `property-type/` | One folder per page, each with an `index.html` |
 | `assets/css/` | `site.css` for every page, plus one file per page type |
+| `assets/css/typography.css` | The type scale: every heading, paragraph, label and button size on the site is set here |
 | `assets/js/site.js` | Menu, search, photo viewer, statistics and forms |
 | `assets/data/search.json` | What the site search looks through |
 | `assets/projects/`, `assets/img/` | Photos, each in a few sizes |
@@ -13,7 +14,8 @@ The website at https://propertypaletteph.com, hosted on GitHub Pages. Plain HTML
 
 ## Changing a page
 - A project's price appears on its own page. Search the repository for the old price before changing it, because blog posts can mention it too.
-- After editing `site.css` or `site.js`, change the `?v=` part of its link on the pages so visitors get the new copy.
+- After editing `site.css`, `typography.css` or `site.js`, change the `?v=` part of its link on the pages so visitors get the new copy.
+- Text sizes come from `typography.css`. Give new text one of its classes (`t-h2`, `t-h3`, `t-h4`, `t-lead`, `t-body`, `t-small`, `t-label`) or use its variables, such as `var(--t-body)`, instead of typing a size.
 - A new page also needs an entry in `sitemap.xml` and `assets/data/search.json`, and a card on the lists it belongs to.
 
 ## Forms

@@ -1,0 +1,52 @@
+/* Type scale for the whole site. Change a size here and every page follows.
+   Sizes grow smoothly from phone (390px) to desktop (1440px). */
+:root{
+  --t-display:clamp(44px,33.6px + 2.67vw,72px); /* "Let's take a tour", "Thank You" */
+  --t-h1:clamp(30px,21.8px + 2.1vw,52px);       /* page title */
+  --t-h2:clamp(26px,21.5px + 1.15vw,38px);      /* section title, property and article title */
+  --t-h2s:clamp(23px,21.1px + .48vw,28px);      /* section title inside a page's details */
+  --t-h3:clamp(20px,18.5px + .38vw,24px);       /* subheading */
+  --t-h4:clamp(18px,17.3px + .19vw,20px);       /* card title, FAQ question */
+  --t-lead:clamp(17px,15.9px + .28vw,20px);     /* introduction */
+  --t-body:clamp(16px,15.6px + .1vw,17px);      /* paragraph */
+  --t-small:15px;                               /* captions, card details */
+  --t-label:clamp(13px,12.6px + .1vw,14px);     /* uppercase labels and tags */
+  --t-button:16px;
+  --t-nav:17px;
+  --t-form-title:clamp(28px,26.5px + .38vw,32px);
+
+  --l-display:1.1; --l-heading:1.15; --l-sub:1.3; --l-lead:1.5; --l-body:1.6; --l-label:1.4;
+  --s-heading:-.03em; --s-sub:-.02em; --s-label:.14em;
+  --w-title:600; --w-heading:500; --w-strong:500; --w-body:400;
+}
+
+/* Roles. The pp-styles-preset names come from the original design. */
+#main .t-display,#main .pp-styles-preset-vog0nl{--pp-font-size:var(--t-display);--pp-line-height:var(--l-display);--pp-letter-spacing:-.04em;--pp-font-weight:var(--w-title)}
+#main h1.pp-styles-preset-1br6eam,#main p.pp-styles-preset-1br6eam{--pp-font-size:var(--t-h1);--pp-line-height:var(--l-heading);--pp-letter-spacing:var(--s-heading);--pp-font-weight:var(--w-title)}
+#main .t-h2,#main h2.pp-styles-preset-1br6eam,#main .pp-styles-preset-1xu6dla,#main .pp-styles-preset-y6hr28{--pp-font-size:var(--t-h2);--pp-line-height:var(--l-heading);--pp-letter-spacing:var(--s-heading);--pp-font-weight:var(--w-heading);--pp-font-weight-bold:var(--w-heading)}
+#main .t-h2s,#main [data-name="CONTACT"] h2.pp-styles-preset-1xu6dla,#main [data-name="RELATED PROPERTIES"] :is(h2,h3).pp-styles-preset-43wcqg{--pp-font-size:var(--t-h2s);--pp-line-height:1.25;--pp-letter-spacing:var(--s-sub);--pp-font-weight:var(--w-heading)}
+#main .t-h3,#main :is(h2,h3).pp-styles-preset-43wcqg,#main p.pp-styles-preset-1xu6dla{--pp-font-weight-bold:var(--w-heading);--pp-font-size:var(--t-h3);--pp-line-height:var(--l-sub);--pp-letter-spacing:var(--s-sub);--pp-font-weight:var(--w-heading)}
+#main .t-h4,#main .pp-styles-preset-13e8017{--pp-font-size:var(--t-h4);--pp-line-height:1.35;--pp-letter-spacing:var(--s-sub);--pp-font-weight:var(--w-heading)}
+#main .t-lead,#main .pp-styles-preset-1ipyy2d,#main p.pp-styles-preset-43wcqg{--pp-font-size:var(--t-lead);--pp-line-height:var(--l-lead);--pp-letter-spacing:0;--pp-font-weight:var(--w-strong)}
+#main .t-body,#main .t-body-strong,#main .pp-styles-preset-taikjb,#main .pp-styles-preset-1od6yli{--pp-font-size:var(--t-body);--pp-line-height:var(--l-body);--pp-letter-spacing:0;--pp-font-weight:var(--w-body)}
+#main .t-body-strong{--pp-font-weight:var(--w-strong)}
+#main .t-small{--pp-font-size:var(--t-small);--pp-line-height:1.5;--pp-letter-spacing:0;--pp-font-weight:var(--w-body)}
+#main .t-foot,#main .pp-styles-preset-1kmt2ta{--pp-font-size:16px;--pp-line-height:1.4;--pp-letter-spacing:0;--pp-font-weight:var(--w-strong)}
+#main .t-label,#main .pp-styles-preset-1yqoxk2{--pp-font-size:var(--t-label);--pp-line-height:var(--l-label);--pp-letter-spacing:var(--s-label);--pp-font-weight:var(--w-title)}
+#main .t-meta,#main .pp-styles-preset-1itnuht,#main .pp-styles-preset-1grz3m7{--pp-font-size:13px;--pp-line-height:var(--l-label);--pp-letter-spacing:.12em;--pp-font-weight:var(--w-strong)}
+#main .t-button{--pp-font-size:var(--t-button);--pp-line-height:1.3;--pp-letter-spacing:0;--pp-font-weight:var(--w-strong)}
+#main .t-button-sm{--pp-font-size:14px;--pp-line-height:16px;--pp-letter-spacing:-.2px;--pp-font-weight:700}
+#main .t-form-title{--pp-font-size:var(--t-form-title);--pp-line-height:1.25;--pp-letter-spacing:-.02em}
+#main .t-form-button{--pp-font-size:20px;--pp-line-height:1.15;--pp-letter-spacing:-.02em}
+#main [data-name="Details wrapper"] p.pp-styles-preset-43wcqg{--pp-font-size:var(--t-h3);--pp-line-height:var(--l-sub);--pp-letter-spacing:var(--s-sub)}
+#main .pp-styles-preset-krj6g{--pp-font-size:var(--t-body);--pp-line-height:var(--l-body)}
+
+/* The email address in the footer, and the privacy policy text, set their own font: bring them in line. */
+#main [data-name="FOOTER"] p:not([class*="preset"]):not([class*=" t-"]):not([class*=" v"]){--pp-font-family:"Geist","Geist Placeholder",sans-serif;--pp-font-family-bold:"Geist","Geist Placeholder",sans-serif;--pp-font-size:16px;--pp-line-height:1.4;--pp-font-weight:var(--w-strong);--pp-font-weight-bold:var(--w-strong)}
+#main .pp-1iua49h p,#main .pp-1iua49h strong{--pp-font-family:"Geist","Geist Placeholder",sans-serif;--pp-font-family-bold:"Geist","Geist Placeholder",sans-serif}
+#main .pp-1iua49h p:not(.t-h4){--pp-font-size:var(--t-body);--pp-line-height:var(--l-body)}
+
+#main .pp-form-input{--pp-input-font-size:16px}
+#main [data-name="FOOTER"] div:has(>nav a[href^="sms:09"]){align-items:flex-start}
+#main .t-h4{--pp-font-family-bold:"Geist","Geist Placeholder",sans-serif}
+#main p{text-wrap-style:pretty}
