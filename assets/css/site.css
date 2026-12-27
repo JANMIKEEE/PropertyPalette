@@ -283,5 +283,10 @@ html:has(.talk[open]){overflow:hidden}
 section>.team-intro{margin-bottom:36px}
 #main section:has(>.team-intro){height:auto;min-height:0}
 @media(min-width:1200px){#main .team-intro+div{align-items:center}}
-@media(max-width:1199.98px){section>.team-intro{margin-bottom:4px}[data-page=contact-us] section>.team-intro{margin-bottom:16px}}
+/* phone and tablet: no icon rows (Customer-centered Service, Excellence, Integrity) between the text and the form */
+@media(max-width:1199.98px){section>.team-intro{margin-bottom:28px}[data-page=property] section>.team-intro{margin-bottom:8px}#main :is(.pp-eju4jk,.pp-1fxi0yx,.pp-1vqclsw){display:none}}
 @media(min-width:1200px){.pp-1bq3un9+.team-intro{margin-top:16px}}
+
+/* Home page questions: closer together */
+#main [data-name="FAQ Top"]{padding-block:14px}
+@media(min-width:1200px){#main [data-name="FAQ Top"]{padding-block:18px}}
