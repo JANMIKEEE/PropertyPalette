@@ -8,12 +8,15 @@ The website at https://propertypaletteph.com, hosted on GitHub Pages. Plain HTML
 | `assets/css/` | `site.css` for every page, plus one file per page type |
 | `assets/css/typography.css` | The type scale: every heading, paragraph, label and button size on the site is set here |
 | `assets/js/site.js` | Menu, search, photo viewer, statistics and forms |
-| `assets/data/search.json` | What the site search looks through |
+| `assets/js/finder.js`, `assets/css/finder.css` | The Property Finder on the home page and its results on All Properties |
+| `assets/data/search.json` | What the site search and the Property Finder look through |
+| `tools/search-facts.py` | Refreshes the prices, sizes, rooms and status the Property Finder filters by |
 | `assets/projects/`, `assets/img/` | Photos, each in a few sizes |
 | `assets/share/` | The picture shown when a page is shared |
 
 ## Changing a page
 - A project's price appears on its own page. Search the repository for the old price before changing it, because blog posts can mention it too.
+- After changing a price, size, status or address on a property page, run `python3 tools/search-facts.py` so the Property Finder shows it too. A project with no table of units has its facts at the top of that script.
 - After editing `site.css`, `typography.css` or `site.js`, change the `?v=` part of its link on the pages so visitors get the new copy.
 - Text sizes come from `typography.css`. Give new text one of its classes (`t-h2`, `t-h3`, `t-h4`, `t-lead`, `t-body`, `t-small`, `t-label`) or use its variables, such as `var(--t-body)`, instead of typing a size.
 - A new page also needs an entry in `sitemap.xml` and `assets/data/search.json`, and a card on the lists it belongs to.
