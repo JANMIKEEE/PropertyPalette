@@ -1,9 +1,11 @@
 /* "Meet John and Hannah" and "Key Features" on the home page. */
-@font-face{font-family:"Allura";src:url("/assets/home/allura.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Courgette";src:url("/assets/home/courgette.woff2") format("woff2");font-display:swap}
+
 .pp-home,.pp-home *{box-sizing:border-box}
 .pp-home{width:100%;font-family:"Geist",Arial,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
 .pp-home h2,.pp-home h3,.pp-home p,.pp-home ul,.pp-home .pp-quote,.pp-home figure{margin:0;padding:0}
-.pp-home h2,.pp-home h3{font-weight:500}
+.pp-home h2{font-weight:var(--w-section)}
+.pp-home h3{font-weight:var(--w-heading)}
 .pp-home a{color:inherit;text-decoration:none}
 .pp-home a:focus-visible{outline:2px solid #0b3a8a;outline-offset:3px;border-radius:6px}
 .pp-home img{display:block;width:100%;height:100%;object-fit:cover}
@@ -16,7 +18,7 @@
 .pp-home h2{font-size:var(--t-h2);line-height:var(--l-heading);letter-spacing:var(--s-heading)}
 .pp-meet h2{margin-top:22px}
 .pp-meet .pp-lead{margin-top:20px;font-size:var(--t-body);line-height:var(--l-body);color:#22242a}
-.pp-meet p.pp-quote{margin-top:26px;font:400 clamp(32px,29px + .76vw,40px)/1.35 "Allura",cursive;color:#123a7a}
+.pp-meet p.pp-quote{margin-top:26px;font:400 clamp(23px,20.4px + .67vw,30px)/1.4 "Courgette",cursive;text-wrap-style:balance;color:#123a7a}
 .pp-meet ul{margin-top:26px;list-style:none;border-top:1px solid #e3e5ec}
 .pp-meet li{border-bottom:1px solid #e3e5ec}
 .pp-meet li a{display:flex;align-items:center;gap:14px;min-height:60px;font-size:16px;color:#4b4d55}
@@ -85,13 +87,13 @@
 @media (max-width:809.98px){.pp-loc{padding:50px 20px}.pp-home .pp-place{aspect-ratio:.77;border-radius:18px}.pp-place-in{padding:14px;gap:10px}.pp-place-btn{padding:8px 11px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.pp-place img{transition:none}}
 
-@font-face{font-family:"Source Serif 4";src:url("/assets/home/source-serif.woff2") format("woff2");font-display:swap}
+
 .pp-join{background:#fff;padding:96px 48px}
 .pp-join .pp-in{display:grid;grid-template-columns:1fr 1fr;gap:90px}
 .pp-home .pp-join img{height:auto;aspect-ratio:722/621}
 .pp-join-text{display:flex;flex-direction:column;align-items:flex-start}
 .pp-join-tag{font-size:var(--t-label);font-weight:600;letter-spacing:var(--s-label);text-transform:uppercase;color:#1b0a7a}
-.pp-home .pp-join h2{margin:18px 0 30px;font-family:"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.02em;color:#2b3127;text-wrap:balance}
+.pp-home .pp-join h2{margin:18px 0 30px;color:#2b3127;text-wrap:balance}
 .pp-join ol{width:100%;margin:0 0 32px;padding:0;list-style:none;counter-reset:join}
 .pp-join li{display:flex;align-items:baseline;gap:20px;padding:17px 0;border-top:1px solid #e2e2e2;font-size:var(--t-body);line-height:1.5;color:#2b2f2a;counter-increment:join}
 .pp-join li::before{flex:none;width:20px;content:counter(join,decimal-leading-zero);font-size:14px;color:#8a6d3b}

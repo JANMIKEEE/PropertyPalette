@@ -1,4 +1,7 @@
 /* Type scale for the whole site. Change a size here and every page follows.
+   One font family everywhere: Geist. The levels differ by size and weight only: titles (h1, h2)
+   are semi-bold, subheadings (h3, h4) medium, text regular. The one exception is the handwritten
+   line in "Meet John and Hannah" on the home page (Courgette, assets/home/sections.css).
    Sizes grow smoothly from phone (390px) to desktop (1440px). */
 :root{
   --t-display:clamp(44px,33.6px + 2.67vw,72px); /* "Let's take a tour", "Thank You" */
@@ -14,18 +17,18 @@
   --t-label:clamp(13px,12.6px + .1vw,14px);     /* uppercase labels and tags */
   --t-button:16px;
   --t-nav:17px;
-  --t-form-title:clamp(28px,26.5px + .38vw,32px);
+  --t-form-title:var(--t-h2s);
 
   --l-display:1.1; --l-heading:1.15; --l-sub:1.3; --l-lead:1.5; --l-body:1.6; --l-label:1.4;
   --s-heading:-.03em; --s-sub:-.02em; --s-label:.14em;
-  --w-title:600; --w-heading:500; --w-strong:500; --w-body:400;
+  --w-title:600; --w-section:600; --w-heading:500; --w-strong:500; --w-body:400;
 }
 
 /* Roles. The pp-styles-preset names come from the original design. */
 #main .t-display,#main .pp-styles-preset-vog0nl{--pp-font-size:var(--t-display);--pp-line-height:var(--l-display);--pp-letter-spacing:-.04em;--pp-font-weight:var(--w-title)}
 #main h1.pp-styles-preset-1br6eam,#main p.pp-styles-preset-1br6eam{--pp-font-size:var(--t-h1);--pp-line-height:var(--l-heading);--pp-letter-spacing:var(--s-heading);--pp-font-weight:var(--w-title)}
-#main .t-h2,#main h2.pp-styles-preset-1br6eam,#main .pp-styles-preset-1xu6dla,#main .pp-styles-preset-y6hr28{--pp-font-size:var(--t-h2);--pp-line-height:var(--l-heading);--pp-letter-spacing:var(--s-heading);--pp-font-weight:var(--w-heading);--pp-font-weight-bold:var(--w-heading)}
-#main .t-h2s,#main [data-name="CONTACT"] h2.pp-styles-preset-1xu6dla,#main [data-name="RELATED PROPERTIES"] :is(h2,h3).pp-styles-preset-43wcqg{--pp-font-size:var(--t-h2s);--pp-line-height:1.25;--pp-letter-spacing:var(--s-sub);--pp-font-weight:var(--w-heading)}
+#main .t-h2,#main h2.pp-styles-preset-1br6eam,#main .pp-styles-preset-1xu6dla,#main .pp-styles-preset-y6hr28{--pp-font-size:var(--t-h2);--pp-line-height:var(--l-heading);--pp-letter-spacing:var(--s-heading);--pp-font-weight:var(--w-section);--pp-font-weight-bold:var(--w-section)}
+#main .t-h2s,#main [data-name="CONTACT"] h2.pp-styles-preset-1xu6dla,#main [data-name="RELATED PROPERTIES"] :is(h2,h3).pp-styles-preset-43wcqg{--pp-font-size:var(--t-h2s);--pp-line-height:1.25;--pp-letter-spacing:var(--s-sub);--pp-font-weight:var(--w-section)}
 #main .t-h3,#main :is(h2,h3).pp-styles-preset-43wcqg,#main p.pp-styles-preset-1xu6dla{--pp-font-weight-bold:var(--w-heading);--pp-font-size:var(--t-h3);--pp-line-height:var(--l-sub);--pp-letter-spacing:var(--s-sub);--pp-font-weight:var(--w-heading)}
 #main .t-h4,#main .pp-styles-preset-13e8017{--pp-font-size:var(--t-h4);--pp-line-height:1.35;--pp-letter-spacing:var(--s-sub);--pp-font-weight:var(--w-heading)}
 #main .t-lead,#main .pp-styles-preset-1ipyy2d,#main p.pp-styles-preset-43wcqg{--pp-font-size:var(--t-lead);--pp-line-height:var(--l-lead);--pp-letter-spacing:0;--pp-font-weight:var(--w-strong)}
@@ -37,8 +40,8 @@
 #main .t-meta,#main .pp-styles-preset-1itnuht,#main .pp-styles-preset-1grz3m7{--pp-font-size:13px;--pp-line-height:var(--l-label);--pp-letter-spacing:.12em;--pp-font-weight:var(--w-strong)}
 #main .t-button{--pp-font-size:var(--t-button);--pp-line-height:1.3;--pp-letter-spacing:0;--pp-font-weight:var(--w-strong)}
 #main .t-button-sm{--pp-font-size:14px;--pp-line-height:16px;--pp-letter-spacing:-.2px;--pp-font-weight:700}
-#main .t-form-title{--pp-font-size:var(--t-form-title);--pp-line-height:1.25;--pp-letter-spacing:-.02em}
-#main .t-form-button{--pp-font-size:20px;--pp-line-height:1.15;--pp-letter-spacing:-.02em}
+#main .t-form-title{--pp-font-size:var(--t-form-title);--pp-line-height:1.25;--pp-letter-spacing:var(--s-sub);--pp-font-weight:var(--w-section)}
+#main .t-form-button{--pp-font-size:18px;--pp-line-height:1.3;--pp-letter-spacing:0;--pp-font-weight:var(--w-title)}
 #main [data-name="Details wrapper"] p.pp-styles-preset-43wcqg{--pp-font-size:var(--t-h3);--pp-line-height:var(--l-sub);--pp-letter-spacing:var(--s-sub)}
 #main .pp-styles-preset-krj6g{--pp-font-size:var(--t-body);--pp-line-height:var(--l-body)}
 
@@ -53,8 +56,8 @@
 #main p{text-wrap-style:pretty}
 
 /* Main title of every page except the home page. On phones and tablets a property's title is an h2. */
-body:not([data-page=home]) #main h1,body[data-page=property] #main [data-name="Details wrapper"] h2.pp-styles-preset-1xu6dla{--pp-font-size:var(--t-page);font-size:var(--t-page);text-wrap-style:balance}
+body:not([data-page=home]) #main h1,body[data-page=property] #main [data-name="Details wrapper"] h2.pp-styles-preset-1xu6dla{--pp-font-size:var(--t-page);--pp-font-weight:var(--w-title);font-size:var(--t-page);text-wrap-style:balance}
 
 /* Starting price and unit sizes on every property card (tools/card-prices.py) */
-#main .card-facts{margin:6px 0 0;color:#000b5e;font-family:Geist,Inter,Arial,sans-serif;font-size:var(--t-body);font-weight:var(--w-title);line-height:1.35;letter-spacing:-.01em;text-align:left}
+#main .card-facts{margin:6px 0 0;color:#000b5e;font-family:Geist,Arial,sans-serif;font-size:var(--t-body);font-weight:var(--w-title);line-height:1.35;letter-spacing:-.01em;text-align:left}
 #main .pp-2ppawf .card-facts{color:#fff}
