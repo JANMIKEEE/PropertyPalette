@@ -184,23 +184,45 @@
 
   /* contact buttons and the visit invitation */
   var talk = d.getElementById('message-us-button'), ways = d.getElementById('talk'), pop = d.getElementById('custom-popup-overlay');
-  if (talk && talk.firstElementChild.decode) { // the greeting bounce starts once the icon can be seen
-    talk.firstElementChild.decode().then(function () {
-      /* First visit: 15 seconds of big jumps, carried on if the visitor opens another page meanwhile.
-         After that, and on later visits: one soft bounce every 60 seconds, counted across pages. */
-      var JUMP = 15000, EVERY = 60000, now = Date.now();
-      var read = function (k) { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } };
-      var keep = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage is switched off */ } };
-      var first = read('pp-first-visit'), last = read('pp-last-bounce');
-      if (!first) { first = now; last = now + JUMP; keep('pp-first-visit', first); keep('pp-last-bounce', last); }
-      var left = Math.round((first + JUMP - now) / 1000);
-      talk.addEventListener('animationend', function () { talk.classList.remove('jump', 'hello'); });
-      if (left > 0 && left <= JUMP / 1000) { talk.style.setProperty('--jumps', left); talk.classList.add('jump'); }
-      setTimeout(function soft() {
-        if (!ways.open && !talk.classList.contains('jump')) talk.classList.add('hello');
-        keep('pp-last-bounce', Date.now());
-        setTimeout(soft, EVERY);
-      }, Math.min(EVERY + JUMP, Math.max(0, last + EVERY - now)));
+  /* The icon bounces, calms down and stops, in one animation so that nothing jumps between the stages.
+     First visit: 15 s strong, soft until 60 s. Every page opened after that: 5 s strong, soft until 20 s.
+     The last seconds of each fade out. */
+  var hop = null;
+  function bounce(strong, total) {
+    var icon = talk.firstElementChild, frames = [], t = 0, ease = 2.5, fade = Math.min(8, total / 3);
+    var mix = function (a, b, k) { return a + (b - a) * k; };
+    var smooth = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    var frame = function (at, y, turn, squash, curve) {
+      if (at <= total) frames.push({ offset: at / total, easing: curve, transform: 'translateY(' + -y.toFixed(2) + 'px) rotate(' + turn.toFixed(2) + 'deg) scale(' + (1 + squash).toFixed(3) + ',' + (1 - squash * 1.15).toFixed(3) + ')' });
+    };
+    var up = 'cubic-bezier(.25,.65,.45,1)', down = 'cubic-bezier(.55,0,.75,.4)';
+    while (t < total - 0.5) {
+      var k = 1 - smooth((t - strong + ease / 2) / ease); // 1 is strong, 0 is soft
+      var size = 1 - smooth((t - total + fade) / fade), long = mix(1.875, 1, k);
+      frame(t, 0, 0, 0.12 * k * size, up);
+      frame(t + long * mix(0.21, 0.32, k), mix(13, 38, k) * size, -9 * k * size, 0, down);
+      frame(t + long * mix(0.42, 0.58, k), 0, 0, 0.09 * k * size, up);
+      frame(t + long * mix(0.58, 0.78, k), mix(6, 17, k) * size, 8 * k * size, 0, down);
+      if (k < 1) frame(t + long * mix(0.74, 0.995, k), 0, 0, 0, 'linear');
+      t += long;
+    }
+    frames = frames.filter(function (f, n) { return !n || f.offset > frames[n - 1].offset; });
+    frames.push({ offset: 1, transform: 'none' });
+    icon.style.transformOrigin = '50% 100%';
+    hop = icon.animate(frames, { duration: total * 1000 });
+    hop.onfinish = function () { hop = null; };
+  }
+  function settle() { // stop where it stands and sit down softly
+    if (!hop) return;
+    var icon = talk.firstElementChild, now = getComputedStyle(icon).transform;
+    hop.cancel(); hop = null;
+    icon.animate([{ transform: now }, { transform: 'none' }], { duration: 250, easing: 'ease-out' });
+  }
+  if (talk && talk.firstElementChild.animate && !calm()) {
+    talk.firstElementChild.decode().then(function () { // starts once the icon can be seen
+      var first = false;
+      try { first = !localStorage.getItem('pp-first-visit'); localStorage.setItem('pp-first-visit', '1'); } catch (e) { /* storage is switched off */ }
+      if (first) bounce(15, 60); else bounce(5, 20);
     }, function () {});
   }
   if (talk && ways.showModal) {
@@ -210,7 +232,7 @@
       setTimeout(function () { ways.classList.remove('closing'); ways.close(); }, calm() ? 0 : 190);
     };
     talk.addEventListener('click', function () {
-      talk.classList.remove('jump', 'hello');
+      settle();
       d.documentElement.style.paddingRight = w.innerWidth - d.documentElement.clientWidth + 'px'; // keeps the page still while its scroll bar is hidden
       ways.showModal();
     });
@@ -268,6 +290,75 @@
     setTimeout(function invite() { if (ways && ways.open) return setTimeout(invite, 10000); pop.style.display = 'flex'; }, 10000);
     pop.addEventListener('click', function (e) { if (e.target.closest('button')) pop.style.display = 'none'; });
   }
+
+  /* carousels: they scroll by touch, trackpad or keyboard; the buttons and dots are added here */
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="';
+  all('[data-car]').forEach(function (car) {
+    var track = car.querySelector('.car-track'), bar = d.createElement('div'), pages = 0;
+    track.tabIndex = 0; track.setAttribute('role', 'region'); track.setAttribute('aria-label', car.dataset.car);
+    bar.className = 'car-nav';
+    bar.innerHTML = '<button type="button" aria-label="Previous: ' + car.dataset.car + '">' + ARROW + 'm15 5-7 7 7 7"/></svg></button><span class="car-dots" aria-hidden="true"></span><button type="button" aria-label="Next: ' + car.dataset.car + '">' + ARROW + 'm9 5 7 7-7 7"/></svg></button>';
+    car.appendChild(bar);
+    var back = bar.firstElementChild, next = bar.lastElementChild, dots = bar.children[1];
+    var step = function () { return track.children[1].offsetLeft - track.children[0].offsetLeft; };
+    var shown = function () { return Math.max(1, Math.round(track.clientWidth / step())); };
+    function mark() {
+      var room = track.scrollWidth - track.clientWidth, count = Math.max(1, track.children.length - shown() + 1);
+      var at = room > 1 ? Math.round(track.scrollLeft / room * (count - 1)) : 0;
+      if (count !== pages) { pages = count; dots.innerHTML = new Array(count + 1).join('<i></i>'); }
+      all('i', dots).forEach(function (i, n) { i.className = n === at ? 'on' : ''; });
+      bar.hidden = room < 2;
+      back.disabled = track.scrollLeft < 2; next.disabled = track.scrollLeft > room - 2;
+    }
+    function go(way) { track.scrollBy({ left: way * step() * shown(), behavior: calm() ? 'auto' : 'smooth' }); }
+    back.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    var wait; track.addEventListener('scroll', function () { if (!wait) wait = requestAnimationFrame(function () { wait = 0; mark(); }); }, { passive: true });
+    if (w.ResizeObserver) new ResizeObserver(mark).observe(track); else w.addEventListener('resize', mark);
+    mark();
+  });
+
+  /* Featured property card, lower left. It steps aside for forms, the search panel and the footer,
+     and once closed it stays away for the rest of the visit. */
+  var gone = function () { try { return sessionStorage.getItem('pp-pick-closed'); } catch (e) { return 0; } };
+  var skip = /^\/(contact-us|join-us|thank-you|privacy-policy|404)/.test(location.pathname) || !d.querySelector('.nav');
+  if (!skip && !gone() && w.IntersectionObserver && w.fetch) setTimeout(function () {
+    fetch('/assets/data/featured.json?v=1').then(function (r) { return r.json(); }).then(function (list) {
+      list = list.filter(function (x) { return x.url !== location.pathname; });
+      var box = d.createElement('aside'), at = 0, held = false, busy = [];
+      box.className = 'pick'; box.setAttribute('aria-label', 'Featured properties');
+      box.innerHTML = '<div class="pick-view"><div class="pick-track">' + list.concat(list[0]).map(function (x) {
+        return '<a href="' + x.url + '"><img src="' + x.image + '" width="96" height="88" alt=""><div><small>Featured property</small><b>' + x.name + '</b><span>' + x.place + '<br>' + x.price + '</span></div></a>';
+      }).join('') + '</div></div><button type="button" aria-label="Close featured properties"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button>';
+      d.body.appendChild(box);
+      var row = box.querySelector('.pick-track'), cards = all('a', row);
+      function place(n, still) {
+        row.style.transition = still ? 'none' : ''; row.style.transform = 'translateX(' + -100 * n + '%)';
+        cards.forEach(function (c, i) { c.inert = i !== n; });
+      }
+      place(0, true);
+      var turn = setInterval(function () {
+        if (held || d.hidden || !box.classList.contains('show')) return;
+        if (at === list.length) { at = 0; place(0, true); void row.offsetWidth; } // the last card is a copy of the first
+        place(++at);
+      }, 3000);
+      box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+      box.addEventListener('pointerleave', function () { held = false; });
+      box.addEventListener('focusin', function () { held = box.matches(':focus-within') && !!box.querySelector(':focus-visible'); });
+      box.addEventListener('focusout', function () { held = false; });
+      var look = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { busy = busy.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) busy.push(e.target); });
+        box.classList.toggle('show', !busy.length);
+      }, { rootMargin: '-45% 0px 0px 0px' });
+      all('form, footer, .car-nav, .pj-cta, iframe').forEach(function (x) { look.observe(x); });
+      if (!d.querySelector('form, footer')) box.classList.add('show');
+      box.lastElementChild.addEventListener('click', function () {
+        try { sessionStorage.setItem('pp-pick-closed', '1'); } catch (e) { /* storage is switched off */ }
+        clearInterval(turn); look.disconnect(); box.classList.remove('show');
+        setTimeout(function () { box.remove(); }, 500);
+      });
+    }).catch(function () { /* the page works without it */ });
+  }, 2500);
 
   /* statistics (Google Analytics) */
   var page = { type: d.body.dataset.page, property: d.body.dataset.property };

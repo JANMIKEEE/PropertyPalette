@@ -1,0 +1,30 @@
+[
+ {
+  "url": "/allproperties/costa-mira-beachtown-mactan/",
+  "name": "Costa Mira Beachtown Mactan",
+  "place": "Lapu-Lapu City, Cebu",
+  "price": "From ₱6.3M",
+  "image": "/assets/img/costa-mira-beachtown-mactan-512.webp"
+ },
+ {
+  "url": "/allproperties/aruga/",
+  "name": "Aruga Resort and Residences",
+  "place": "Lapu-Lapu City, Cebu",
+  "price": "From ₱29M",
+  "image": "/assets/img/aruga-512.webp"
+ },
+ {
+  "url": "/allproperties/the-wave-towers/",
+  "name": "The Wave Towers",
+  "place": "Cebu IT Park, Cebu City",
+  "price": "From ₱7.6M",
+  "image": "/assets/img/the-wave-towers-512.webp"
+ },
+ {
+  "url": "/allproperties/solinea/",
+  "name": "Solinea",
+  "place": "Cebu Business Park, Cebu City",
+  "price": "From ₱7.8M",
+  "image": "/assets/covers/solinea-640.webp"
+ }
+]
