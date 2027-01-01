@@ -61,9 +61,7 @@ def homes(kind, beds, **more):
 UNITS = {
     'amaia-skies-cubao': [unit('Studio and 1 Bedroom', CONDO, [0, 1], area=[18, 35])],
     'arcenas-highland-residences': [unit('3 to 4 Bedroom home', HOUSE, [3, 4], area=[202, 300])],
-    'aruga': homes(CONDO, [1, 2, 3, 4]),
     'ashana-coast-residences': [unit('House and lot', HOUSE)],
-    'astra-corporate': homes(CONDO, [0, 1]) + [unit('Office', OFFICE)],
     'auria-residences': homes(CONDO, [0, 1, 2]),
     'avida-centralis-towers': [unit('Studio to 2 Bedroom', CONDO, [0, 1, 2], area=[23, 38])],
     'avida-towers-verge': [unit('1 Bedroom', CONDO, [1], area=[22.9, 36])],
