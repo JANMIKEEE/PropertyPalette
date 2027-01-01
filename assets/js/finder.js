@@ -256,7 +256,7 @@
     if (sort) { sort.value = s.get('sort') || ''; if (sort.selectedIndex < 0) sort.value = ''; }
     if (MORE.some(function (k) { return field[k].value !== ''; })) showMore(!onHome && w.innerWidth >= 810);
   }
-  fetch('/assets/data/search.json?v=6').then(function (r) { return r.json(); }).then(function (j) {
+  fetch('/assets/data/search.json?v=7').then(function (r) { return r.json(); }).then(function (j) {
     list = j.filter(function (p) { return p.f; });
     list.forEach(function (p) {
       var x = p.f, kinds = {};
