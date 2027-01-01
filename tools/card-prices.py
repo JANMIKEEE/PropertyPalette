@@ -39,7 +39,10 @@ def facts(entry):
         low, high = (int(n + .5) for n in (min(sizes), max(sizes)))
         parts.append(f'{low}–{high} sqm' if high > low else f'{low} sqm')
     if tops:
-        parts[-1 if sizes else len(parts):] = [f'Up to {int(max(sizes + tops) + .5)} sqm']
+        # "Up to" units: a range only when the smallest known size is below all of them
+        low, high = (int(v + .5) for v in (min(sizes + tops), max(sizes + tops)))
+        text = f'{low}–{high} sqm' if sizes and min(sizes) < min(tops) else f'Up to {high} sqm'
+        parts[len(parts) - bool(sizes):] = [text]
     if not f.get('p'):
         parts.insert(0, 'Price on request')
     return ' · '.join(parts)
