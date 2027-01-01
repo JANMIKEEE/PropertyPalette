@@ -1,8 +1,9 @@
 /* Layout for every screen size. Loaded last on every page.
    Phone: under 640px. Two columns: 640 to 1199px (tablets, and phones on their side). Three columns: 1200px and up. */
 
-/* ---- Home page cover: the photo fills the whole block, the search panel sits in its lower part ---- */
-.cover{position:relative;display:flex;flex-direction:column;width:100%;min-height:600px;min-height:clamp(560px,100vh,1100px);min-height:clamp(560px,100svh,1100px);overflow:hidden;background:#0d2c40}
+/* ---- Home page cover: the photo fills the whole block, the search panel sits in its lower part.
+   --peek is the part of the screen left for the heading of the next section ---- */
+.cover{position:relative;display:flex;flex-direction:column;width:100%;--peek:200px;min-height:600px;min-height:clamp(450px,100vh - var(--peek),1100px);min-height:clamp(450px,100svh - var(--peek),1100px);overflow:hidden;background:#0d2c40}
 #main .cover>section,#main .cover .pp-16f9rpu{position:static;overflow:visible;height:auto}
 #main .cover>section{flex:1 0 auto;justify-content:flex-end;padding:150px 0 26px}
 #main .cover .pp-16f9rpu{will-change:auto}
@@ -14,11 +15,13 @@
 @media(max-width:1099.98px){ /* the space under the bar is for the Message Us button */
 #main .cover>section{padding:110px 0 22px}
 #main .cover .pp-uobwo9{padding:0 40px}
-.cover .fd-home{padding:0 40px 100px}
+.cover{--peek:170px}
+.cover .fd-home{padding:0 40px 44px}
 }
 @media(max-width:639.98px){
 #main .cover .pp-uobwo9{padding:0 20px}
-.cover .fd-home{padding:0 16px 98px}
+.cover .fd-home{padding:0 16px 32px}
+#main #group h2{text-wrap-style:balance} /* clear of the Message Us button */
 }
 
 @media(max-height:520px) and (min-width:640px){ /* a phone on its side: the text and the bar fit under the header */

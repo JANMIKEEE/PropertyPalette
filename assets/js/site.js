@@ -346,14 +346,14 @@
       box.addEventListener('pointerleave', function () { held = false; });
       box.addEventListener('focusin', function () { held = box.matches(':focus-within') && !!box.querySelector(':focus-visible'); });
       box.addEventListener('focusout', function () { held = false; });
-      var moved = null, shut = false, busy = function () { // is the card on top of a form, a filter, a carousel button or the footer?
+      var moved = null, shut = false, busy = function () { // is the card on top of the first heading after the cover, a form, a filter, a carousel button or the footer?
         var r = box.getBoundingClientRect(), x = box.offsetLeft, y = box.offsetTop;
         return avoid.some(function (e) {
           var q = e.getBoundingClientRect();
           return q.width && q.left < x + r.width + 8 && q.right > x - 8 && q.top < y + r.height + 8 && q.bottom > y - 8;
         });
       };
-      var avoid = all('form, footer, .fd-more, .car-nav, .pj-cta, iframe');
+      var avoid = all('#group h2, form, footer, .fd-more, .car-nav, .pj-cta, iframe');
       function check() {
         if (shut) return;
         var on = d.activeElement, typing = on && /^(INPUT|TEXTAREA|SELECT)$/.test(on.tagName) && w.innerWidth < 1100;
