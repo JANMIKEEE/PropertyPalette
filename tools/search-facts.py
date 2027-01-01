@@ -11,7 +11,7 @@ status or address on a property page:
   r location, c city, s status list, d developer list, h 1 for a High-End Property,
   o 1 when sold out, k property type pages it is on that its units alone would not tell, p [lowest, highest] price in pesos, u unit list.
 A unit holds: n name, t type, b bedrooms (0 is a studio),
-  a [smallest, largest] floor area in sqm, p [lowest, highest] price in pesos.
+  a [smallest, largest] floor area in sqm, x largest floor area when the page only says "Up to", p [lowest, highest] price in pesos.
 Anything a page does not say is left out. Never fill it with a guess.
 """
 import html
@@ -144,6 +144,8 @@ def table_units(slug, page, house):
             if price == 'Sold out' or low.startswith('parking'):
                 continue
             kind = LOT if low == 'lot only' else OFFICE if 'office' in low else SHOP if 'shophouse' in low else CONDO
+            if low.startswith('house and lot') or 'townhouse' in low:
+                house = True
             if kind == CONDO and house:
                 kind = TOWN if 'townhouse' in low or 'townhome' in low or low.startswith('aloha') else HOUSE
             m = re.search(r'(\d)[ -]bedroom', low)
@@ -154,7 +156,10 @@ def table_units(slug, page, house):
                     break
             area = None if kind == LOT else floor_area(size)
             if area:
-                u['a'] = area
+                if size.startswith('Up to'):
+                    u['x'] = area[1]
+                else:
+                    u['a'] = area
             if pesos(price):
                 u['p'] = pesos(price)
                 if price.startswith('From'):
