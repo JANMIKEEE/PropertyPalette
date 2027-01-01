@@ -318,18 +318,18 @@
     mark();
   });
 
-  /* Featured property card, lower left. It steps aside for forms, the search panel and the footer,
-     and once closed it stays away for the rest of the visit. */
+  /* Featured property card, lower left until the visitor drags it somewhere else. In its corner it steps
+     aside for forms, the search panel and the footer. Once closed it stays away for the rest of the visit. */
   var gone = function () { try { return sessionStorage.getItem('pp-pick-closed'); } catch (e) { return 0; } };
   var skip = /^\/(contact-us|join-us|thank-you|privacy-policy|404)/.test(location.pathname) || !d.querySelector('.nav');
   if (!skip && !gone() && w.IntersectionObserver && w.fetch) setTimeout(function () {
     fetch('/assets/data/featured.json?v=1').then(function (r) { return r.json(); }).then(function (list) {
       list = list.filter(function (x) { return x.url !== location.pathname; });
-      var box = d.createElement('aside'), at = 0, held = false, busy = [];
+      var box = d.createElement('aside'), at = 0, held = false;
       box.className = 'pick'; box.setAttribute('aria-label', 'Featured properties');
       box.innerHTML = '<div class="pick-view"><div class="pick-track">' + list.concat(list[0]).map(function (x) {
         return '<a href="' + x.url + '"><img src="' + x.image + '" width="96" height="88" alt=""><div><small>Featured property</small><b>' + x.name + '</b><span>' + x.place + '<br>' + x.price + '</span></div></a>';
-      }).join('') + '</div></div><button type="button" aria-label="Close featured properties"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button>';
+      }).join('') + '</div></div><button type="button" class="pick-move" aria-label="Move this card with the arrow keys, or drag it"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 3h.01M5.500 8h.01M5.500 13h.01M10.500 3h.01M10.500 8h.01M10.500 13h.01"/></svg></button><button type="button" class="pick-x" aria-label="Close featured properties"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button>';
       d.body.appendChild(box);
       var row = box.querySelector('.pick-track'), cards = all('a', row);
       function place(n, still) {
@@ -346,15 +346,67 @@
       box.addEventListener('pointerleave', function () { held = false; });
       box.addEventListener('focusin', function () { held = box.matches(':focus-within') && !!box.querySelector(':focus-visible'); });
       box.addEventListener('focusout', function () { held = false; });
-      var look = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { busy = busy.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) busy.push(e.target); });
-        box.classList.toggle('show', !busy.length);
-      }, { rootMargin: '-45% 0px 0px 0px' });
-      all('form, footer, .car-nav, .pj-cta, iframe').forEach(function (x) { look.observe(x); });
-      if (!d.querySelector('form, footer')) box.classList.add('show');
-      box.lastElementChild.addEventListener('click', function () {
+      var moved = null, shut = false, busy = function () { // is the card on top of a form, a filter, a carousel button or the footer?
+        var r = box.getBoundingClientRect(), x = box.offsetLeft, y = box.offsetTop;
+        return avoid.some(function (e) {
+          var q = e.getBoundingClientRect();
+          return q.width && q.left < x + r.width + 8 && q.right > x - 8 && q.top < y + r.height + 8 && q.bottom > y - 8;
+        });
+      };
+      var avoid = all('form, footer, .fd-more, .car-nav, .pj-cta, iframe');
+      function check() {
+        if (shut) return;
+        var on = d.activeElement, typing = on && /^(INPUT|TEXTAREA|SELECT)$/.test(on.tagName) && w.innerWidth < 1100;
+        box.classList.toggle('show', !typing && (!!moved || !busy())); // where the visitor put it, it stays
+      }
+      var due = 0, soon = function () { if (!due) due = setTimeout(function () { due = 0; check(); }, 120); };
+      w.addEventListener('scroll', soon, { passive: true });
+      d.addEventListener('focusin', soon); d.addEventListener('focusout', soon); d.addEventListener('click', soon);
+
+      /* dragging, by mouse, finger or the arrow keys */
+      function put(x, y) {
+        x = Math.max(8, Math.min(d.documentElement.clientWidth - box.offsetWidth - 8, x));
+        y = Math.max(8, Math.min(w.innerHeight - box.offsetHeight - 8, y));
+        box.style.left = x + 'px'; box.style.top = y + 'px'; box.style.bottom = 'auto';
+        // kept as a share of the free space, so that it also fits after the screen is turned
+        moved = [x / Math.max(1, d.documentElement.clientWidth - box.offsetWidth), y / Math.max(1, w.innerHeight - box.offsetHeight)];
+      }
+      function back() { var m = moved; if (m) put(m[0] * (d.documentElement.clientWidth - box.offsetWidth), m[1] * (w.innerHeight - box.offsetHeight)); moved = m; soon(); }
+      function keep() { try { sessionStorage.setItem('pp-pick-place', JSON.stringify(moved)); } catch (e) { /* storage is switched off */ } }
+      try { moved = JSON.parse(sessionStorage.getItem('pp-pick-place')); } catch (e) { /* starts in its corner */ }
+      var grab = null, dragged = false;
+      box.addEventListener('pointerdown', function (e) {
+        dragged = false;
+        if (e.button || !e.isPrimary || e.target.closest('.pick-x')) return;
+        grab = { id: e.pointerId, x: e.clientX, y: e.clientY, left: box.offsetLeft, top: box.offsetTop };
+      });
+      w.addEventListener('pointermove', function (e) {
+        if (!grab || e.pointerId !== grab.id) return;
+        var x = e.clientX - grab.x, y = e.clientY - grab.y;
+        if (!dragged) {
+          if (Math.abs(x) + Math.abs(y) < 7) return;
+          dragged = held = true; box.classList.add('drag');
+          try { box.setPointerCapture(e.pointerId); } catch (er) { /* the pointer is gone */ }
+        }
+        put(grab.left + x, grab.top + y);
+      });
+      function drop(e) {
+        if (!grab || e.pointerId !== grab.id) return;
+        grab = null;
+        if (dragged) { box.classList.remove('drag'); held = e.pointerType === 'mouse'; keep(); }
+      }
+      w.addEventListener('pointerup', drop); w.addEventListener('pointercancel', drop);
+      box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      box.addEventListener('click', function (e) { if (dragged && !e.target.closest('.pick-x')) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+      box.querySelector('.pick-move').addEventListener('keydown', function (e) {
+        var s = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
+        if (s) { e.preventDefault(); put(box.offsetLeft + s[0], box.offsetTop + s[1]); keep(); }
+      });
+      w.addEventListener('resize', back);
+      back(); check();
+      box.querySelector('.pick-x').addEventListener('click', function () {
         try { sessionStorage.setItem('pp-pick-closed', '1'); } catch (e) { /* storage is switched off */ }
-        clearInterval(turn); look.disconnect(); box.classList.remove('show');
+        clearInterval(turn); shut = true; w.removeEventListener('scroll', soon); w.removeEventListener('resize', back); box.classList.remove('show');
         setTimeout(function () { box.remove(); }, 500);
       });
     }).catch(function () { /* the page works without it */ });

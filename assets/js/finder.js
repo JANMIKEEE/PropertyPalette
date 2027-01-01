@@ -6,7 +6,7 @@
   if (!form) return;
   var field = form.elements, onHome = d.body.dataset.page === 'home', RESULTS = '/allproperties/';
   var KEYS = ['q', 'type', 'location', 'min', 'max', 'beds', 'area_min', 'area_max', 'status', 'developer'];
-  var MORE = ['beds', 'area_min', 'area_max', 'status', 'developer'];
+  var MORE = ['type', 'min', 'max', 'beds', 'area_min', 'area_max', 'status', 'developer'];
   var TYPES = { 'condominium': 'Condominium', 'house-and-lot': 'House and Lot', 'high-end': 'High-End', 'office-space': 'Office Space' };
   // Kinds of unit in search.json: the words a visitor can search for, and the filter each one belongs to.
   var KINDS = { 'condominium': 'Condominium', 'house-and-lot': 'House and Lot', 'townhouse': 'Townhouse House and Lot', 'lot-only': 'Lot Only House and Lot', 'office-space': 'Office Space Commercial Property', 'commercial': 'Commercial Property' };
@@ -141,11 +141,12 @@
     });
   }
 
-  var count = form.querySelector('.fd-count'), clear = form.querySelector('[data-clear]'), moreButton = form.querySelector('[data-more-filters]'), more = form.querySelector('.fd-more');
+  // On the home page the filters open under the cover photo, so they are outside the form there.
+  var more = d.getElementById('fd-more'), count = more.querySelector('.fd-count'), clear = more.querySelector('[data-clear]'), moreButton = form.querySelector('[data-more-filters]');
   function showMore(on) {
     more.hidden = !on;
     moreButton.setAttribute('aria-expanded', on);
-    moreButton.firstElementChild.textContent = on ? 'Fewer filters' : 'More filters';
+    moreButton.querySelector('span').textContent = on ? 'Fewer filters' : 'More filters';
   }
   function update() {
     if (!ready) return;
@@ -156,7 +157,7 @@
     count.textContent = '';
     if (n || !used.length) { count.appendChild(make('strong', '', plural(n))); count.appendChild(d.createTextNode(!used.length ? ' to explore' : n === 1 ? ' matches' : ' match')); }
     else count.textContent = found.maybe.length ? 'No exact match, ' + found.maybe.length + ' possible' : 'No match yet. Try fewer filters.';
-    chips(form.querySelector('.fd-chips'), onHome ? f : EMPTY);
+    chips(more.querySelector('.fd-chips'), onHome ? f : EMPTY);
     if (!onHome) results(f, found, used.length);
   }
 
@@ -229,11 +230,15 @@
   }
 
   /* ---- start ---- */
-  moreButton.addEventListener('click', function () { showMore(more.hidden); });
-  form.querySelector('[data-edit]').addEventListener('click', function () { form.classList.remove('fd-shut'); field.q.focus({ preventScroll: true }); });
+  moreButton.addEventListener('click', function () {
+    showMore(more.hidden);
+    if (more.hidden) return;
+    var top = (onHome ? more : form).getBoundingClientRect().top - d.querySelector('.nav').offsetHeight - 16;
+    if (onHome || w.innerWidth < 810) w.scrollBy({ top: top, behavior: w.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    field.type.focus({ preventScroll: true });
+  });
   clear.addEventListener('click', function () { reset(); field.q.focus({ preventScroll: true }); });
-  form.addEventListener('input', update);
-  form.addEventListener('change', update);
+  [form, more].forEach(function (x) { if (x === form || onHome) { x.addEventListener('input', update); x.addEventListener('change', update); } });
   form.addEventListener('submit', function (e) {
     e.preventDefault(); e.stopPropagation();
     var f = read();
@@ -249,9 +254,7 @@
     var s = new URLSearchParams(onHome && history.state && history.state.finder || location.search);
     KEYS.forEach(function (k) { set(k, (s.get(k) || '').slice(0, 80)); });
     if (sort) { sort.value = s.get('sort') || ''; if (sort.selectedIndex < 0) sort.value = ''; }
-    if (MORE.some(function (k) { return field[k].value !== ''; })) showMore(w.innerWidth >= 810);
-    // On a phone the results come first: the panel folds into one button.
-    if (!onHome && w.innerWidth < 810 && chosen(read()).length) form.classList.add('fd-shut');
+    if (MORE.some(function (k) { return field[k].value !== ''; })) showMore(!onHome && w.innerWidth >= 810);
   }
   fetch('/assets/data/search.json?v=6').then(function (r) { return r.json(); }).then(function (j) {
     list = j.filter(function (p) { return p.f; });
@@ -274,5 +277,11 @@
   w.addEventListener('pageshow', function (e) { if (e.persisted) update(); });
 
   /* the floating "Explore All Properties" button would cover the panel */
-  if (onHome && 'IntersectionObserver' in w) new IntersectionObserver(function (e) { d.body.classList.toggle('fd-seen', e[e.length - 1].isIntersecting); }).observe(form);
+  if (onHome && 'IntersectionObserver' in w) {
+    var inView = [], eye = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { inView = inView.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) inView.push(e.target); });
+      d.body.classList.toggle('fd-seen', !!inView.length);
+    });
+    eye.observe(form); eye.observe(more);
+  }
 }());
