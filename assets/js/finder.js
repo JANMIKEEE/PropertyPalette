@@ -174,6 +174,7 @@
     if (h.p.f.o || !(f.type || f.min || f.max || f.beds !== '' || f.area_min || f.area_max)) return '';
     var u = h.units.slice().sort(function (a, b) { return (a.p ? a.p[0] : 1e12) - (b.p ? b.p[0] : 1e12); })[0], s = [u.n];
     if (u.a) s.push(sqm(u.a[0]) + (u.a[1] > u.a[0] ? ' to ' + sqm(u.a[1]) : '') + ' sqm');
+    else if (u.x) s.push('up to ' + sqm(u.x) + ' sqm');
     if (u.p) s.push('from ' + pesos(u.p[0]));
     else s.push(h.p.f.p ? 'project from ' + pesos(h.p.f.p[0]) : 'ask us for the price');
     return s.join(' · ') + (h.units.length > 1 ? ' · +' + (h.units.length - 1) + ' more' : '');
@@ -256,7 +257,7 @@
     if (sort) { sort.value = s.get('sort') || ''; if (sort.selectedIndex < 0) sort.value = ''; }
     if (MORE.some(function (k) { return field[k].value !== ''; })) showMore(!onHome && w.innerWidth >= 810);
   }
-  fetch('/assets/data/search.json?v=7').then(function (r) { return r.json(); }).then(function (j) {
+  fetch('/assets/data/search.json?v=8').then(function (r) { return r.json(); }).then(function (j) {
     list = j.filter(function (p) { return p.f; });
     list.forEach(function (p) {
       var x = p.f, kinds = {};

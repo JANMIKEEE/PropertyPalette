@@ -31,12 +31,15 @@ def facts(entry):
     if priced and all(u['t'] == 'lot-only' for u in priced):
         units = []
     sizes = [n for unit in units for n in unit.get('a') or []]
+    tops = [unit['x'] for unit in units if 'x' in unit]
     parts = []
     if f.get('p'):
         parts.append('From ' + millions(f['p'][0]))
     if sizes:
         low, high = (int(n + .5) for n in (min(sizes), max(sizes)))
         parts.append(f'{low}–{high} sqm' if high > low else f'{low} sqm')
+    if tops:
+        parts[-1 if sizes else len(parts):] = [f'Up to {int(max(sizes + tops) + .5)} sqm']
     if not f.get('p'):
         parts.insert(0, 'Price on request')
     return ' · '.join(parts)
